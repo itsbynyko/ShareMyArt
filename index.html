@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share My Art!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{transition:background .35s}
+body.nsfwmode{background:#150508;color:#ffeeee}
+body.nsfwmode a{color:#ffdcdc}body.nsfwmode a:hover{color:#fff}
+body.nsfwmode .bar{background:rgba(48,8,14,.92);border-color:#b3262e}
+body.nsfwmode .sw,body.nsfwmode .btn,body.nsfwmode .panel,body.nsfwmode .mod-item,body.nsfwmode .panel.rules details{border-color:#b3262e}
+body.nsfwmode .sw{background:#7a1620}
+body.nsfwmode .btn{background:#7a1620}body.nsfwmode .btn:hover{background:#9b1f2c}
+body.nsfwmode .btn.primary{background:#ffe3e3;color:#4a0d14;border-color:#ffe3e3}
+body.nsfwmode .banner{background:#4a0d14;border-color:#b3262e;color:#ffdcdc}
+body.nsfwmode .tags,body.nsfwmode .empty,body.nsfwmode .cap span{color:#ffcccc}
+body.nsfwmode .card{background:#3a0b11;border-color:#b3262e}
+body.nsfwmode .wrap{background:#2a070c}
+body.nsfwmode .panel,body.nsfwmode .mod-item{background:rgba(48,8,14,.85)}
+body.nsfwmode .panel.rules details{background:rgba(30,4,8,.6)}
+body.nsfwmode .chip{background:#6b1019}
+body.nsfwmode .lb{background:rgba(25,3,6,.93)}
+body.nsfwmode .lbinfo{background:rgba(40,6,10,.96);border-left-color:#e03a46}
+body.nsfwmode .foot,body.nsfwmode .hint{color:#ffcccc}
+body.nsfwmode .ic.fav.on{color:#ff6b81}
+
+body{margin:0;background:#7a5cb0;font-family:"Nunito",Verdana,Tahoma,sans-serif;font-size:15px;color:#fbf7ff}
+a{color:#f3eaff;text-decoration:none;cursor:pointer}a:hover{color:#fff;text-decoration:underline}
+button{font:inherit;cursor:pointer}
+.bar{position:sticky;top:12px;z-index:5;margin:12px 16px 0;padding:12px 28px;border-radius:32px;background:rgba(48,26,86,.88);backdrop-filter:blur(8px);border:1px solid #a58bd6;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-family:"Fredoka","Nunito",Verdana,sans-serif;font-weight:600;font-size:26px;white-space:nowrap;color:#fff}
+.nav{display:flex;gap:20px;font-size:15px;font-weight:600;white-space:nowrap}
+.search{margin-left:auto;flex:0 1 320px;border:0;border-radius:999px;background:#f6efff;padding:10px 18px;font:inherit;font-size:14px;color:#241038}
+.search::placeholder{color:#5d4676}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid #a58bd6;border-radius:999px;padding:9px 16px;font-size:14px;color:#fff;white-space:nowrap;cursor:pointer}
+.btn{border:1px solid #a58bd6;border-radius:999px;background:#5b3f94;color:#fff;padding:9px 16px;font-size:13px}
+.btn:hover{background:#6d4eae}
+.btn.primary{background:#f6efff;color:#2b1850;border-color:#f6efff;font-weight:bold}
+.btn.danger{background:#8b2f4a;border-color:#c46a85}
+.btn:disabled{opacity:.5;cursor:default}
+.view{display:none}.view.on{display:block}
+.banner{margin:16px;height:150px;border:1px solid #a58bd6;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#634694;color:#f0e5ff;text-align:center;padding:12px}
+.tags{margin:0 16px 14px;color:#f0e5ff}
+.tags a{margin-right:10px;display:inline-block}
+.tags a.on{font-weight:bold;text-decoration:underline;color:#fff}
+.feed{column-count:6;column-gap:10px;margin:0 16px 40px}
+.card{break-inside:avoid;margin-bottom:10px;background:#8a6dc2;border:1px solid #a58bd6;border-radius:4px;padding:4px}
+.wrap{position:relative;overflow:hidden;border-radius:2px;background:#634694}
+.art{display:block;width:100%;height:auto;border-radius:2px}
+.nsfw{filter:blur(18px);transform:scale(1.1)}
+.tag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:12px;text-shadow:0 0 4px #000}
+.cap{display:flex;flex-direction:column;padding:5px 2px 2px;gap:2px}
+.cap .t{font-weight:bold;word-break:break-word}
+.cap span{font-size:11px;color:#f0e5ff}
+.acts{display:flex;gap:10px;align-items:center;margin-top:2px}
+.ic{background:none;border:0;color:#f0e5ff;padding:0;font-size:15px}
+.ic.fav.on{color:#ff8fb3}
+.empty{margin:30px 16px;text-align:center;color:#f0e5ff}
+.panel{max-width:620px;margin:24px auto;padding:22px;background:rgba(48,26,86,.7);border:1px solid #a58bd6;border-radius:12px}
+.panel h2{margin:0 0 12px}
+.panel label{display:block;margin:12px 0 4px}
+.panel input[type=text],.panel input[type=email],.panel input[type=password],.panel input[type=file]{width:100%;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit}
+.panel .row{display:flex;gap:16px;margin:12px 0}
+.panel .row label{margin:0;display:flex;gap:6px;align-items:center}
+.panel .chk{display:flex;gap:8px;align-items:flex-start;margin:14px 0}
+.panel ul{padding-left:18px;line-height:1.6}
+.panel.rules{max-width:760px}.panel.rules h3{margin:20px 0 6px}.panel.rules p{line-height:1.6}
+.panel.rules details{border:1px solid #a58bd6;border-radius:8px;padding:8px 14px;margin:8px 0;background:rgba(36,16,56,.5)}
+.panel.rules summary{cursor:pointer;font-weight:bold;padding:4px 0}
+
+.preview{max-width:100%;max-height:260px;margin-top:10px;border-radius:6px;display:none}
+.modal{position:fixed;inset:0;background:rgba(20,8,40,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.modal .panel{margin:0;width:100%;max-width:420px}
+.modal .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#241038;border:1px solid #a58bd6;padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw;display:none}
+.mod-item{display:flex;gap:14px;background:rgba(48,26,86,.7);border:1px solid #a58bd6;border-radius:8px;padding:10px;margin:0 16px 10px}
+.mod-item img{width:120px;height:120px;object-fit:cover;border-radius:6px;flex:none}
+.mod-item .info{flex:1;min-width:0}
+.mod-item .info div{margin-bottom:4px;word-break:break-word}
+.mod-item .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-block;background:#f6efff;color:#2b1850;border-radius:999px;padding:1px 8px;font-size:11px;margin-right:6px}
+.feed .wrap{cursor:zoom-in}
+.foot{text-align:center;padding:28px 16px 44px;color:#d9c8f5;font-size:13px;line-height:1.7}
+.contactbtns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.contactbtns a.btn:hover{text-decoration:none}
+.note{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 14px;margin:10px 0}
+.hint{display:block;color:#d9c8f5;font-size:12px;margin:3px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#3b2468;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
+.chip button{background:none;border:0;color:#f3eaff;padding:0;font-size:15px;line-height:1}
+.tagedit{display:flex;flex-wrap:wrap;align-items:center}
+.tagedit input{margin-top:6px;width:110px;border:0;border-radius:999px;padding:5px 12px;background:#f6efff;color:#241038;font:inherit;font-size:13px}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(20,8,40,.9);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:min(92vw,900px);max-height:88vh;border-radius:6px;object-fit:contain;background:#2b1850}
+.lb img.blur{filter:blur(30px)}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px}
+.lbn:hover{background:rgba(255,255,255,.28)}
+.lbn.prev{left:20px}.lbn.next{right:20px}
+.lbx{position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px}
+.lbinfo{position:absolute;left:20px;bottom:20px;max-width:min(480px,calc(100vw - 40px));background:rgba(36,16,56,.95);border-left:4px solid #a58bd6;border-radius:10px;padding:16px 22px}
+.lbt{font-family:"Fredoka","Nunito",sans-serif;font-size:22px;font-weight:600}
+.lba{color:#d9c8f5;margin:2px 0 4px}
+.lbh{font-size:12px;color:#d9c8f5;margin-top:8px}
+.lbacts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.lbacts a.btn:hover{text-decoration:none}
+@media (max-width:560px){.lbn{width:42px;height:42px}.lbn.prev{left:6px}.lbn.next{right:6px}.lbinfo{left:10px;right:10px;bottom:10px;max-width:none}}
+@media (max-width:1100px){.feed{column-count:4}.nav{display:none}}
+@media (max-width:800px){.feed{column-count:3}}
+@media (max-width:560px){.feed{column-count:2}.search{flex-basis:100%;order:3;margin:0}.banner{height:110px}.mod-item{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" data-go="feed">Share My Art!</a>
+  <nav class="nav">
+    <a data-go="feed">Inicio</a>
+    <a data-go="rules">Reglas</a>
+    <a data-go="upload">Subir Arte</a>
+    <a data-go="mod" id="navMod" style="display:none">Moderación</a>
+  </nav>
+  <input class="search" id="search" type="search" placeholder="Buscar por título, autor o tag..." aria-label="Buscar">
+  <label class="sw"><input type="checkbox" id="nsfwSw"> NSFW</label>
+  <button class="btn" id="authBtn">Entrar</button>
+</header>
+
+<!-- FEED -->
+<section class="view on" id="v-feed">
+  <div class="banner" id="banner">Share My Art! — un espacio para que los artistas compartan su trabajo</div>
+  <div class="tags" id="tagBar"></div>
+  <main class="feed" id="feed"></main>
+  <div class="empty" id="empty" style="display:none"></div>
+</section>
+
+<!-- REGLAS -->
+<section class="view" id="v-rules">
+  <div class="panel rules">
+    <h2>Reglas de envío y convivencia</h2>
+    <p>Bienvenido a Share My Art! Para que esto siga siendo un espacio seguro y con buena calidad, cada obra pasa por <b>revisión manual</b> antes de aparecer. Al enviarme tu arte aceptas estas normas. Intentar saltarse los filtros con tags falsos o descripciones engañosas puede causar que no se vuelva a publicar tu arte.</p>
+
+    <h3>Cómo subir tu arte</h3>
+    <ul>
+      <li>Por ahora no hay cuentas públicas: yo publico las obras. Escríbeme por <a href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X (@Onlynyko)</a> o por Discord (<b>onlynyko</b>).</li>
+      <li>Envíame la imagen, el título, tu nombre de artista, de 1 a 8 tags, si es SFW o NSFW y, opcional, tu red social (X, Instagram o TikTok).</li>
+      <li>Confírmame que la obra es tuya y que no contiene menores ni nada que los aparente.</li>
+    </ul>
+
+    <h3>1. Conducta y formato</h3>
+    <ul>
+      <li><b>Solo arte tuyo.</b> No subas obras de Pixiv, Twitter, DeviantArt u otros artistas para republicarlas.</li>
+      <li><b>Dime tu nombre artístico real</b>: es el que aparecerá como Autor. Suplantar a otros artistas lleva a la lista negra.</li>
+      <li><b>Sin contenido de IA.</b> Quedan prohibidas las imágenes generadas con Midjourney, Stable Diffusion, NovelAI o similares.</li>
+      <li><b>Calidad mínima.</b> Nada de capturas de pantalla, memes, edits de fotos reales ni fotos oscuras de bocetos. Sube arte digital, o tradicional bien digitalizado.</li>
+    </ul>
+
+    <h3>2. Clasificación y tags</h3>
+    <ul>
+      <li><b>NSFW obligatorio.</b> Si hay desnudez explícita, lencería muy sugerente o situaciones eróticas, avísame al enviarla para marcarla como <i>NSFW +18</i>. Si no lo avisas y lo es, se rechaza.</li>
+      <li><b>Red social opcional.</b> Solo se aceptan enlaces de X (Twitter), Instagram o TikTok, y deben ser tuyos. Los enlaces de otros sitios se rechazan.</li>
+      <li><b>Tags reales.</b> Usa solo palabras que describan tu dibujo (oc, fantasy, digital). Llenar de tags sin relación para ganar visibilidad causa el rechazo.</li>
+    </ul>
+
+    <h3>3. Contenido prohibido</h3>
+    <details open>
+      <summary>🚨 Categoría A: expulsión inmediata</summary>
+      <ul>
+        <li><b>Menores o aspecto infantil</b> (lolicon, shotacon, cub). Cero tolerancia a contenido erótico o sugerente con menores o con rasgos infantiles, aunque se alegue que son "ficticios" o "milenarios".</li>
+        <li><b>Zoofilia y feral sexual.</b> El arte anthro/furry (personajes antropomórficos) se permite; el contenido sexual explícito con animales reales, cuadrúpedos o feral, no.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🩸 Categoría B: violencia grotesca</summary>
+      <ul>
+        <li><b>Gore extremo, mutilación y tortura.</b> Nada de desmembramientos, vísceras expuestas, decapitación o desollamiento detallados. El arte oscuro o de terror se permite si no cae en el morbo anatómico.</li>
+        <li><b>Necrofilia.</b> Prohibida cualquier interacción erótica o romántica con cadáveres o cuerpos en descomposición.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🤢 Categoría C: escatología y fetiches médicos</summary>
+      <ul>
+        <li><b>Escatología</b> (scat, vómito). Prohibido todo contenido centrado en heces o vómito.</li>
+        <li><b>Urofilia</b> (watersports). Prohibido el contenido explícito centrado en orina.</li>
+        <li><b>Fetiches médicos extremos.</b> Nada de sondas, agujas o procedimientos invasivos con tintes eróticos.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🌀 Categoría D: deformación y degradación</summary>
+      <ul>
+        <li><b>Hard vore y canibalismo.</b> El soft vore caricaturesco se evalúa caso por caso; masticación, desgarro, digestión realista o canibalismo explícito no se aceptan.</li>
+        <li><b>Deformación corporal extrema.</b> Proporciones grotescas e imposibles, inflación hasta romperse o distorsiones masivas del cuerpo.</li>
+        <li><b>Embarazo extremo.</b> Contenido erótico con vientres monstruosos o caricaturas lascivas de la gestación.</li>
+        <li><b>Crueldad psicológica extrema.</b> Nada que glorifique abusos psicológicos realistas o trauma severo no simulado.</li>
+      </ul>
+    </details>
+
+    <h3>¿Qué pasa si rechazan mi obra?</h3>
+    <ul>
+      <li>Si rompe las normas de las categorías <b>B, C o D</b>, la obra se rechaza y se elimina.</li>
+      <li>Si es de la <b>categoría A</b>, se veta al artista de forma permanente y sin previo aviso.</li>
+      <li>Cada obra se revisa antes de aparecer, así que puede tardar un poco.</li>
+      <li>Si ves algo que rompe las reglas, usa el botón ⚑ para reportarlo.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SUBIR -->
+<section class="view" id="v-upload">
+  <div class="panel">
+    <h2>Subir Arte</h2>
+    <form id="upForm">
+      <label for="upFile">Imagen</label>
+      <input type="file" id="upFile" accept="image/jpeg,image/png,image/webp,image/gif" required>
+      <small class="hint">JPG, PNG, WebP o GIF. Máx. 15 MB. Mínimo 500 px de lado largo.</small>
+      <img class="preview" id="upPrev" alt="Vista previa">
+      <label for="upTitle">Título</label>
+      <input type="text" id="upTitle" minlength="3" maxlength="60" required>
+      <small class="hint" data-count="upTitle" data-max="60"></small>
+      <label for="upAuthor">Autor (tu nombre de artista)</label>
+      <input type="text" id="upAuthor" minlength="2" maxlength="30" required>
+      <small class="hint" data-count="upAuthor" data-max="30"></small>
+      <label for="upTags">Tags (separados por coma)</label>
+      <input type="text" id="upTags" placeholder="oc, digital, sketch" maxlength="200" required>
+      <small class="hint">De 1 a 8 tags. Cada uno de 2 a 20 caracteres: letras, números, - o _.</small>
+      <label for="upSocial">Red social (opcional)</label>
+      <input type="text" id="upSocial" inputmode="url" maxlength="200" placeholder="https://instagram.com/tu_usuario" autocomplete="off">
+      <small class="hint">Solo se aceptan enlaces de X (Twitter), Instagram o TikTok. Se mostrará con tu obra.</small>
+      <div class="row">
+        <label><input type="radio" name="upNsfw" value="0" checked> SFW</label>
+        <label><input type="radio" name="upNsfw" value="1"> NSFW +18</label>
+      </div>
+      <div class="chk"><input type="checkbox" id="upOk" required><label for="upOk" style="margin:0">Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.</label></div>
+      <button class="btn primary" id="upBtn" type="submit">Enviar a revisión</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTO (subir arte para visitantes) -->
+<section class="view" id="v-contact">
+  <div class="panel">
+    <h2>Subir Arte</h2>
+    <div class="note" id="contactNote" style="display:none"></div>
+    <p>Por ahora no hay cuentas públicas, para poder ser un <b>ARTISTA VERIFICADO</b> por favor escríbeme por cualquiera de estos medios:</p>
+    <div class="contactbtns">
+      <a class="btn primary" href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X: @Onlynyko ↗</a>
+      <button class="btn" id="copyDiscord" type="button">Discord: onlynyko (copiar)</button>
+    </div>
+    <p>Incluye en tu mensaje:</p>
+    <ul>
+      <li>¿Porqué quieres ser Artista Verificado?.</li>
+      <li>Tu <b>nombre de artista.</li>
+    </ul>
+    <small class="hint">Lee las <a data-go="rules">reglas</a> antes de escribir. Seras contactado a la brevedad para saber si fuiste seleccionado.</small>
+  </div>
+</section>
+
+<!-- MODERACION -->
+<section class="view" id="v-mod">
+  <div class="panel" style="max-width:520px">
+    <h2>Añadir usuario</h2>
+    <small class="hint">Crea la cuenta de un artista. Después envíale su correo y contraseña; podrá entrar de inmediato.</small>
+    <form id="newUserForm">
+      <label for="nuEmail">Correo</label>
+      <input type="email" id="nuEmail" required autocomplete="off">
+      <label for="nuName">Nombre de artista (opcional)</label>
+      <input type="text" id="nuName" maxlength="30" autocomplete="off">
+      <label for="nuPass">Contraseña (mínimo 8 caracteres)</label>
+      <input type="text" id="nuPass" required minlength="8" autocomplete="off">
+      <div class="btns">
+        <button type="button" class="btn" id="nuGen">Generar contraseña</button>
+        <button type="submit" class="btn primary" id="nuSubmit">Crear usuario</button>
+      </div>
+      <div id="nuResult" class="hint" style="margin-top:10px"></div>
+    </form>
+  </div>
+  <div style="margin:16px"><h2>Moderación</h2><div id="modMsg"></div></div>
+  <div id="modList"></div>
+</section>
+
+<!-- Modal 18+ -->
+<div class="modal" id="ageModal">
+  <div class="panel">
+    <h2>Contenido para adultos</h2>
+    <p>Esta opción muestra solo las obras NSFW +18 y oculta las demás. Confirma que tienes 18 años o más y que en tu país es legal ver este contenido.</p>
+    <div class="btns">
+      <button class="btn" id="ageNo">Cancelar</button>
+      <button class="btn primary" id="ageYes">Tengo 18 o más</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal login -->
+<div class="modal" id="authModal">
+  <div class="panel">
+    <h2 id="authTitle">Entrar</h2>
+    <small class="hint">Acceso solo para administración y artistas. Las cuentas las crea un administrador.</small>
+    <form id="authForm">
+      <label for="aEmail">Correo</label>
+      <input type="email" id="aEmail" required autocomplete="email">
+      <label for="aPass">Contraseña</label>
+      <input type="password" id="aPass" required minlength="6" autocomplete="current-password">
+      <div class="btns">
+        <button type="button" class="btn" id="aCancel">Cerrar</button>
+        <button type="submit" class="btn primary" id="aSubmit">Entrar</button>
+      </div>
+      <small class="hint" style="margin-top:12px"><a href="#" id="aForgot">¿Has olvidado tu contraseña?</a></small>
+    </form>
+  </div>
+</div>
+
+<!-- Modal nueva contraseña -->
+<div class="modal" id="resetModal">
+  <div class="panel">
+    <h2>Nueva contraseña</h2>
+    <small class="hint">Escribe la contraseña nueva para tu cuenta.</small>
+    <form id="resetForm">
+      <label for="rPass">Contraseña (mínimo 8 caracteres)</label>
+      <input type="password" id="rPass" required minlength="8" autocomplete="new-password">
+      <label for="rPass2">Repite la contraseña</label>
+      <input type="password" id="rPass2" required minlength="8" autocomplete="new-password">
+      <div class="btns">
+        <button type="button" class="btn" id="rCancel">Cancelar</button>
+        <button type="submit" class="btn primary" id="rSubmit">Guardar contraseña</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="foot">¿Quieres publicar tu arte? Contáctame por
+  <a href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X (@Onlynyko)</a> o por Discord: <b>onlynyko</b>.</footer>
+
+<!-- Visor de imágenes -->
+<div class="lb" id="lb">
+  <button class="lbx" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lbn prev" id="lbPrev" aria-label="Anterior">❮</button>
+  <img id="lbImg" alt="">
+  <button class="lbn next" id="lbNext" aria-label="Siguiente">❯</button>
+  <div class="lbinfo" id="lbInfo"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ====== CONFIGURACIÓN ====== */
+const SUPABASE_URL = 'https://rlukylftywvungehsskj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_b9V8bbWS2rnOTlq21lqy5Q_8Tq0LdxE'; // clave pública, es seguro tenerla aquí
+const BUCKET = 'art';
+// Valores de la columna works.status. Si en tu SQL usaste otros, cámbialos aquí.
+const ST = { PENDING: 'pending', APPROVED: 'approved', REJECTED: 'rejected' };
+// Límites (deben coincidir con los del SQL de seguridad)
+const MAX_TITLE = 60, MAX_AUTHOR = 30, MAX_TAGS = 8, MAX_FILE_MB = 15, MIN_SIDE = 500;
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const TAG_RE = /^[a-z0-9áéíóúüñ_-]{2,20}$/;
+const SOCIALS = [['x.com', 'X'], ['twitter.com', 'X'], ['instagram.com', 'Instagram'], ['tiktok.com', 'TikTok']];
+/* =========================== */
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+let user = null, isAdmin = false, works = [], favs = new Set();
+const BANNER_TXT = document.querySelector('#banner').textContent;
+let nsfwOn = false, query = '', tagFilter = '', signUp = false, shown = [];
+
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c);
+  return e;
+}
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 4500);
+}
+function imgUrl(path) { return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl; }
+function store(k, v) { try { v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+/* ----- vistas ----- */
+function go(view) {
+  if (view === 'upload' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
+  if (view === 'mod' && !isAdmin) return;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  if (view === 'mod') loadMod();
+  if (view === 'contact' && !$('#contactNote').textContent) $('#contactNote').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); }
+});
+
+/* ----- feed ----- */
+async function loadWorks() {
+  const { data, error } = await sb.from('works').select('*').eq('status', ST.APPROVED)
+    .order('created_at', { ascending: false }).limit(300);
+  if (error) { works = []; showEmpty('No se pudo cargar el feed: ' + error.message); return; }
+  works = data || [];
+  renderTags(); renderFeed();
+}
+const visible = () => works.filter(w => !!w.nsfw === nsfwOn);
+function showEmpty(msg) { const e = $('#empty'); e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none'; }
+function renderTags() {
+  const count = {};
+  visible().forEach(w => (w.tags || []).forEach(t => { t = t.trim().toLowerCase(); if (t) count[t] = (count[t] || 0) + 1; }));
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
+  const bar = $('#tagBar'); bar.replaceChildren('Tags: ');
+  if (tagFilter) bar.append(h('a', { onclick: () => { tagFilter = ''; renderTags(); renderFeed(); } }, '✕ quitar filtro'), ' ');
+  top.forEach(t => bar.append(h('a', { class: t === tagFilter ? 'on' : '', onclick: () => { tagFilter = t; renderTags(); renderFeed(); } }, t)));
+}
+function renderFeed() {
+  const q = query.toLowerCase();
+  const list = visible().filter(w => {
+    if (tagFilter && !(w.tags || []).map(t => t.toLowerCase()).includes(tagFilter)) return false;
+    if (!q) return true;
+    return (w.title || '').toLowerCase().includes(q) || (w.author || '').toLowerCase().includes(q) ||
+      (w.tags || []).some(t => t.toLowerCase().includes(q));
+  });
+  const feed = $('#feed'); feed.replaceChildren();
+  showEmpty(list.length ? '' : (visible().length ? 'No hay resultados para esa búsqueda.' : (nsfwOn ? 'Aún no hay obras NSFW publicadas.' : 'Aún no hay obras publicadas.')));
+  shown = list; list.forEach((w, i) => feed.append(card(w, i)));
+}
+function card(w, i) {
+  const wrap = h('div', { class: 'wrap', onclick: () => openLb(i) }, h('img', { class: 'art', src: imgUrl(w.image_path), alt: w.title || '', loading: 'lazy' }));
+  const fav = h('button', { class: 'ic fav' + (favs.has(w.id) ? ' on' : ''), title: 'Favorito', onclick: () => toggleFav(w.id) }, favs.has(w.id) ? '♥' : '♡');
+  const rep = h('button', { class: 'ic', title: 'Reportar', onclick: () => report(w.id) }, '⚑');
+  return h('div', { class: 'card' }, wrap,
+    h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || 'Sin título'), h('span', {}, 'por ' + (w.author || 'anónimo')),
+      h('div', { class: 'acts' }, user ? fav : null, rep)));
+}
+async function toggleFav(id) {
+  if (!user) { openAuth(); toast('Entra para guardar favoritos.'); return; }
+  if (favs.has(id)) {
+    const { error } = await sb.from('favorites').delete().eq('user_id', user.id).eq('work_id', id);
+    if (error) return toast('Error: ' + error.message);
+    favs.delete(id);
+  } else {
+    const { error } = await sb.from('favorites').insert({ user_id: user.id, work_id: id });
+    if (error) return toast('Error: ' + error.message);
+    favs.add(id);
+  }
+  renderFeed();
+}
+async function loadFavs() {
+  favs = new Set();
+  if (!user) return;
+  const { data } = await sb.from('favorites').select('work_id').eq('user_id', user.id);
+  (data || []).forEach(r => favs.add(r.work_id));
+}
+async function report(id) {
+  if (user && !confirm('¿Reportar esta obra a moderación?')) return;
+  if (!user) {
+    const w = works.find(x => x.id === id);
+    closeLb();
+    const n = $('#contactNote'); n.textContent = 'Para reportar la obra «' + ((w && w.title) || 'sin título') + '», escríbeme por X o Discord indicando el motivo.'; n.style.display = 'block';
+    return go('contact');
+  }
+  const { error } = await sb.rpc('report_work', { p_id: id });
+  if (error) toast('No se pudo reportar: ' + error.message);
+  else toast('Gracias, la obra fue reportada.');
+}
+
+/* ----- validación y tags ----- */
+const clean = v => v.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim();
+function parseTags(str) {
+  const out = [];
+  for (const raw of str.split(',')) {
+    const t = clean(raw).toLowerCase().replace(/^#+/, '').replace(/ /g, '-');
+    if (!t) continue;
+    if (!TAG_RE.test(t)) throw new Error('Tag no válido: "' + raw.trim() + '". Usa 2 a 20 caracteres: letras, números, - o _.');
+    if (!out.includes(t)) out.push(t);
+  }
+  if (out.length > MAX_TAGS) throw new Error('Máximo ' + MAX_TAGS + ' tags.');
+  return out;
+}
+/* red social: solo X, Instagram o TikTok, siempre por https */
+function parseSocial(str) {
+  str = clean(str || '');
+  if (!str) return null;
+  if (str.length > 200) throw new Error('El enlace de red social es demasiado largo (máx. 200 caracteres).');
+  let u;
+  try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(str) ? str : 'https://' + str); }
+  catch (e) { throw new Error('El enlace de red social no es válido.'); }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error('El enlace de red social debe empezar con https://');
+  if (u.username || u.password || u.port) throw new Error('El enlace de red social no es válido.');
+  const host = u.hostname.toLowerCase();
+  const net = SOCIALS.find(([d]) => host === d || host.endsWith('.' + d));
+  if (!net) throw new Error('Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.');
+  if (u.pathname.length < 2) throw new Error('Pon el enlace a tu perfil o publicación, no solo al sitio principal.');
+  const url = 'https://' + host + u.pathname + u.search;
+  if (url.length > 200 || !/^https:\/\/([a-z0-9-]+\.)*(x\.com|twitter\.com|instagram\.com|tiktok\.com)(\/[^\s<>"']*)?$/i.test(url))
+    throw new Error('El enlace de red social contiene caracteres no permitidos.');
+  return { url, name: net[1] };
+}
+function socialOf(u) { try { return parseSocial(u); } catch (e) { return null; } }
+const socialLink = so => h('a', { class: 'btn', href: so.url, target: '_blank', rel: 'noopener noreferrer nofollow' }, '🔗 ' + so.name + ' ↗');
+function updCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = $('#' + el.dataset.count).value.length + '/' + el.dataset.max;
+  });
+}
+document.querySelectorAll('[data-count]').forEach(el => $('#' + el.dataset.count).addEventListener('input', updCounters));
+updCounters();
+
+/* editor de tags (solo admins; la base de datos también lo exige) */
+function tagEditor(w, onDone) {
+  const box = h('div', { class: 'tagedit' });
+  async function save(tags) {
+    if (tags.length > MAX_TAGS) return toast('Máximo ' + MAX_TAGS + ' tags.');
+    const { data, error } = await sb.from('works').update({ tags }).eq('id', w.id).select('id');
+    if (error) return toast('Error: ' + error.message);
+    if (!data || !data.length) return toast('No tienes permiso para editar tags.');
+    w.tags = tags; draw(); if (onDone) onDone();
+  }
+  function draw() {
+    box.replaceChildren();
+    (w.tags || []).forEach(t => box.append(h('span', { class: 'chip' }, '#' + t,
+      h('button', { type: 'button', title: 'Quitar tag', onclick: () => save((w.tags || []).filter(x => x !== t)) }, '×'))));
+    const inp = h('input', { type: 'text', placeholder: '+ añadir', maxlength: '20' });
+    inp.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      try { const add = parseTags(inp.value); if (add.length) save([...new Set([...(w.tags || []), ...add])]); }
+      catch (e) { toast(e.message); }
+    });
+    box.append(inp);
+  }
+  draw(); return box;
+}
+
+/* ----- visor de imágenes ----- */
+let lbI = -1;
+function openLb(i) {
+  if (i < 0 || i >= shown.length) return;
+  lbI = i;
+  const w = shown[i];
+  const img = $('#lbImg'); img.src = imgUrl(w.image_path); img.alt = w.title || '';
+  const multi = shown.length > 1;
+  $('#lbPrev').style.display = multi ? '' : 'none'; $('#lbNext').style.display = multi ? '' : 'none';
+  const needLogin = fn => async () => { if (!user) closeLb(); await fn(); if ($('#lb').classList.contains('on')) openLb(lbI); };
+  $('#lbInfo').replaceChildren(
+    h('div', { class: 'lbt' }, w.title || 'Sin título'),
+    h('div', { class: 'lba' }, 'Por: ' + (w.author || 'anónimo')),
+    h('div', {}, (w.tags || []).map(t => h('a', { class: 'chip', onclick: () => { closeLb(); tagFilter = t; renderTags(); renderFeed(); window.scrollTo(0, 0); } }, '#' + t))),
+    h('div', { class: 'lbacts' },
+      user ? h('button', { class: 'btn', onclick: needLogin(() => toggleFav(w.id)) }, favs.has(w.id) ? '♥ Favorito' : '♡ Favorito') : null,
+      h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, '⚑ Reportar'),
+      socialOf(w.social_url) ? socialLink(socialOf(w.social_url)) : null),
+    isAdmin ? h('div', {}, h('div', { class: 'lbh' }, 'Admin: edita los tags'), tagEditor(w, () => { renderTags(); })) : null);
+  $('#lb').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function closeLb() { $('#lb').classList.remove('on'); document.body.style.overflow = ''; lbI = -1; }
+function navLb(d) { if (shown.length > 1) openLb((lbI + d + shown.length) % shown.length); }
+$('#lbClose').onclick = closeLb;
+$('#lbPrev').onclick = () => navLb(-1);
+$('#lbNext').onclick = () => navLb(1);
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!$('#lb').classList.contains('on') || ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') navLb(-1); else if (e.key === 'ArrowRight') navLb(1);
+});
+
+/* ----- contacto ----- */
+$('#copyDiscord').onclick = async () => {
+  try { await navigator.clipboard.writeText('onlynyko'); toast('Usuario de Discord copiado: onlynyko'); }
+  catch (e) { toast('Mi usuario de Discord es: onlynyko'); }
+};
+
+/* ----- búsqueda y NSFW ----- */
+$('#search').addEventListener('input', e => { query = e.target.value.trim(); renderFeed(); });
+$('#nsfwSw').addEventListener('change', e => {
+  if (e.target.checked) { e.target.checked = false; if (load('age18') === '1') setNsfw(true); else $('#ageModal').classList.add('on'); }
+  else setNsfw(false);
+});
+function setNsfw(on) {
+  nsfwOn = on; $('#nsfwSw').checked = on; tagFilter = '';
+  document.body.classList.toggle('nsfwmode', on);
+  $('#banner').textContent = on ? '🔞 Modo NSFW +18 — solo contenido para adultos' : BANNER_TXT;
+  renderTags(); renderFeed();
+}
+$('#ageYes').onclick = () => { store('age18', '1'); $('#ageModal').classList.remove('on'); setNsfw(true); };
+$('#ageNo').onclick = () => { $('#ageModal').classList.remove('on'); setNsfw(false); };
+
+/* ----- auth ----- */
+function openAuth() { $('#authModal').classList.add('on'); }
+$('#aCancel').onclick = () => $('#authModal').classList.remove('on');
+$('#authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#aEmail').value.trim(), password = $('#aPass').value;
+  $('#aSubmit').disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) toast(error.message === 'Invalid login credentials' ? 'Correo o contraseña incorrectos.' : error.message);
+  else { $('#authModal').classList.remove('on'); $('#aPass').value = ''; }
+  $('#aSubmit').disabled = false;
+});
+$('#aForgot').onclick = async e => {
+  e.preventDefault();
+  const email = $('#aEmail').value.trim();
+  if (!email) return toast('Escribe tu correo arriba y vuelve a pulsar aquí.');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  toast(error ? error.message : 'Si el correo existe, te enviamos un enlace para cambiar tu contraseña.');
+};
+$('#rCancel').onclick = () => $('#resetModal').classList.remove('on');
+$('#resetForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p1 = $('#rPass').value, p2 = $('#rPass2').value;
+  if (p1 !== p2) return toast('Las contraseñas no coinciden.');
+  $('#rSubmit').disabled = true;
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  $('#rSubmit').disabled = false;
+  if (error) return toast(error.message);
+  $('#resetModal').classList.remove('on');
+  $('#rPass').value = ''; $('#rPass2').value = '';
+  toast('Contraseña actualizada.');
+});
+$('#authBtn').onclick = async () => {
+  if (user) { await sb.auth.signOut(); toast('Sesión cerrada.'); } else openAuth();
+};
+async function onSession(session) {
+  user = session ? session.user : null;
+  isAdmin = false;
+  if (user) {
+    const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+    isAdmin = !!data;
+  }
+  $('#authBtn').textContent = user ? 'Salir' : 'Entrar';
+  $('#navMod').style.display = isAdmin ? '' : 'none';
+  if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
+  await loadFavs(); renderFeed();
+}
+sb.auth.onAuthStateChange((ev, session) => {
+  setTimeout(() => {
+    onSession(session);
+    if (ev === 'PASSWORD_RECOVERY') { $('#authModal').classList.remove('on'); $('#resetModal').classList.add('on'); }
+  }, 0);
+});
+
+/* ----- subir ----- */
+$('#upFile').addEventListener('change', e => {
+  const f = e.target.files[0], p = $('#upPrev');
+  if (!f) { p.style.display = 'none'; return; }
+  p.src = URL.createObjectURL(f); p.style.display = 'block';
+});
+async function toWebp(file) {
+  const bmp = await createImageBitmap(file);
+  const side = Math.max(bmp.width, bmp.height);
+  if (side < MIN_SIDE) throw new Error('La imagen es muy pequeña (mínimo ' + MIN_SIDE + ' px de lado largo).');
+  if (side > 12000) throw new Error('La imagen es demasiado grande (máximo 12000 px).');
+  const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  let blob;
+  for (let q = 0.85; q >= 0.45; q -= 0.1) {
+    blob = await new Promise(r => c.toBlob(r, 'image/webp', q));
+    if (blob && blob.size <= 1.9 * 1024 * 1024) break;
+  }
+  return blob;
+}
+$('#upForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!user) return openAuth();
+  const file = $('#upFile').files[0]; if (!file) return;
+  let title, author, tags, social;
+  try {
+    if (!ALLOWED_TYPES.includes(file.type)) throw new Error('Formato no permitido. Usa JPG, PNG, WebP o GIF.');
+    if (file.size > MAX_FILE_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_FILE_MB + ' MB.');
+    title = clean($('#upTitle').value); author = clean($('#upAuthor').value);
+    if (title.length < 3 || title.length > MAX_TITLE) throw new Error('El título debe tener de 3 a ' + MAX_TITLE + ' caracteres.');
+    if (author.length < 2 || author.length > MAX_AUTHOR) throw new Error('El autor debe tener de 2 a ' + MAX_AUTHOR + ' caracteres.');
+    tags = parseTags($('#upTags').value);
+    if (!tags.length) throw new Error('Agrega al menos 1 tag.');
+    social = parseSocial($('#upSocial').value);
+  } catch (err) { return toast(err.message); }
+  const btn = $('#upBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
+  try {
+    const blob = await toWebp(file);
+    if (!blob || blob.size > 2 * 1024 * 1024) throw new Error('La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.');
+    const ext = blob.type === 'image/webp' ? 'webp' : 'png';
+    const path = user.id + '/' + crypto.randomUUID() + '.' + ext;
+    const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false });
+    if (up.error) throw up.error;
+    const ins = await sb.from('works').insert({
+      user_id: user.id, title, author,
+      tags, nsfw: document.querySelector('input[name=upNsfw]:checked').value === '1',
+      image_path: path, social_url: social ? social.url : null, status: isAdmin ? ST.APPROVED : ST.PENDING
+    });
+    if (ins.error) { await sb.storage.from(BUCKET).remove([path]); throw ins.error; }
+    $('#upForm').reset(); $('#upPrev').style.display = 'none'; updCounters();
+    toast(isAdmin ? '¡Obra publicada!' : '¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.');
+    go('feed'); loadWorks();
+  } catch (err) { toast('No se pudo subir: ' + (err.message || err)); }
+  btn.disabled = false; btn.textContent = 'Enviar a revisión';
+});
+
+/* ----- añadir usuario (solo admins; la verificación real la hace la Edge Function) ----- */
+$('#nuGen').onclick = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  const r = crypto.getRandomValues(new Uint32Array(12));
+  $('#nuPass').value = Array.from(r, n => chars[n % chars.length]).join('');
+};
+$('#newUserForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#nuEmail').value.trim(), password = $('#nuPass').value, name = $('#nuName').value.trim();
+  const out = $('#nuResult'); out.textContent = '';
+  $('#nuSubmit').disabled = true;
+  const { error } = await sb.rpc('admin_create_user', { p_email: email, p_password: password, p_name: name });
+  $('#nuSubmit').disabled = false;
+  if (error) { out.textContent = 'Error: ' + error.message; return; }
+  out.textContent = 'Usuario creado. Correo: ' + email + ' · Contraseña: ' + password;
+  $('#newUserForm').reset();
+  toast('Usuario creado.');
+});
+
+/* ----- moderación ----- */
+async function loadMod() {
+  const list = $('#modList'); list.replaceChildren(); $('#modMsg').textContent = 'Cargando...';
+  const { data, error } = await sb.from('works').select('*')
+    .or('status.eq.' + ST.PENDING + ',reported.eq.true').order('created_at', { ascending: true });
+  if (error) { $('#modMsg').textContent = 'Error: ' + error.message; return; }
+  $('#modMsg').textContent = data.length ? data.length + ' pendiente(s) o reportada(s)' : 'Nada por revisar.';
+  data.forEach(w => {
+    const badges = h('div', {}, h('span', { class: 'badge' }, w.status), w.nsfw ? h('span', { class: 'badge' }, 'NSFW') : null, w.reported ? h('span', { class: 'badge' }, '⚑ reportada') : null);
+    const act = (label, cls, fn) => h('button', { class: 'btn ' + cls, onclick: async ev => { ev.target.disabled = true; await fn(); loadMod(); loadWorks(); } }, label);
+    list.append(h('div', { class: 'mod-item' },
+      h('img', { src: imgUrl(w.image_path), alt: '' }),
+      h('div', { class: 'info' }, badges, h('div', {}, h('b', {}, w.title || 'Sin título')), h('div', {}, 'por ' + (w.author || '')),
+        socialOf(w.social_url) ? h('div', {}, socialLink(socialOf(w.social_url))) : null,
+        tagEditor(w),
+        h('div', { class: 'btns' },
+          act('Aprobar', 'primary', () => setStatus(w.id, ST.APPROVED, false)),
+          act('Rechazar', '', () => setStatus(w.id, ST.REJECTED, false)),
+          act('Eliminar', 'danger', () => del(w))))));
+  });
+}
+async function setStatus(id, status, reported) {
+  const { error } = await sb.from('works').update({ status, reported }).eq('id', id);
+  if (error) toast('Error: ' + error.message);
+}
+async function del(w) {
+  if (!confirm('¿Eliminar esta obra para siempre?')) return;
+  const { error } = await sb.from('works').delete().eq('id', w.id);
+  if (error) return toast('Error: ' + error.message);
+  await sb.storage.from(BUCKET).remove([w.image_path]);
+}
+
+/* ----- inicio ----- */
+(async () => {
+  const hp = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (hp.get('error_code')) {
+    toast(hp.get('error_code') === 'otp_expired' ? 'El enlace venció o ya se usó. Pide uno nuevo desde «¿Has olvidado tu contraseña?».' : 'No se pudo validar el enlace.');
+    history.replaceState(null, '', location.pathname);
+  }
+  await loadWorks();
+  const { data } = await sb.auth.getSession();
+  if (data.session) onSession(data.session);
+})();
+</script>
+</body>
+</html>
