@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7a5cb0">
 <title>Share My Art!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,10 +109,57 @@ button{font:inherit;cursor:pointer}
 .lba{color:#d9c8f5;margin:2px 0 4px}
 .lbh{font-size:12px;color:#d9c8f5;margin-top:8px}
 .lbacts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.lbacts a.btn:hover{text-decoration:none}
-@media (max-width:560px){.lbn{width:42px;height:42px}.lbn.prev{left:6px}.lbn.next{right:6px}.lbinfo{left:10px;right:10px;bottom:10px;max-width:none}}
-@media (max-width:1100px){.feed{column-count:4}.nav{display:none}}
-@media (max-width:800px){.feed{column-count:3}}
-@media (max-width:560px){.feed{column-count:2}.search{flex-basis:100%;order:3;margin:0}.banner{height:110px}.mod-item{flex-direction:column}}
+/* ---------- adaptación a tablet y celular ---------- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+.nav a{display:inline-block}
+.tags{overflow-wrap:anywhere}
+@media (max-width:1100px){
+  .feed{column-count:4}
+  .nav{order:5;flex-basis:100%;overflow-x:auto;gap:10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .nav a{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(165,139,214,.5)}
+  .nav a:hover{text-decoration:none}
+}
+@media (max-width:800px){
+  .feed{column-count:3}
+  .bar{padding:12px 18px;gap:14px}
+}
+@media (max-width:560px){
+  .feed{column-count:2;column-gap:8px;margin:0 8px 28px}
+  .card{margin-bottom:8px}
+  /* barra superior: 3 filas, sin pegarse a la pantalla para no tapar el contenido */
+  .bar{position:static;margin:8px 8px 0;padding:10px 12px;gap:10px;border-radius:22px}
+  .logo{font-size:22px}
+  .sw{margin-left:auto;padding:8px 12px}
+  .btn{padding:9px 14px;min-height:38px}
+  .search{flex-basis:100%;order:3;margin:0;font-size:16px;padding:11px 16px}
+  .nav{order:4}
+  .banner{margin:10px 8px;height:96px;font-size:14px}
+  .tags{margin:0 8px 12px;white-space:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .empty{margin:24px 12px}
+  /* formularios: 16px evita el zoom automático de iOS al tocar un campo */
+  .panel{margin:12px 10px;padding:16px}
+  .panel input[type=text],.panel input[type=email],.panel input[type=password],.panel input[type=file],.tagedit input{font-size:16px}
+  .panel .row{flex-wrap:wrap;gap:10px}
+  .panel.rules{margin:12px 10px}
+  .modal{padding:10px;align-items:flex-start;overflow-y:auto}
+  .modal .panel{margin:auto;max-height:none}
+  .modal .btns .btn{flex:1 1 auto}
+  .contactbtns .btn{flex:1 1 auto;text-align:center}
+  .toast{bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100vw - 24px);text-align:center}
+  /* moderación */
+  .mod-item{flex-direction:column;margin:0 8px 10px}
+  .mod-item img{width:100%;height:auto;max-height:280px}
+  /* visor: imagen arriba, datos debajo (no se tapan entre sí) */
+  .lb.on{flex-direction:column;justify-content:center;gap:10px;padding:56px 0 10px}
+  .lb img{max-width:100vw;max-height:56vh;max-height:56dvh;border-radius:0}
+  .lbn{width:42px;height:42px;top:34%;font-size:20px}.lbn.prev{left:6px}.lbn.next{right:6px}
+  .lbx{top:8px;right:10px}
+  .lbinfo{position:static;width:calc(100% - 20px);max-width:none;max-height:32vh;max-height:32dvh;overflow-y:auto;padding:12px 16px;margin-bottom:env(safe-area-inset-bottom)}
+  .lbt{font-size:19px}
+  .lbacts .btn{flex:1 1 auto;text-align:center}
+}
+@media (max-width:360px){.logo{font-size:19px}.sw{font-size:13px;padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -277,6 +325,21 @@ button{font:inherit;cursor:pointer}
       <div id="nuResult" class="hint" style="margin-top:10px"></div>
     </form>
   </div>
+  <div class="panel" style="max-width:520px">
+    <h2>Cambiar contraseña de un usuario</h2>
+    <small class="hint">Escribe el correo del usuario y la contraseña nueva. Luego envíasela tú.</small>
+    <form id="pwForm">
+      <label for="pwEmail">Correo del usuario</label>
+      <input type="email" id="pwEmail" required autocomplete="off">
+      <label for="pwPass">Contraseña nueva (mínimo 8 caracteres)</label>
+      <input type="text" id="pwPass" required minlength="8" autocomplete="off">
+      <div class="btns">
+        <button type="button" class="btn" id="pwGen">Generar contraseña</button>
+        <button type="submit" class="btn primary" id="pwSubmit">Cambiar contraseña</button>
+      </div>
+      <div id="pwResult" class="hint" style="margin-top:10px"></div>
+    </form>
+  </div>
   <div style="margin:16px"><h2>Moderación</h2><div id="modMsg"></div></div>
   <div id="modList"></div>
 </section>
@@ -307,25 +370,7 @@ button{font:inherit;cursor:pointer}
         <button type="button" class="btn" id="aCancel">Cerrar</button>
         <button type="submit" class="btn primary" id="aSubmit">Entrar</button>
       </div>
-      <small class="hint" style="margin-top:12px"><a href="#" id="aForgot">¿Has olvidado tu contraseña?</a></small>
-    </form>
-  </div>
-</div>
-
-<!-- Modal nueva contraseña -->
-<div class="modal" id="resetModal">
-  <div class="panel">
-    <h2>Nueva contraseña</h2>
-    <small class="hint">Escribe la contraseña nueva para tu cuenta.</small>
-    <form id="resetForm">
-      <label for="rPass">Contraseña (mínimo 8 caracteres)</label>
-      <input type="password" id="rPass" required minlength="8" autocomplete="new-password">
-      <label for="rPass2">Repite la contraseña</label>
-      <input type="password" id="rPass2" required minlength="8" autocomplete="new-password">
-      <div class="btns">
-        <button type="button" class="btn" id="rCancel">Cancelar</button>
-        <button type="submit" class="btn primary" id="rSubmit">Guardar contraseña</button>
-      </div>
+      <small class="hint" style="margin-top:12px">¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.</small>
     </form>
   </div>
 </div>
@@ -599,26 +644,6 @@ $('#authForm').addEventListener('submit', async e => {
   else { $('#authModal').classList.remove('on'); $('#aPass').value = ''; }
   $('#aSubmit').disabled = false;
 });
-$('#aForgot').onclick = async e => {
-  e.preventDefault();
-  const email = $('#aEmail').value.trim();
-  if (!email) return toast('Escribe tu correo arriba y vuelve a pulsar aquí.');
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-  toast(error ? error.message : 'Si el correo existe, te enviamos un enlace para cambiar tu contraseña.');
-};
-$('#rCancel').onclick = () => $('#resetModal').classList.remove('on');
-$('#resetForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const p1 = $('#rPass').value, p2 = $('#rPass2').value;
-  if (p1 !== p2) return toast('Las contraseñas no coinciden.');
-  $('#rSubmit').disabled = true;
-  const { error } = await sb.auth.updateUser({ password: p1 });
-  $('#rSubmit').disabled = false;
-  if (error) return toast(error.message);
-  $('#resetModal').classList.remove('on');
-  $('#rPass').value = ''; $('#rPass2').value = '';
-  toast('Contraseña actualizada.');
-});
 $('#authBtn').onclick = async () => {
   if (user) { await sb.auth.signOut(); toast('Sesión cerrada.'); } else openAuth();
 };
@@ -634,12 +659,7 @@ async function onSession(session) {
   if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
   await loadFavs(); renderFeed();
 }
-sb.auth.onAuthStateChange((ev, session) => {
-  setTimeout(() => {
-    onSession(session);
-    if (ev === 'PASSWORD_RECOVERY') { $('#authModal').classList.remove('on'); $('#resetModal').classList.add('on'); }
-  }, 0);
-});
+sb.auth.onAuthStateChange((_ev, session) => { setTimeout(() => onSession(session), 0); });
 
 /* ----- subir ----- */
 $('#upFile').addEventListener('change', e => {
@@ -700,11 +720,23 @@ $('#upForm').addEventListener('submit', async e => {
 });
 
 /* ----- añadir usuario (solo admins; la verificación real la hace la Edge Function) ----- */
-$('#nuGen').onclick = () => {
+function genPass() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
   const r = crypto.getRandomValues(new Uint32Array(12));
-  $('#nuPass').value = Array.from(r, n => chars[n % chars.length]).join('');
-};
+  return Array.from(r, n => chars[n % chars.length]).join('');
+}
+$('#nuGen').onclick = () => { $('#nuPass').value = genPass(); };
+$('#pwGen').onclick = () => { $('#pwPass').value = genPass(); };
+$('#pwForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#pwEmail').value.trim(), password = $('#pwPass').value, out = $('#pwResult');
+  out.textContent = ''; $('#pwSubmit').disabled = true;
+  const { error } = await sb.rpc('admin_set_password', { p_email: email, p_password: password });
+  $('#pwSubmit').disabled = false;
+  if (error) { out.textContent = 'Error: ' + error.message; return; }
+  out.textContent = 'Contraseña cambiada. Correo: ' + email + ' · Nueva contraseña: ' + password;
+  $('#pwForm').reset(); toast('Contraseña cambiada.');
+});
 $('#newUserForm').addEventListener('submit', async e => {
   e.preventDefault();
   const email = $('#nuEmail').value.trim(), password = $('#nuPass').value, name = $('#nuName').value.trim();
@@ -752,11 +784,6 @@ async function del(w) {
 
 /* ----- inicio ----- */
 (async () => {
-  const hp = new URLSearchParams(location.hash.replace(/^#/, ''));
-  if (hp.get('error_code')) {
-    toast(hp.get('error_code') === 'otp_expired' ? 'El enlace venció o ya se usó. Pide uno nuevo desde «¿Has olvidado tu contraseña?».' : 'No se pudo validar el enlace.');
-    history.replaceState(null, '', location.pathname);
-  }
   await loadWorks();
   const { data } = await sb.auth.getSession();
   if (data.session) onSession(data.session);
