@@ -19,6 +19,9 @@ body.nsfwmode .sw{background:#7a1620}
 body.nsfwmode .btn{background:#7a1620}body.nsfwmode .btn:hover{background:#9b1f2c}
 body.nsfwmode .btn.primary{background:#ffe3e3;color:#4a0d14;border-color:#ffe3e3}
 body.nsfwmode .banner{background:#4a0d14;border-color:#b3262e;color:#ffdcdc}
+/* con imagen: proporción 3:1 (1500×500), alto máximo 300px; si la pantalla es muy ancha se recorta arriba y abajo */
+.banner.has-img{height:auto;aspect-ratio:3/1;max-width:900px;max-height:300px;margin-left:auto;margin-right:auto;padding:0;display:block}
+.banner.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 body.nsfwmode .tags,body.nsfwmode .empty,body.nsfwmode .cap span{color:#ffcccc}
 body.nsfwmode .card{background:#3a0b11;border-color:#b3262e}
 body.nsfwmode .wrap{background:#2a070c}
@@ -28,7 +31,6 @@ body.nsfwmode .chip{background:#6b1019}
 body.nsfwmode .lb{background:rgba(25,3,6,.93)}
 body.nsfwmode .lbinfo{background:rgba(40,6,10,.96);border-left-color:#e03a46}
 body.nsfwmode .foot,body.nsfwmode .hint{color:#ffcccc}
-body.nsfwmode .ic.fav.on{color:#ff6b81}
 
 body{margin:0;background:#7a5cb0;font-family:"Nunito",Verdana,Tahoma,sans-serif;font-size:15px;color:#fbf7ff}
 a{color:#f3eaff;text-decoration:none;cursor:pointer}a:hover{color:#fff;text-decoration:underline}
@@ -45,7 +47,7 @@ button{font:inherit;cursor:pointer}
 .btn.danger{background:#8b2f4a;border-color:#c46a85}
 .btn:disabled{opacity:.5;cursor:default}
 .view{display:none}.view.on{display:block}
-.banner{margin:16px;height:150px;border:1px solid #a58bd6;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#634694;color:#f0e5ff;text-align:center;padding:12px}
+.banner{margin:16px;height:150px;overflow:hidden;border:1px solid #a58bd6;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#634694;color:#f0e5ff;text-align:center;padding:12px}
 .tags{margin:0 16px 14px;color:#f0e5ff}
 .tags a{margin-right:10px;display:inline-block}
 .tags a.on{font-weight:bold;text-decoration:underline;color:#fff}
@@ -60,7 +62,6 @@ button{font:inherit;cursor:pointer}
 .cap span{font-size:11px;color:#f0e5ff}
 .acts{display:flex;gap:10px;align-items:center;margin-top:2px}
 .ic{background:none;border:0;color:#f0e5ff;padding:0;font-size:15px}
-.ic.fav.on{color:#ff8fb3}
 .empty{margin:30px 16px;text-align:center;color:#f0e5ff}
 .panel{max-width:620px;margin:24px auto;padding:22px;background:rgba(48,26,86,.7);border:1px solid #a58bd6;border-radius:12px}
 .panel h2{margin:0 0 12px}
@@ -135,6 +136,7 @@ body{overflow-x:hidden}
   .search{flex-basis:100%;order:3;margin:0;font-size:16px;padding:11px 16px}
   .nav{order:4}
   .banner{margin:10px 8px;height:96px;font-size:14px}
+  .banner.has-img{height:auto;max-width:none;max-height:none;margin:10px 8px}
   .tags{margin:0 8px 12px;white-space:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
   .empty{margin:24px 12px}
   /* formularios: 16px evita el zoom automático de iOS al tocar un campo */
@@ -406,8 +408,41 @@ const SOCIALS = [['x.com', 'X'], ['twitter.com', 'X'], ['instagram.com', 'Instag
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
-let user = null, isAdmin = false, works = [], favs = new Set();
+let user = null, isAdmin = false, works = [];
 const BANNER_TXT = document.querySelector('#banner').textContent;
+/* banners: sfwbanner.* y nsfwbanner.* junto a index.html (1500×500). Prueba varias extensiones; si no hay imagen, deja el texto. */
+const BANNER_EXT = ['png', 'jpg', 'jpeg', 'webp'];
+const bannerCache = {};
+function findBanner(name) {
+  if (!bannerCache[name]) bannerCache[name] = new Promise(res => {
+    let i = 0;
+    const next = () => {
+      if (i >= BANNER_EXT.length) return res(null);
+      const src = name + '.' + BANNER_EXT[i++];
+      const im = new Image();
+      im.onload = () => res(src);
+      im.onerror = next;
+      im.src = src;
+    };
+    next();
+  });
+  return bannerCache[name];
+}
+async function setBanner(on) {
+  const el = document.querySelector('#banner');
+  const src = await findBanner(on ? 'nsfwbanner' : 'sfwbanner');
+  if (document.body.classList.contains('nsfwmode') !== on) return; // el modo cambió mientras cargaba
+  if (src) {
+    const img = document.createElement('img');
+    img.src = src; img.decoding = 'async';
+    img.alt = on ? 'Share My Art! — Modo NSFW +18' : 'Share My Art!';
+    el.replaceChildren(img); el.classList.add('has-img');
+  } else {
+    el.classList.remove('has-img');
+    el.textContent = on ? '🔞 Modo NSFW +18 — solo contenido para adultos' : BANNER_TXT;
+  }
+}
+setBanner(false);
 let nsfwOn = false, query = '', tagFilter = '', signUp = false, shown = [];
 
 function h(tag, props = {}, ...kids) {
@@ -473,30 +508,10 @@ function renderFeed() {
 }
 function card(w, i) {
   const wrap = h('div', { class: 'wrap', onclick: () => openLb(i) }, h('img', { class: 'art', src: imgUrl(w.image_path), alt: w.title || '', loading: 'lazy' }));
-  const fav = h('button', { class: 'ic fav' + (favs.has(w.id) ? ' on' : ''), title: 'Favorito', onclick: () => toggleFav(w.id) }, favs.has(w.id) ? '♥' : '♡');
   const rep = h('button', { class: 'ic', title: 'Reportar', onclick: () => report(w.id) }, '⚑');
   return h('div', { class: 'card' }, wrap,
     h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || 'Sin título'), h('span', {}, 'por ' + (w.author || 'anónimo')),
-      h('div', { class: 'acts' }, user ? fav : null, rep)));
-}
-async function toggleFav(id) {
-  if (!user) { openAuth(); toast('Entra para guardar favoritos.'); return; }
-  if (favs.has(id)) {
-    const { error } = await sb.from('favorites').delete().eq('user_id', user.id).eq('work_id', id);
-    if (error) return toast('Error: ' + error.message);
-    favs.delete(id);
-  } else {
-    const { error } = await sb.from('favorites').insert({ user_id: user.id, work_id: id });
-    if (error) return toast('Error: ' + error.message);
-    favs.add(id);
-  }
-  renderFeed();
-}
-async function loadFavs() {
-  favs = new Set();
-  if (!user) return;
-  const { data } = await sb.from('favorites').select('work_id').eq('user_id', user.id);
-  (data || []).forEach(r => favs.add(r.work_id));
+      h('div', { class: 'acts' }, rep)));
 }
 async function report(id) {
   if (user && !confirm('¿Reportar esta obra a moderación?')) return;
@@ -594,7 +609,6 @@ function openLb(i) {
     h('div', { class: 'lba' }, 'Por: ' + (w.author || 'anónimo')),
     h('div', {}, (w.tags || []).map(t => h('a', { class: 'chip', onclick: () => { closeLb(); tagFilter = t; renderTags(); renderFeed(); window.scrollTo(0, 0); } }, '#' + t))),
     h('div', { class: 'lbacts' },
-      user ? h('button', { class: 'btn', onclick: needLogin(() => toggleFav(w.id)) }, favs.has(w.id) ? '♥ Favorito' : '♡ Favorito') : null,
       h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, '⚑ Reportar'),
       socialOf(w.social_url) ? socialLink(socialOf(w.social_url)) : null),
     isAdmin ? h('div', {}, h('div', { class: 'lbh' }, 'Admin: edita los tags'), tagEditor(w, () => { renderTags(); })) : null);
@@ -626,7 +640,7 @@ $('#nsfwSw').addEventListener('change', e => {
 function setNsfw(on) {
   nsfwOn = on; $('#nsfwSw').checked = on; tagFilter = '';
   document.body.classList.toggle('nsfwmode', on);
-  $('#banner').textContent = on ? '🔞 Modo NSFW +18 — solo contenido para adultos' : BANNER_TXT;
+  setBanner(on);
   renderTags(); renderFeed();
 }
 $('#ageYes').onclick = () => { store('age18', '1'); $('#ageModal').classList.remove('on'); setNsfw(true); };
@@ -657,7 +671,7 @@ async function onSession(session) {
   $('#authBtn').textContent = user ? 'Salir' : 'Entrar';
   $('#navMod').style.display = isAdmin ? '' : 'none';
   if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
-  await loadFavs(); renderFeed();
+  renderFeed();
 }
 sb.auth.onAuthStateChange((_ev, session) => { setTimeout(() => onSession(session), 0); });
 
