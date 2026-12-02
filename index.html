@@ -71,6 +71,8 @@ button{font:inherit;cursor:pointer}
 .panel .row label{margin:0;display:flex;gap:6px;align-items:center}
 .panel .chk{display:flex;gap:8px;align-items:flex-start;margin:14px 0}
 .panel ul{padding-left:18px;line-height:1.6}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.names span{border:1px solid #a58bd6;border-radius:999px;padding:5px 13px;background:rgba(36,16,56,.5);font-size:14px}
+body.nsfwmode .names span{border-color:#b3262e;background:rgba(30,4,8,.6)}
 .panel.rules{max-width:760px}.panel.rules h3{margin:20px 0 6px}.panel.rules p{line-height:1.6}
 .panel.rules details{border:1px solid #a58bd6;border-radius:8px;padding:8px 14px;margin:8px 0;background:rgba(36,16,56,.5)}
 .panel.rules summary{cursor:pointer;font-weight:bold;padding:4px 0}
@@ -172,6 +174,7 @@ body{overflow-x:hidden}
     <a data-go="feed">Inicio</a>
     <a data-go="rules">Reglas</a>
     <a data-go="upload">Subir Arte</a>
+    <a data-go="credits">Agradecimientos</a>
     <a data-go="mod" id="navMod" style="display:none">Moderación</a>
   </nav>
   <input class="search" id="search" type="search" placeholder="Buscar por título, autor o tag..." aria-label="Buscar">
@@ -290,6 +293,22 @@ body{overflow-x:hidden}
 </section>
 
 <!-- CONTACTO (subir arte para visitantes) -->
+<section class="view" id="v-credits">
+  <div class="panel rules">
+    <h2>Agradecimientos</h2>
+
+    <h3>Equipo de desarrollo</h3>
+    <p>Este proyecto se llevó a cabo por <b>Nyght Development</b>.</p>
+    <p><b>Dirección del proyecto:</b> OnlyNyko<br><b>Programación y diseño:</b> OnlyNyko</p>
+    <p><b>Feedback y testing:</b></p>
+    <div class="names"><span>Mapl3</span><span>ModS</span><span>TM_PRZR</span><span>Julycajas20</span><span>Ovejaconlag</span></div>
+
+    <h3>Artist Corner, el proyecto original</h3>
+    <p>También agradecemos a todas las personas que participaron en el proyecto original, el <b>Artist Corner</b>, por haber formado parte de la comunidad y por todo lo que aportaron para que esto fuera posible.</p>
+    <div class="names"><span>Angel_030</span><span>headachecoffee</span><span>JACKO</span><span>ZefLuvz</span><span>Brok3926</span><span>Daxywt</span><span>Danispooky19</span><span>Djinn Leaneth</span><span>el_gust</span><span>ERRIDOdraws</span><span>HYSTERIA</span><span>Jenni</span><span>Jesu</span><span>Kotta</span><span>leshuga</span><span>Mahonesa</span><span>Me_Ko</span><span>Mtzuwu</span><span>mONCHHICHI</span><span>MrRaulPL</span><span>MrTempestad</span><span>nexo99</span><span>Optimistic</span><span>Pelato</span><span>ren_arev</span><span>RubinXV</span><span>SIX</span><span>Sonnet</span><span>Stormy</span><span>Tempo</span><span>Tercomapache</span><span>ThePitchers</span><span>Tonyspocks1</span><span>Varie:3</span><span>Washavalaca</span><span>Kaizer</span><span>Luckybun</span><span>Tonalli</span><span>Meno</span><span>Vidian</span><span>VADER</span><span>Tobias</span></div>
+  </div>
+</section>
+
 <section class="view" id="v-contact">
   <div class="panel">
     <h2>Subir Arte</h2>
