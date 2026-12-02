@@ -51,7 +51,8 @@ button{font:inherit;cursor:pointer}
 .tags{margin:0 16px 14px;color:#f0e5ff}
 .tags a{margin-right:10px;display:inline-block}
 .tags a.on{font-weight:bold;text-decoration:underline;color:#fff}
-.feed{column-count:6;column-gap:10px;margin:0 16px 40px}
+.feed{--cols:6;display:flex;gap:10px;align-items:flex-start;margin:0 16px 40px}
+.fcol{flex:1 1 0;min-width:0}
 .card{break-inside:avoid;margin-bottom:10px;background:#8a6dc2;border:1px solid #a58bd6;border-radius:4px;padding:4px}
 .wrap{position:relative;overflow:hidden;border-radius:2px;background:#634694}
 .art{display:block;width:100%;height:auto;border-radius:2px}
@@ -112,23 +113,69 @@ body.nsfwmode .names span{border-color:#b3262e;background:rgba(30,4,8,.6)}
 .lba{color:#d9c8f5;margin:2px 0 4px}
 .lbh{font-size:12px;color:#d9c8f5;margin-top:8px}
 .lbacts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.lbacts a.btn:hover{text-decoration:none}
+/* perfiles */
+.pf{max-width:760px;margin:16px auto 0;padding:0 8px}
+.pf-top{aspect-ratio:3/1;max-height:260px;width:100%;border-radius:12px 12px 0 0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.pf-info .bio{white-space:pre-wrap}
+/* editor de perfil (estilo X) */
+#pfModal{align-items:flex-start;overflow-y:auto}
+#pfModal .panel{max-width:600px;padding:0;margin:auto;overflow:hidden}
+.ed-head{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.ed-head h2{margin:0;flex:1;font-size:18px}
+.ed-x{background:none;border:0;color:#fff;font-size:20px;width:34px;height:34px;border-radius:50%}
+.ed-x:hover{background:rgba(255,255,255,.15)}
+.ed-bn{position:relative;aspect-ratio:3/1;background-size:cover;background-position:center}
+.ed-tools{position:absolute;inset:0;display:flex;gap:14px;align-items:center;justify-content:center;background:rgba(20,8,40,.35)}
+.ed-ic{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,8,40,.72);color:#fff;font-size:18px;cursor:pointer}
+.ed-ic:hover{background:rgba(20,8,40,.9)}
+.ed-av{position:relative;width:96px;height:96px;margin:-48px 0 0 18px}
+.ed-av .av{width:96px;height:96px}
+.ed-av .ed-tools{border-radius:50%;background:rgba(20,8,40,.4)}
+.ed-av .ed-ic{width:38px;height:38px;font-size:16px}
+.ed-body{padding:4px 18px 18px}
+.ed-cnt{float:right;font-size:12px;color:#d9c8f5}
+.panel textarea{width:100%;min-height:92px;resize:vertical;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit;line-height:1.4}
+.ed-btnrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+/* recortador */
+.cr-wrap{position:relative;margin:0 auto;overflow:hidden;border-radius:8px;background:#000;touch-action:none;cursor:grab}
+.cr-wrap:active{cursor:grabbing}
+.cr-wrap canvas{display:block}
+.cr-round{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(20,8,40,.6);pointer-events:none;border:2px solid #fff}
+.cr-z{display:flex;gap:10px;align-items:center;margin-top:14px}
+.cr-z input{flex:1}
+@media (max-width:560px){
+  .panel textarea{font-size:16px}
+  .ed-av{width:80px;height:80px;margin-top:-40px}
+  .ed-av .av{width:80px;height:80px;font-size:32px}
+}
+
+.pf-main{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;padding:0 18px;margin-top:-44px}
+.av{width:96px;height:96px;border-radius:50%;border:4px solid #7a5cb0;object-fit:cover;background:#634694;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#fff;flex:none}
+body.nsfwmode .av{border-color:#150508}
+.pf-info{padding:8px 18px 14px}
+.pf-info h2{margin:0}.pf-info p{margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
+.panel .cols{display:flex;gap:10px}
+.panel .cols label{margin:0;position:relative;display:inline-block}
+.cols input{position:absolute;opacity:0}
+.cdot{width:30px;height:30px;border-radius:50%;display:block;border:2px solid transparent}
+.cols input:checked+.cdot{border-color:#fff;box-shadow:0 0 0 2px #241038}
 /* ---------- adaptación a tablet y celular ---------- */
 html{-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
 .nav a{display:inline-block}
 .tags{overflow-wrap:anywhere}
 @media (max-width:1100px){
-  .feed{column-count:4}
+  .feed{--cols:4}
   .nav{order:5;flex-basis:100%;overflow-x:auto;gap:10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
   .nav a{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(165,139,214,.5)}
   .nav a:hover{text-decoration:none}
 }
 @media (max-width:800px){
-  .feed{column-count:3}
+  .feed{--cols:3}
   .bar{padding:12px 18px;gap:14px}
 }
 @media (max-width:560px){
-  .feed{column-count:2;column-gap:8px;margin:0 8px 28px}
+  .feed{--cols:2;gap:8px;margin:0 8px 28px}
   .card{margin-bottom:8px}
   /* barra superior: 3 filas, sin pegarse a la pantalla para no tapar el contenido */
   .bar{position:static;margin:8px 8px 0;padding:10px 12px;gap:10px;border-radius:22px}
@@ -175,6 +222,7 @@ body{overflow-x:hidden}
     <a data-go="rules">Reglas</a>
     <a data-go="upload">Subir Arte</a>
     <a data-go="credits">Agradecimientos</a>
+    <a id="navMe" style="display:none">Mi perfil</a>
     <a data-go="mod" id="navMod" style="display:none">Moderación</a>
   </nav>
   <input class="search" id="search" type="search" placeholder="Buscar por título, autor o tag..." aria-label="Buscar">
@@ -309,6 +357,13 @@ body{overflow-x:hidden}
   </div>
 </section>
 
+<!-- PERFIL -->
+<section class="view" id="v-profile">
+  <div class="pf" id="pf"></div>
+  <main class="feed" id="pfFeed"></main>
+  <div class="empty" id="pfEmpty" style="display:none"></div>
+</section>
+
 <section class="view" id="v-contact">
   <div class="panel">
     <h2>Subir Arte</h2>
@@ -374,6 +429,46 @@ body{overflow-x:hidden}
       <button class="btn" id="ageNo">Cancelar</button>
       <button class="btn primary" id="ageYes">Tengo 18 o más</button>
     </div>
+  </div>
+</div>
+
+<!-- Modal editar perfil -->
+<div class="modal" id="pfModal">
+  <div class="panel">
+    <form id="pfForm">
+      <div class="ed-head">
+        <button type="button" class="ed-x" id="pfCancel" aria-label="Cerrar">✕</button>
+        <h2>Editar perfil</h2>
+        <button type="submit" class="btn primary" id="pfSave">Guardar</button>
+      </div>
+      <div class="ed-bn" id="edBn">
+        <div class="ed-tools">
+          <button type="button" class="ed-ic" id="edBnPick" title="Cambiar banner" aria-label="Cambiar banner">📷</button>
+          <button type="button" class="ed-ic" id="edBnAdj" title="Ajustar banner" aria-label="Ajustar banner">✂️</button>
+          <button type="button" class="ed-ic" id="edBnDel" title="Quitar banner" aria-label="Quitar banner">✕</button>
+        </div>
+      </div>
+      <div class="ed-av" id="edAv">
+        <div id="edAvImg"></div>
+        <div class="ed-tools">
+          <button type="button" class="ed-ic" id="edAvPick" title="Cambiar foto" aria-label="Cambiar foto">📷</button>
+          <button type="button" class="ed-ic" id="edAvDel" title="Quitar foto" aria-label="Quitar foto">✕</button>
+        </div>
+      </div>
+      <input type="file" id="pfBnFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      <input type="file" id="pfAvFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      <div class="ed-body">
+        <small class="hint">Banner 3:1 (se guarda a 1500×500, máx. 350 KB) · Foto 256×256 (máx. 90 KB). Siempre aptos para todo público.</small>
+        <label for="pfName">Nombre de artista</label>
+        <input type="text" id="pfName" maxlength="30" required autocomplete="off">
+        <label for="pfBio">Descripción <span class="ed-cnt" id="pfBioCnt">0/160</span></label>
+        <textarea id="pfBio" maxlength="160" placeholder="Cuéntanos sobre ti…"></textarea>
+        <label for="pfSocial">Red social (opcional)</label>
+        <input type="text" id="pfSocial" inputmode="url" maxlength="200" placeholder="https://instagram.com/tu_usuario" autocomplete="off">
+        <label>Color del banner (si no tienes imagen)</label>
+        <div class="cols" id="pfCols"></div>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -462,7 +557,7 @@ async function setBanner(on) {
   }
 }
 setBanner(false);
-let nsfwOn = false, query = '', tagFilter = '', signUp = false, shown = [];
+let nsfwOn = false, query = '', tagFilter = '', signUp = false, shown = [], lbList = [];
 
 function h(tag, props = {}, ...kids) {
   const e = document.createElement(tag);
@@ -486,6 +581,7 @@ function load(k) { try { return localStorage.getItem(k); } catch (e) { return nu
 function go(view) {
   if (view === 'upload' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
   if (view === 'mod' && !isAdmin) return;
+  if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
   if (view === 'mod') loadMod();
   if (view === 'contact' && !$('#contactNote').textContent) $('#contactNote').style.display = 'none';
@@ -523,13 +619,39 @@ function renderFeed() {
   });
   const feed = $('#feed'); feed.replaceChildren();
   showEmpty(list.length ? '' : (visible().length ? 'No hay resultados para esa búsqueda.' : (nsfwOn ? 'Aún no hay obras NSFW publicadas.' : 'Aún no hay obras publicadas.')));
-  shown = list; list.forEach((w, i) => feed.append(card(w, i)));
+  shown = list;
+  feed._cards = list.map((w, i) => card(w, i, list));
+  layoutFeed(feed);
 }
-function card(w, i) {
-  const wrap = h('div', { class: 'wrap', onclick: () => openLb(i) }, h('img', { class: 'art', src: imgUrl(w.image_path), alt: w.title || '', loading: 'lazy' }));
+/* masonry en columnas: cada tarjeta va a la columna más baja, sin huecos a la derecha */
+let lastCols = 0, layoutT = 0;
+const feedCols = f => Math.max(1, parseInt(getComputedStyle(f || $('#feed')).getPropertyValue('--cols')) || 1);
+function layoutFeed(feed) {
+  feed = feed instanceof Element ? feed : $('#feed');
+  const cards = feed._cards || [], n = feedCols(feed);
+  lastCols = n;
+  const cols = Array.from({ length: n }, () => h('div', { class: 'fcol' }));
+  const hts = new Array(n).fill(0);
+  const cw = Math.max(80, (feed.clientWidth || window.innerWidth) / n);
+  cards.forEach(c => {
+    const im = c.querySelector('img');
+    const ratio = im && im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1;
+    let k = 0; for (let j = 1; j < n; j++) if (hts[j] < hts[k]) k = j;
+    cols[k].append(c); hts[k] += cw * ratio + 70;
+  });
+  feed.replaceChildren(...cols);
+}
+let pressing = false;
+['pointerdown'].forEach(ev => document.addEventListener(ev, () => { pressing = true; }, true));
+['pointerup', 'pointercancel', 'click'].forEach(ev => document.addEventListener(ev, () => { setTimeout(() => { pressing = false; }, 0); }, true));
+function relayoutSoon() { clearTimeout(layoutT); layoutT = setTimeout(() => {
+    if (pressing) return relayoutSoon(); layoutFeed($('#feed')); layoutFeed($('#pfFeed')); }, 120); }
+window.addEventListener('resize', () => { if (feedCols() !== lastCols) { layoutFeed($('#feed')); layoutFeed($('#pfFeed')); } });
+function card(w, i, list) {
+  const wrap = h('div', { class: 'wrap', onclick: () => { lbList = list; openLb(i); } }, h('img', { class: 'art', src: imgUrl(w.image_path), alt: w.title || '', onload: relayoutSoon }));
   const rep = h('button', { class: 'ic', title: 'Reportar', onclick: () => report(w.id) }, '⚑');
   return h('div', { class: 'card' }, wrap,
-    h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || 'Sin título'), h('span', {}, 'por ' + (w.author || 'anónimo')),
+    h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || 'Sin título'), h('span', {}, 'por ', authorEl(w)),
       h('div', { class: 'acts' }, rep)));
 }
 async function report(id) {
@@ -614,27 +736,31 @@ function tagEditor(w, onDone) {
 }
 
 /* ----- visor de imágenes ----- */
-let lbI = -1;
+let lbI = -1, lbId = null;
 function openLb(i) {
-  if (i < 0 || i >= shown.length) return;
+  if (i < 0 || i >= lbList.length) return;
   lbI = i;
-  const w = shown[i];
-  const img = $('#lbImg'); img.src = imgUrl(w.image_path); img.alt = w.title || '';
-  const multi = shown.length > 1;
+  const w = lbList[i]; lbId = w.id;
+  const img = $('#lbImg'); img.removeAttribute('src'); img.src = imgUrl(w.image_path); img.alt = w.title || '';
+  const multi = lbList.length > 1;
   $('#lbPrev').style.display = multi ? '' : 'none'; $('#lbNext').style.display = multi ? '' : 'none';
-  const needLogin = fn => async () => { if (!user) closeLb(); await fn(); if ($('#lb').classList.contains('on')) openLb(lbI); };
+  const needLogin = fn => async () => { if (!user) closeLb(); await fn(); if ($('#lb').classList.contains('on')) { const k = lbList.findIndex(x => x.id === lbId); if (k >= 0) openLb(k); else closeLb(); } };
   $('#lbInfo').replaceChildren(
     h('div', { class: 'lbt' }, w.title || 'Sin título'),
-    h('div', { class: 'lba' }, 'Por: ' + (w.author || 'anónimo')),
-    h('div', {}, (w.tags || []).map(t => h('a', { class: 'chip', onclick: () => { closeLb(); tagFilter = t; renderTags(); renderFeed(); window.scrollTo(0, 0); } }, '#' + t))),
+    h('div', { class: 'lba' }, 'Por: ', authorEl(w)),
+    h('div', {}, (w.tags || []).map(t => h('a', { class: 'chip', onclick: () => { closeLb(); go('feed'); tagFilter = t; renderTags(); renderFeed(); window.scrollTo(0, 0); } }, '#' + t))),
     h('div', { class: 'lbacts' },
       h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, '⚑ Reportar'),
       socialOf(w.social_url) ? socialLink(socialOf(w.social_url)) : null),
     isAdmin ? h('div', {}, h('div', { class: 'lbh' }, 'Admin: edita los tags'), tagEditor(w, () => { renderTags(); })) : null);
   $('#lb').classList.add('on'); document.body.style.overflow = 'hidden';
 }
-function closeLb() { $('#lb').classList.remove('on'); document.body.style.overflow = ''; lbI = -1; }
-function navLb(d) { if (shown.length > 1) openLb((lbI + d + shown.length) % shown.length); }
+function closeLb() { $('#lb').classList.remove('on'); document.body.style.overflow = ''; lbI = -1; lbId = null; }
+function navLb(d) {
+  if (lbList.length < 2) return;
+  let k = lbList.findIndex(x => x.id === lbId); if (k < 0) k = lbI;
+  openLb((k + d + lbList.length) % lbList.length);
+}
 $('#lbClose').onclick = closeLb;
 $('#lbPrev').onclick = () => navLb(-1);
 $('#lbNext').onclick = () => navLb(1);
@@ -651,7 +777,11 @@ $('#copyDiscord').onclick = async () => {
 };
 
 /* ----- búsqueda y NSFW ----- */
-$('#search').addEventListener('input', e => { query = e.target.value.trim(); renderFeed(); });
+$('#search').addEventListener('input', e => {
+  query = e.target.value.trim();
+  if ($('#v-profile').classList.contains('on')) go('feed');
+  renderFeed();
+});
 $('#nsfwSw').addEventListener('change', e => {
   if (e.target.checked) { e.target.checked = false; if (load('age18') === '1') setNsfw(true); else $('#ageModal').classList.add('on'); }
   else setNsfw(false);
@@ -661,6 +791,7 @@ function setNsfw(on) {
   document.body.classList.toggle('nsfwmode', on);
   setBanner(on);
   renderTags(); renderFeed();
+  if ($('#v-profile').classList.contains('on')) showProfile(curUid);
 }
 $('#ageYes').onclick = () => { store('age18', '1'); $('#ageModal').classList.remove('on'); setNsfw(true); };
 $('#ageNo').onclick = () => { $('#ageModal').classList.remove('on'); setNsfw(false); };
@@ -691,6 +822,8 @@ async function onSession(session) {
   $('#navMod').style.display = isAdmin ? '' : 'none';
   if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
   renderFeed();
+  $('#navMe').style.display = user ? '' : 'none';
+  if ($('#v-profile').classList.contains('on')) showProfile(curUid);
 }
 sb.auth.onAuthStateChange((_ev, session) => { setTimeout(() => onSession(session), 0); });
 
@@ -815,9 +948,226 @@ async function del(w) {
   await sb.storage.from(BUCKET).remove([w.image_path]);
 }
 
+/* ----- perfiles ----- */
+const PCOL = ['#5b3f94', '#2f6f8f', '#2e7d5b', '#b0507a', '#a8742a', '#4a4a5a'];
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const AV_MAX_KB = 90;
+let curUid = null;
+const profCache = {};
+function authorEl(w) {
+  const name = w.author || 'anónimo';
+  return w.user_id ? h('a', { onclick: () => openProfile(w.user_id) }, name) : name;
+}
+function avEl(p, name) {
+  const letter = () => h('div', { class: 'av' }, (name || '?').trim().charAt(0).toUpperCase());
+  if (!p || !p.avatar_v) return letter();
+  const src = sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
+  return h('img', { class: 'av', src, alt: '', decoding: 'async', onerror: ev => ev.target.replaceWith(letter()) });
+}
+function openProfile(uid) {
+  closeLb();
+  if (location.hash === '#u/' + uid) showProfile(uid); else location.hash = 'u/' + uid;
+}
+function route() {
+  const m = location.hash.match(/^#u\/(.+)$/);
+  if (m && UUID_RE.test(m[1])) showProfile(m[1]);
+  else if ($('#v-profile').classList.contains('on')) go('feed');
+}
+async function showProfile(uid) {
+  const first = curUid !== uid; curUid = uid;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-profile'));
+  if (!(uid in profCache)) {
+    const { data } = await sb.from('profiles').select('*').eq('user_id', uid).maybeSingle();
+    profCache[uid] = data || null;
+  }
+  if (curUid !== uid) return;
+  const p = profCache[uid], all = works.filter(w => w.user_id === uid);
+  const name = (p && p.name) || (all[0] && all[0].author) || 'Artista';
+  const so = p && socialOf(p.social_url);
+  $('#pf').replaceChildren(
+    h('div', { class: 'pf-top', style: 'background-color:' + PCOL[(p && p.color) || 0] + (p && p.banner_v ? ";background-image:url('" + bnUrl(p) + "')" : '') }),
+    h('div', { class: 'pf-main' }, avEl(p, name),
+      user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, 'Editar perfil') : null),
+    h('div', { class: 'pf-info' }, h('h2', {}, name), p && p.bio ? h('p', { class: 'bio' }, p.bio) : null,
+      h('span', { class: 'hint' }, all.length + ' obra(s) publicada(s)'), so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null));
+  const list = all.filter(w => !!w.nsfw === nsfwOn), feed = $('#pfFeed');
+  shown = list; feed._cards = list.map((w, i) => card(w, i, list)); layoutFeed(feed);
+  const e = $('#pfEmpty');
+  e.textContent = list.length ? '' : (all.length ? 'No hay obras ' + (nsfwOn ? 'NSFW' : 'SFW') + ' de este artista.' : 'Este artista aún no tiene obras publicadas.');
+  e.style.display = list.length ? 'none' : 'block';
+  if (first) window.scrollTo(0, 0);
+}
+/* ----- imágenes de perfil ----- */
+const BN_W = 1500, BN_H = 500, BN_MAX_KB = 350, AV_PX = 256, BIO_MAX = 160;
+const avUrl = p => sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
+const bnUrl = p => sb.storage.from('banners').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.banner_v;
+const cleanBio = v => v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+
+async function encodeWebp(canvas, maxKB) {
+  for (let q = 0.88; q >= 0.3; q -= 0.08) {
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/webp', q));
+    if (blob && blob.type === 'image/webp' && blob.size <= maxKB * 1024) return blob;
+  }
+  return null;
+}
+function checkImgFile(f) {
+  if (!ALLOWED_TYPES.includes(f.type)) throw new Error('Formato no permitido. Usa JPG, PNG, WebP o GIF.');
+  if (f.size > MAX_FILE_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_FILE_MB + ' MB.');
+}
+/* Recortador: arrastra para mover, rueda o barra para acercar. Devuelve un Blob WebP o null si se cancela. */
+async function cropImage(src, o) {
+  let bmp;
+  try { bmp = await createImageBitmap(src); } catch (e) { toast('No se pudo leer la imagen.'); return null; }
+  return new Promise(resolve => {
+    const vw = Math.max(200, Math.min(o.aspect > 1 ? 520 : 340, window.innerWidth - 70)), vh = Math.round(vw / o.aspect);
+    const minS = Math.max(vw / bmp.width, vh / bmp.height);
+    let z = 1, cx = bmp.width / 2, cy = bmp.height / 2;
+    const cv = h('canvas', { width: vw * 2, height: vh * 2 }); cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
+    const wrap = h('div', { class: 'cr-wrap' }, cv, o.round ? h('div', { class: 'cr-round' }) : null);
+    wrap.style.width = vw + 'px'; wrap.style.height = vh + 'px';
+    const zoom = h('input', { type: 'range', min: '1', max: '4', step: '0.01', value: '1' });
+    const clamp = () => {
+      const s = minS * z, hw = vw / (2 * s), hh = vh / (2 * s);
+      cx = Math.min(Math.max(cx, hw), bmp.width - hw); cy = Math.min(Math.max(cy, hh), bmp.height - hh);
+    };
+    const paint = (c, W, H) => {
+      const s = minS * z, sw = vw / s, sh = vh / s, g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H);
+      g.drawImage(bmp, cx - sw / 2, cy - sh / 2, sw, sh, 0, 0, W, H);
+    };
+    const redraw = () => { clamp(); paint(cv, cv.width, cv.height); };
+    let drag = null;
+    wrap.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener('pointermove', e => {
+      if (!drag) return; const s = minS * z;
+      cx -= (e.clientX - drag.x) / s; cy -= (e.clientY - drag.y) / s; drag = { x: e.clientX, y: e.clientY }; redraw();
+    });
+    const end = () => { drag = null; };
+    wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
+    wrap.addEventListener('wheel', e => { e.preventDefault(); z = Math.min(4, Math.max(1, z - e.deltaY * 0.002)); zoom.value = z; redraw(); }, { passive: false });
+    zoom.addEventListener('input', () => { z = +zoom.value; redraw(); });
+
+    const close = v => { m.remove(); bmp.close && bmp.close(); resolve(v); };
+    const ok = h('button', { type: 'button', class: 'btn primary', onclick: async () => {
+      ok.disabled = true;
+      const out = document.createElement('canvas'); out.width = o.outW; out.height = o.outH; paint(out, o.outW, o.outH);
+      const blob = await encodeWebp(out, o.maxKB);
+      if (!blob) { ok.disabled = false; return toast('La imagen no se pudo reducir al límite de ' + o.maxKB + ' KB. Prueba con otra.'); }
+      close(blob);
+    } }, 'Aplicar');
+    const m = h('div', { class: 'modal on' }, h('div', { class: 'panel', style: 'max-width:' + (vw + 60) + 'px' },
+      h('h2', {}, o.title), wrap,
+      h('div', { class: 'cr-z' }, h('span', {}, '🔍−'), zoom, h('span', {}, '🔍+')),
+      h('small', { class: 'hint' }, 'Arrastra para mover la imagen. ' + (o.hint || '')),
+      h('div', { class: 'btns' }, h('button', { type: 'button', class: 'btn', onclick: () => close(null) }, 'Cancelar'), ok)));
+    document.body.append(m); redraw();
+  });
+}
+
+PCOL.forEach((c, i) => $('#pfCols').append(h('label', {}, h('input', { type: 'radio', name: 'pfColor', value: String(i) }), h('span', { class: 'cdot', style: 'background:' + c }))));
+$('#navMe').onclick = () => { if (user) openProfile(user.id); };
+
+/* estado del editor: undefined = sin cambios, null = quitar, {blob,url,src} = nueva */
+let ed = {};
+const colorSel = () => +(document.querySelector('input[name=pfColor]:checked') || { value: 0 }).value;
+function paintEd() {
+  const old = profCache[user.id] || {}, bnEl = $('#edBn');
+  let bn = null;
+  if (ed.bn) bn = ed.bn.url; else if (ed.bn === undefined && old.banner_v) bn = bnUrl({ user_id: user.id, banner_v: old.banner_v });
+  bnEl.style.backgroundColor = PCOL[colorSel()];
+  bnEl.style.backgroundImage = bn ? "url('" + bn + "')" : 'none';
+  $('#edBnDel').style.display = bn ? '' : 'none';
+  $('#edBnAdj').style.display = ed.bn || (ed.bn === undefined && old.banner_v) ? '' : 'none';
+  let av = null;
+  if (ed.av) av = ed.av.url; else if (ed.av === undefined && old.avatar_v) av = avUrl({ user_id: user.id, avatar_v: old.avatar_v });
+  const nm = $('#pfName').value;
+  const letter = () => h('div', { class: 'av' }, (nm || '?').trim().charAt(0).toUpperCase());
+  $('#edAvImg').replaceChildren(av ? h('img', { class: 'av', src: av, alt: '', onerror: ev => ev.target.replaceWith(letter()) }) : letter());
+  $('#edAvDel').style.display = av ? '' : 'none';
+}
+function freeEd() { [ed.av, ed.bn].forEach(x => x && URL.revokeObjectURL(x.url)); ed = {}; }
+function closeEdit() { freeEd(); $('#pfModal').classList.remove('on'); }
+function openEdit() {
+  const p = profCache[user.id] || {};
+  freeEd();
+  $('#pfName').value = p.name || (works.find(w => w.user_id === user.id) || {}).author || '';
+  $('#pfBio').value = p.bio || ''; $('#pfSocial').value = p.social_url || '';
+  $('#pfBioCnt').textContent = $('#pfBio').value.length + '/' + BIO_MAX;
+  document.querySelector('input[name=pfColor][value="' + (p.color || 0) + '"]').checked = true;
+  paintEd(); $('#pfModal').classList.add('on');
+}
+$('#pfCancel').onclick = closeEdit;
+$('#pfBio').addEventListener('input', e => { $('#pfBioCnt').textContent = e.target.value.length + '/' + BIO_MAX; });
+$('#pfName').addEventListener('input', paintEd);
+$('#pfCols').addEventListener('change', paintEd);
+
+async function pickImage(kind, file, reuse) {
+  try {
+    const isBn = kind === 'bn';
+    if (!reuse) checkImgFile(file);
+    const blob = await cropImage(file, isBn
+      ? { aspect: BN_W / BN_H, outW: BN_W, outH: BN_H, maxKB: BN_MAX_KB, title: 'Ajustar banner', hint: 'Proporción 3:1.' }
+      : { aspect: 1, outW: AV_PX, outH: AV_PX, maxKB: AV_MAX_KB, title: 'Ajustar foto de perfil', round: true, hint: 'Se muestra en círculo.' });
+    if (!blob) return;
+    if (ed[kind]) URL.revokeObjectURL(ed[kind].url);
+    ed[kind] = { blob, url: URL.createObjectURL(blob), src: file };
+    paintEd();
+  } catch (err) { toast(err.message || String(err)); }
+}
+$('#edBnPick').onclick = () => $('#pfBnFile').click();
+$('#edAvPick').onclick = () => $('#pfAvFile').click();
+$('#pfBnFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) pickImage('bn', f); };
+$('#pfAvFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) pickImage('av', f); };
+/* ajustar de nuevo: usa la imagen original recién elegida, o descarga la actual */
+$('#edBnAdj').onclick = async () => {
+  try {
+    let src = ed.bn && ed.bn.src;
+    if (!src) {
+      const old = profCache[user.id] || {};
+      const r = await fetch(bnUrl({ user_id: user.id, banner_v: old.banner_v }));
+      if (!r.ok) throw new Error('No se pudo cargar el banner actual.');
+      src = await r.blob();
+    }
+    pickImage('bn', src, true);
+  } catch (err) { toast(err.message || String(err)); }
+};
+$('#edBnDel').onclick = () => { if (ed.bn) URL.revokeObjectURL(ed.bn.url); ed.bn = null; paintEd(); };
+$('#edAvDel').onclick = () => { if (ed.av) URL.revokeObjectURL(ed.av.url); ed.av = null; paintEd(); };
+
+$('#pfForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#pfSave'); btn.disabled = true;
+  try {
+    const old = profCache[user.id] || {};
+    const name = clean($('#pfName').value), bio = cleanBio($('#pfBio').value), so = parseSocial($('#pfSocial').value);
+    if (name.length < 2 || name.length > MAX_AUTHOR) throw new Error('El nombre debe tener de 2 a ' + MAX_AUTHOR + ' caracteres.');
+    if (bio.length > BIO_MAX) throw new Error('La descripción admite hasta ' + BIO_MAX + ' caracteres.');
+    const row = { user_id: user.id, name, bio: bio || null, social_url: so ? so.url : null, color: colorSel(),
+      avatar_v: old.avatar_v || null, banner_v: old.banner_v || null, updated_at: new Date().toISOString() };
+    for (const [kind, bucket, field] of [['av', 'avatars', 'avatar_v'], ['bn', 'banners', 'banner_v']]) {
+      const path = user.id + '.webp';
+      if (ed[kind]) {
+        const up = await sb.storage.from(bucket).upload(path, ed[kind].blob, { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
+        if (up.error) throw up.error;
+        row[field] = Date.now();
+      } else if (ed[kind] === null && old[field]) {
+        const r = await sb.storage.from(bucket).remove([path]);
+        if (r.error) throw r.error;
+        row[field] = null;
+      }
+    }
+    const { error } = await sb.from('profiles').upsert(row);
+    if (error) throw error;
+    profCache[user.id] = row; closeEdit(); toast('Perfil guardado.');
+    showProfile(user.id);
+  } catch (err) { toast('No se pudo guardar: ' + (err.message || err)); }
+  btn.disabled = false;
+});
+
 /* ----- inicio ----- */
 (async () => {
   await loadWorks();
+  route(); window.addEventListener('hashchange', route);
   const { data } = await sb.auth.getSession();
   if (data.session) onSession(data.session);
 })();
