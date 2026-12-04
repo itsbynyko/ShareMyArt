@@ -154,6 +154,28 @@ body.nsfwmode .names span{border-color:#b3262e;background:rgba(30,4,8,.6)}
 body.nsfwmode .av{border-color:#150508}
 .pf-info{padding:8px 18px 14px}
 .pf-info h2{margin:0}.pf-info p{margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
+/* insignias de perfil */
+.pf-badges{display:flex;gap:10px;flex-wrap:wrap;padding:0 18px 18px}
+.bdg{flex:1 1 220px;max-width:330px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid #a58bd6;background:rgba(36,16,56,.6);color:#fff;text-align:left;font:inherit}
+.bdg-ic{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:rgba(0,0,0,.25)}
+.bdg-ic.ph{display:flex;align-items:center;justify-content:center;font-size:20px;color:#d9c8f5}
+.bdg-tx{display:flex;flex-direction:column;min-width:0}
+.bdg-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdg-tx span{font-size:12px;color:#d9c8f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdg.mine,button.bdg{cursor:pointer}
+.bdg.mine:hover,button.bdg:hover{background:rgba(91,63,148,.6)}
+.bdg.add{border-style:dashed;color:#d9c8f5}
+.bdg-plus{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.bd-grid{display:grid;gap:8px;margin-top:12px;max-height:50vh;overflow-y:auto}
+.bdg.pick{max-width:none}
+.bdg.sel{border-color:#f6efff;box-shadow:0 0 0 2px #f6efff}
+@media (max-width:560px){.bdg{flex-basis:100%;max-width:none}}
+.panel select{width:100%;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit}
+.bda-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bda-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(36,16,56,.6);border:1px solid #a58bd6;border-radius:999px;padding:4px 6px 4px 12px;font-size:13px}
+.bda-chip button{background:none;border:0;color:#fff;cursor:pointer;width:22px;height:22px;border-radius:50%}
+.bda-chip button:hover{background:rgba(255,255,255,.18)}
+#bdaCat{max-height:46vh;overflow-y:auto;margin-top:10px}
 .panel .cols{display:flex;gap:10px}
 .panel .cols label{margin:0;position:relative;display:inline-block}
 .cols input{position:absolute;opacity:0}
@@ -385,6 +407,24 @@ body{overflow-x:hidden}
 <!-- MODERACION -->
 <section class="view" id="v-mod">
   <div class="panel" style="max-width:520px">
+    <h2>Insignias</h2>
+    <small class="hint">Da o quita insignias a un usuario. Las de logros también se dan solas.</small>
+    <label for="bdaUser">Usuario</label>
+    <select id="bdaUser"></select>
+    <label for="bdaUid">…o pega su ID de usuario (opcional)</label>
+    <input type="text" id="bdaUid" autocomplete="off" placeholder="00000000-0000-0000-0000-000000000000">
+    <div class="bda-chips" id="bdaOwned"></div>
+    <label for="bdaBadge">Insignia a dar</label>
+    <select id="bdaBadge"></select>
+    <div class="btns"><button type="button" class="btn primary" id="bdaGive">Dar insignia</button></div>
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:bold">Iconos de las insignias</summary>
+      <small class="hint">PNG de máximo 30 KB. Toca "Icono" para subir o cambiar el de cada insignia.</small>
+      <div id="bdaCat"></div>
+    </details>
+    <input type="file" id="bdaFile" accept="image/png" hidden>
+  </div>
+  <div class="panel" style="max-width:520px">
     <h2>Añadir usuario</h2>
     <small class="hint">Crea la cuenta de un artista. Después envíale su correo y contraseña; podrá entrar de inmediato.</small>
     <form id="newUserForm">
@@ -505,6 +545,19 @@ body{overflow-x:hidden}
 
 <div class="toast" id="toast"></div>
 
+<!-- Modal elegir insignia -->
+<div class="modal" id="bdModal">
+  <div class="panel">
+    <h2>Elegir insignia</h2>
+    <small class="hint" id="bdHint"></small>
+    <div class="bd-grid" id="bdGrid"></div>
+    <div class="btns">
+      <button type="button" class="btn danger" id="bdNone">Quitar</button>
+      <button type="button" class="btn" id="bdClose">Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ====== CONFIGURACIÓN ====== */
@@ -583,7 +636,7 @@ function go(view) {
   if (view === 'mod' && !isAdmin) return;
   if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
-  if (view === 'mod') loadMod();
+  if (view === 'mod') { loadMod(); loadBdAdmin(); }
   if (view === 'contact' && !$('#contactNote').textContent) $('#contactNote').style.display = 'none';
   window.scrollTo(0, 0);
 }
@@ -980,6 +1033,7 @@ async function showProfile(uid) {
     const { data } = await sb.from('profiles').select('*').eq('user_id', uid).maybeSingle();
     profCache[uid] = data || null;
   }
+  await loadBadges();
   if (curUid !== uid) return;
   const p = profCache[uid], all = works.filter(w => w.user_id === uid);
   const name = (p && p.name) || (all[0] && all[0].author) || 'Artista';
@@ -989,7 +1043,8 @@ async function showProfile(uid) {
     h('div', { class: 'pf-main' }, avEl(p, name),
       user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, 'Editar perfil') : null),
     h('div', { class: 'pf-info' }, h('h2', {}, name), p && p.bio ? h('p', { class: 'bio' }, p.bio) : null,
-      h('span', { class: 'hint' }, all.length + ' obra(s) publicada(s)'), so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null));
+      h('span', { class: 'hint' }, all.length + ' obra(s) publicada(s)'), so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null),
+    ...[badgeRow(p, uid)].filter(Boolean));
   const list = all.filter(w => !!w.nsfw === nsfwOn), feed = $('#pfFeed');
   shown = list; feed._cards = list.map((w, i) => card(w, i, list)); layoutFeed(feed);
   const e = $('#pfEmpty');
@@ -1158,11 +1213,129 @@ $('#pfForm').addEventListener('submit', async e => {
     }
     const { error } = await sb.from('profiles').upsert(row);
     if (error) throw error;
-    profCache[user.id] = row; closeEdit(); toast('Perfil guardado.');
+    profCache[user.id] = { ...old, ...row }; closeEdit(); toast('Perfil guardado.');
     showProfile(user.id);
   } catch (err) { toast('No se pudo guardar: ' + (err.message || err)); }
   btn.disabled = false;
 });
+
+/* ----- insignias de perfil ----- */
+let BADGES = null, badgeErr = ''; // id -> insignia (catálogo pequeño)
+const sqlHint = m => /schema cache|does not exist|relation/i.test(m || '') ? ' (¿ya ejecutaste el SQL de insignias en Supabase?)' : '';
+async function loadBadges(force) {
+  if (BADGES && !force) return BADGES;
+  const { data, error } = await sb.from('badges').select('*');
+  if (error) { badgeErr = error.message; BADGES = BADGES || {}; return BADGES; }
+  badgeErr = ''; BADGES = {}; (data || []).forEach(b => BADGES[b.id] = b);
+  return BADGES;
+}
+function badgeIcon(b) {
+  const src = sb.storage.from('badges').getPublicUrl(b.id + '.png').data.publicUrl + '?v=' + (b.icon_v || 1);
+  return h('img', { class: 'bdg-ic', src, alt: '', decoding: 'async', loading: 'lazy', onerror: ev => ev.target.replaceWith(h('div', { class: 'bdg-ic ph' }, '★')) });
+}
+function badgeInfo(b) {
+  return h('div', { class: 'bdg-tx' }, h('b', {}, b.name), h('span', {}, b.description || (b.kind === 'achievement' ? 'Logro' : 'Comunidad')));
+}
+function badgeRow(p, uid) {
+  const mine = !!user && user.id === uid;
+  const slots = [1, 2].map(n => {
+    const b = p && BADGES && BADGES[p['badge' + n]];
+    if (b) return h('div', Object.assign({ class: 'bdg' + (mine ? ' mine' : ''), title: b.description || b.name }, mine ? { onclick: () => openBadgePick(n) } : {}), badgeIcon(b), badgeInfo(b));
+    return mine ? h('button', { class: 'bdg add', type: 'button', onclick: () => openBadgePick(n) }, h('span', { class: 'bdg-plus' }, '+'), 'Añadir insignia') : null;
+  });
+  return slots.some(Boolean) ? h('div', { class: 'pf-badges' }, slots) : null;
+}
+let bdSlot = 0;
+async function openBadgePick(slot) {
+  if (!user) return;
+  bdSlot = slot;
+  $('#bdModal').classList.add('on');
+  $('#bdHint').textContent = 'Casilla ' + slot + ' de 2. Elige una de tus insignias.';
+  const grid = $('#bdGrid');
+  grid.replaceChildren(h('small', { class: 'hint' }, 'Cargando…'));
+  await loadBadges(!BADGES || !Object.keys(BADGES).length);
+  if (badgeErr) { grid.replaceChildren(h('small', { class: 'hint' }, 'No se pudo cargar el catálogo: ' + badgeErr + sqlHint(badgeErr))); return; }
+  const { data, error } = await sb.from('user_badges').select('badge_id').eq('user_id', user.id);
+  if (error) { grid.replaceChildren(h('small', { class: 'hint' }, 'No se pudieron cargar tus insignias: ' + error.message + sqlHint(error.message))); return; }
+  const p = profCache[user.id] || {}, other = p['badge' + (slot === 1 ? 2 : 1)];
+  const ids = (data || []).map(r => r.badge_id).filter(id => BADGES[id] && id !== other);
+  grid.replaceChildren(...(ids.length ? ids.map(id => h('button', { class: 'bdg pick' + (p['badge' + slot] === id ? ' sel' : ''), type: 'button', onclick: () => setBadge(id) }, badgeIcon(BADGES[id]), badgeInfo(BADGES[id])))
+    : [h('small', { class: 'hint' }, 'Aún no tienes insignias para mostrar.')]));
+}
+async function setBadge(id) {
+  const old = profCache[user.id] || {};
+  const name = old.name || (works.find(w => w.user_id === user.id) || {}).author || 'Artista';
+  const row = { user_id: user.id, name, color: old.color || 0, ['badge' + bdSlot]: id, updated_at: new Date().toISOString() };
+  const { error } = await sb.from('profiles').upsert(row);
+  if (error) { toast('No se pudo guardar la insignia: ' + (error.message || error)); return; }
+  profCache[user.id] = { ...old, ...row };
+  $('#bdModal').classList.remove('on'); showProfile(user.id);
+}
+$('#bdNone').onclick = () => setBadge(null);
+$('#bdClose').onclick = () => $('#bdModal').classList.remove('on');
+
+/* ----- admin de insignias ----- */
+const bdaUid = () => { const t = $('#bdaUid').value.trim(); return UUID_RE.test(t) ? t : $('#bdaUser').value; };
+async function loadBdAdmin() {
+  if (!isAdmin) return;
+  await loadBadges(true);
+  const { data: ps } = await sb.from('profiles').select('user_id,name');
+  const map = new Map();
+  (ps || []).forEach(p => map.set(p.user_id, p.name || ''));
+  works.forEach(w => { if (w.user_id && !map.get(w.user_id)) map.set(w.user_id, w.author || ''); });
+  const sel = $('#bdaUser'), keep = sel.value;
+  sel.replaceChildren(...[...map].sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => h('option', { value: id }, (n || 'Sin nombre') + ' · ' + id.slice(0, 8))));
+  if (keep && map.has(keep)) sel.value = keep;
+  const all = Object.values(BADGES), by = k => all.filter(b => b.kind === k).sort((a, b) => a.name.localeCompare(b.name));
+  $('#bdaBadge').replaceChildren(
+    h('optgroup', { label: 'Comunidad' }, by('community').map(b => h('option', { value: b.id }, b.name))),
+    h('optgroup', { label: 'Logros' }, by('achievement').map(b => h('option', { value: b.id }, b.name))));
+  bdaRenderCat(); bdaRefresh();
+  if (badgeErr) toast('Insignias: ' + badgeErr + sqlHint(badgeErr));
+}
+async function bdaRefresh() {
+  const uid = bdaUid(), box = $('#bdaOwned');
+  if (!uid) { box.replaceChildren(); return; }
+  const { data, error } = await sb.from('user_badges').select('badge_id').eq('user_id', uid);
+  if (error) { box.replaceChildren(h('small', { class: 'hint' }, 'Error: ' + error.message)); return; }
+  box.replaceChildren(...(data || []).map(r => h('span', { class: 'bda-chip' }, (BADGES[r.badge_id] || { name: r.badge_id }).name,
+    h('button', { type: 'button', title: 'Quitar', onclick: async () => {
+      const { error } = await sb.from('user_badges').delete().eq('user_id', uid).eq('badge_id', r.badge_id);
+      if (error) { toast('Error: ' + error.message); return; }
+      delete profCache[uid]; bdaRefresh();
+    } }, '✕'))));
+  if (!data || !data.length) box.append(h('small', { class: 'hint' }, 'Este usuario no tiene insignias.'));
+}
+$('#bdaUser').addEventListener('change', bdaRefresh);
+$('#bdaUid').addEventListener('change', bdaRefresh);
+$('#bdaGive').onclick = async ev => {
+  const uid = bdaUid(), badge = $('#bdaBadge').value;
+  if (!uid || !badge) { toast('Elige un usuario y una insignia.'); return; }
+  ev.target.disabled = true;
+  const { error } = await sb.from('user_badges').insert({ user_id: uid, badge_id: badge });
+  ev.target.disabled = false;
+  if (error) { toast(error.code === '23505' ? 'Ya tiene esa insignia.' : 'No se pudo dar la insignia: ' + error.message); return; }
+  toast('Insignia otorgada.'); delete profCache[uid]; bdaRefresh();
+};
+let bdaIconFor = null;
+function bdaRenderCat() {
+  const list = Object.values(BADGES || {}).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
+  $('#bdaCat').replaceChildren(...list.map(b => h('div', { class: 'bdg', style: 'max-width:none;margin-bottom:8px' }, badgeIcon(b), badgeInfo(b),
+    h('button', { type: 'button', class: 'btn', style: 'margin-left:auto', onclick: () => { bdaIconFor = b; $('#bdaFile').click(); } }, 'Icono'))));
+}
+$('#bdaFile').addEventListener('change', async ev => {
+  const f = ev.target.files[0], b = bdaIconFor; ev.target.value = '';
+  if (!f || !b) return;
+  if (f.type !== 'image/png') { toast('El icono debe ser PNG.'); return; }
+  if (f.size > 30 * 1024) { toast('El icono pesa ' + Math.round(f.size / 1024) + ' KB; el máximo es 30 KB.'); return; }
+  const up = await sb.storage.from('badges').upload(b.id + '.png', f, { contentType: 'image/png', upsert: true, cacheControl: '31536000' });
+  if (up.error) { toast('No se pudo subir: ' + up.error.message); return; }
+  const v = Date.now();
+  const { error } = await sb.from('badges').update({ icon_v: v }).eq('id', b.id);
+  if (error) { toast('Subido, pero no se pudo actualizar: ' + error.message); return; }
+  b.icon_v = v; toast('Icono actualizado.'); bdaRenderCat();
+});
+
 
 /* ----- inicio ----- */
 (async () => {
