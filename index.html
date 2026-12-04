@@ -171,6 +171,11 @@ body.nsfwmode .av{border-color:#150508}
 .bdg.sel{border-color:#f6efff;box-shadow:0 0 0 2px #f6efff}
 @media (max-width:560px){.bdg{flex-basis:100%;max-width:none}}
 .panel select{width:100%;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit}
+.th-row{display:flex;align-items:center;gap:10px;margin:6px 0}.th-row span{width:60px}
+.th-row input[type=color]{width:44px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+#v-profile[data-pbtn] #pf .btn{background:var(--pbtn);border-color:var(--pbd,var(--pbtn));color:var(--pbtnt)}
+#v-profile[data-pbtn] #pf .btn:hover{filter:brightness(1.12);text-decoration:none}
+#v-profile[data-pbd] .card,#v-profile[data-pbd] .av,#v-profile[data-pbd] .btn,#v-profile[data-pbd] .bdg{border-color:var(--pbd)}
 .bda-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .bda-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(36,16,56,.6);border:1px solid #a58bd6;border-radius:999px;padding:4px 6px 4px 12px;font-size:13px}
 .bda-chip button{background:none;border:0;color:#fff;cursor:pointer;width:22px;height:22px;border-radius:50%}
@@ -419,7 +424,7 @@ body{overflow-x:hidden}
     <div class="btns"><button type="button" class="btn primary" id="bdaGive">Dar insignia</button></div>
     <details style="margin-top:14px">
       <summary style="cursor:pointer;font-weight:bold">Iconos de las insignias</summary>
-      <small class="hint">PNG de máximo 30 KB. Toca "Icono" para subir o cambiar el de cada insignia.</small>
+      <small class="hint">PNG de máximo 30 KB. Toca "Icono" para subir o cambiar el de cada insignia, y el cuadro de color para cambiar el color de su contenedor.</small>
       <div id="bdaCat"></div>
     </details>
     <input type="file" id="bdaFile" accept="image/png" hidden>
@@ -507,6 +512,11 @@ body{overflow-x:hidden}
         <input type="text" id="pfSocial" inputmode="url" maxlength="200" placeholder="https://instagram.com/tu_usuario" autocomplete="off">
         <label>Color del banner (si no tienes imagen)</label>
         <div class="cols" id="pfCols"></div>
+        <label>Colores de tu perfil (solo se ven al entrar a tu perfil)</label>
+        <div class="th-row"><span>Fondo</span><input type="color" id="pfBgCol"><button type="button" class="btn" id="pfBgClr">Quitar</button></div>
+        <div class="th-row"><span>Bordes</span><input type="color" id="pfBdCol"><button type="button" class="btn" id="pfBdClr">Quitar</button></div>
+        <div class="th-row"><span>Botones</span><input type="color" id="pfBtCol"><button type="button" class="btn" id="pfBtClr">Quitar</button></div>
+        <small class="hint">Si eliges un fondo muy claro, se oscurece solo para que el texto se lea.</small>
       </div>
     </form>
   </div>
@@ -634,6 +644,7 @@ function load(k) { try { return localStorage.getItem(k); } catch (e) { return nu
 function go(view) {
   if (view === 'upload' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
   if (view === 'mod' && !isAdmin) return;
+  if (view !== 'profile') applyProfileTheme(null);
   if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
   if (view === 'mod') { loadMod(); loadBdAdmin(); }
@@ -1035,6 +1046,7 @@ async function showProfile(uid) {
   }
   await loadBadges();
   if (curUid !== uid) return;
+  applyProfileTheme(profCache[uid]);
   const p = profCache[uid], all = works.filter(w => w.user_id === uid);
   const name = (p && p.name) || (all[0] && all[0].author) || 'Artista';
   const so = p && socialOf(p.social_url);
@@ -1141,7 +1153,7 @@ function paintEd() {
   $('#edAvDel').style.display = av ? '' : 'none';
 }
 function freeEd() { [ed.av, ed.bn].forEach(x => x && URL.revokeObjectURL(x.url)); ed = {}; }
-function closeEdit() { freeEd(); $('#pfModal').classList.remove('on'); }
+function closeEdit() { freeEd(); $('#pfModal').classList.remove('on'); if (user) applyProfileTheme(profCache[user.id]); }
 function openEdit() {
   const p = profCache[user.id] || {};
   freeEd();
@@ -1149,6 +1161,8 @@ function openEdit() {
   $('#pfBio').value = p.bio || ''; $('#pfSocial').value = p.social_url || '';
   $('#pfBioCnt').textContent = $('#pfBio').value.length + '/' + BIO_MAX;
   document.querySelector('input[name=pfColor][value="' + (p.color || 0) + '"]').checked = true;
+  edTheme = { bg: HEX_RE.test(p.bg_color || '') ? p.bg_color : null, bd: HEX_RE.test(p.bd_color || '') ? p.bd_color : null, bt: HEX_RE.test(p.btn_color || '') ? p.btn_color : null };
+  paintTheme(false);
   paintEd(); $('#pfModal').classList.add('on');
 }
 $('#pfCancel').onclick = closeEdit;
@@ -1197,7 +1211,7 @@ $('#pfForm').addEventListener('submit', async e => {
     const name = clean($('#pfName').value), bio = cleanBio($('#pfBio').value), so = parseSocial($('#pfSocial').value);
     if (name.length < 2 || name.length > MAX_AUTHOR) throw new Error('El nombre debe tener de 2 a ' + MAX_AUTHOR + ' caracteres.');
     if (bio.length > BIO_MAX) throw new Error('La descripción admite hasta ' + BIO_MAX + ' caracteres.');
-    const row = { user_id: user.id, name, bio: bio || null, social_url: so ? so.url : null, color: colorSel(),
+    const row = { user_id: user.id, name, bio: bio || null, social_url: so ? so.url : null, color: colorSel(), bg_color: edTheme.bg, bd_color: edTheme.bd, btn_color: edTheme.bt,
       avatar_v: old.avatar_v || null, banner_v: old.banner_v || null, updated_at: new Date().toISOString() };
     for (const [kind, bucket, field] of [['av', 'avatars', 'avatar_v'], ['bn', 'banners', 'banner_v']]) {
       const path = user.id + '.webp';
@@ -1233,6 +1247,11 @@ function badgeIcon(b) {
   const src = sb.storage.from('badges').getPublicUrl(b.id + '.png').data.publicUrl + '?v=' + (b.icon_v || 1);
   return h('img', { class: 'bdg-ic', src, alt: '', decoding: 'async', loading: 'lazy', onerror: ev => ev.target.replaceWith(h('div', { class: 'bdg-ic ph' }, '★')) });
 }
+const HEX_RE = /^#[0-9a-f]{6}$/i;
+function badgeStyle(b) {
+  const c = b && b.color;
+  return c && HEX_RE.test(c) ? 'background:linear-gradient(135deg,' + c + '66,' + c + '26),rgba(36,16,56,.85);border-color:' + c : '';
+}
 function badgeInfo(b) {
   return h('div', { class: 'bdg-tx' }, h('b', {}, b.name), h('span', {}, b.description || (b.kind === 'achievement' ? 'Logro' : 'Comunidad')));
 }
@@ -1240,7 +1259,7 @@ function badgeRow(p, uid) {
   const mine = !!user && user.id === uid;
   const slots = [1, 2].map(n => {
     const b = p && BADGES && BADGES[p['badge' + n]];
-    if (b) return h('div', Object.assign({ class: 'bdg' + (mine ? ' mine' : ''), title: b.description || b.name }, mine ? { onclick: () => openBadgePick(n) } : {}), badgeIcon(b), badgeInfo(b));
+    if (b) return h('div', Object.assign({ class: 'bdg' + (mine ? ' mine' : ''), title: b.description || b.name, style: badgeStyle(b) }, mine ? { onclick: () => openBadgePick(n) } : {}), badgeIcon(b), badgeInfo(b));
     return mine ? h('button', { class: 'bdg add', type: 'button', onclick: () => openBadgePick(n) }, h('span', { class: 'bdg-plus' }, '+'), 'Añadir insignia') : null;
   });
   return slots.some(Boolean) ? h('div', { class: 'pf-badges' }, slots) : null;
@@ -1259,7 +1278,7 @@ async function openBadgePick(slot) {
   if (error) { grid.replaceChildren(h('small', { class: 'hint' }, 'No se pudieron cargar tus insignias: ' + error.message + sqlHint(error.message))); return; }
   const p = profCache[user.id] || {}, other = p['badge' + (slot === 1 ? 2 : 1)];
   const ids = (data || []).map(r => r.badge_id).filter(id => BADGES[id] && id !== other);
-  grid.replaceChildren(...(ids.length ? ids.map(id => h('button', { class: 'bdg pick' + (p['badge' + slot] === id ? ' sel' : ''), type: 'button', onclick: () => setBadge(id) }, badgeIcon(BADGES[id]), badgeInfo(BADGES[id])))
+  grid.replaceChildren(...(ids.length ? ids.map(id => h('button', { class: 'bdg pick' + (p['badge' + slot] === id ? ' sel' : ''), type: 'button', style: badgeStyle(BADGES[id]), onclick: () => setBadge(id) }, badgeIcon(BADGES[id]), badgeInfo(BADGES[id])))
     : [h('small', { class: 'hint' }, 'Aún no tienes insignias para mostrar.')]));
 }
 async function setBadge(id) {
@@ -1320,8 +1339,16 @@ $('#bdaGive').onclick = async ev => {
 let bdaIconFor = null;
 function bdaRenderCat() {
   const list = Object.values(BADGES || {}).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
-  $('#bdaCat').replaceChildren(...list.map(b => h('div', { class: 'bdg', style: 'max-width:none;margin-bottom:8px' }, badgeIcon(b), badgeInfo(b),
-    h('button', { type: 'button', class: 'btn', style: 'margin-left:auto', onclick: () => { bdaIconFor = b; $('#bdaFile').click(); } }, 'Icono'))));
+  const saveColor = async (b, c) => {
+    const { error } = await sb.from('badges').update({ color: c }).eq('id', b.id);
+    if (error) { toast('No se pudo guardar el color: ' + error.message + sqlHint(error.message)); return; }
+    b.color = c; toast(c ? 'Color guardado.' : 'Color quitado.'); bdaRenderCat();
+  };
+  $('#bdaCat').replaceChildren(...list.map(b => h('div', { class: 'bdg', style: 'max-width:none;margin-bottom:8px;' + badgeStyle(b) }, badgeIcon(b), badgeInfo(b),
+    h('div', { style: 'margin-left:auto;display:flex;gap:6px;align-items:center;flex:none' },
+      h('input', { type: 'color', value: b.color && HEX_RE.test(b.color) ? b.color : '#a58bd6', title: 'Color del contenedor', style: 'width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer', onchange: ev => saveColor(b, ev.target.value.toLowerCase()) }),
+      b.color ? h('button', { type: 'button', class: 'btn', title: 'Quitar color', onclick: () => saveColor(b, null) }, '✕') : null,
+      h('button', { type: 'button', class: 'btn', onclick: () => { bdaIconFor = b; $('#bdaFile').click(); } }, 'Icono')))));
 }
 $('#bdaFile').addEventListener('change', async ev => {
   const f = ev.target.files[0], b = bdaIconFor; ev.target.value = '';
@@ -1336,6 +1363,40 @@ $('#bdaFile').addEventListener('change', async ev => {
   b.icon_v = v; toast('Icono actualizado.'); bdaRenderCat();
 });
 
+
+/* ----- colores del perfil (solo al entrar a ese perfil) ----- */
+let edTheme = { bg: null, bd: null, bt: null };
+function readableBg(hex) {
+  let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = 0;
+  while ((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.45 && k++ < 30) { r *= .92; g *= .92; b *= .92; }
+  return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+}
+function applyProfileTheme(p) {
+  const sec = $('#v-profile');
+  if (p && HEX_RE.test(p.bg_color || '')) document.body.style.background = readableBg(p.bg_color);
+  else document.body.style.removeProperty('background');
+  if (p && HEX_RE.test(p.bd_color || '')) { sec.style.setProperty('--pbd', p.bd_color); sec.setAttribute('data-pbd', ''); }
+  else { sec.style.removeProperty('--pbd'); sec.removeAttribute('data-pbd'); }
+  if (p && HEX_RE.test(p.btn_color || '')) {
+    const c = p.btn_color, lum = (0.2126 * parseInt(c.slice(1, 3), 16) + 0.7152 * parseInt(c.slice(3, 5), 16) + 0.0722 * parseInt(c.slice(5, 7), 16)) / 255;
+    sec.style.setProperty('--pbtn', c); sec.style.setProperty('--pbtnt', lum > 0.55 ? '#241038' : '#ffffff'); sec.setAttribute('data-pbtn', '');
+  } else { sec.style.removeProperty('--pbtn'); sec.style.removeProperty('--pbtnt'); sec.removeAttribute('data-pbtn'); }
+}
+function paintTheme(preview) {
+  $('#pfBgCol').value = edTheme.bg || '#7a5cb0';
+  $('#pfBdCol').value = edTheme.bd || '#a58bd6';
+  $('#pfBgClr').style.display = edTheme.bg ? '' : 'none';
+  $('#pfBdClr').style.display = edTheme.bd ? '' : 'none';
+  $('#pfBtCol').value = edTheme.bt || '#5b3f94';
+  $('#pfBtClr').style.display = edTheme.bt ? '' : 'none';
+  if (preview) applyProfileTheme({ bg_color: edTheme.bg, bd_color: edTheme.bd, btn_color: edTheme.bt });
+}
+$('#pfBgCol').addEventListener('input', e => { edTheme.bg = e.target.value.toLowerCase(); paintTheme(true); });
+$('#pfBdCol').addEventListener('input', e => { edTheme.bd = e.target.value.toLowerCase(); paintTheme(true); });
+$('#pfBgClr').onclick = () => { edTheme.bg = null; paintTheme(true); };
+$('#pfBdClr').onclick = () => { edTheme.bd = null; paintTheme(true); };
+$('#pfBtCol').addEventListener('input', e => { edTheme.bt = e.target.value.toLowerCase(); paintTheme(true); });
+$('#pfBtClr').onclick = () => { edTheme.bt = null; paintTheme(true); };
 
 /* ----- inicio ----- */
 (async () => {
