@@ -85,6 +85,37 @@ body.nsfwmode .profres .lbl{color:#ffcccc}
 .panel ul{padding-left:18px;line-height:1.6}
 .names{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.names span{border:1px solid #a58bd6;border-radius:999px;padding:5px 13px;background:rgba(36,16,56,.5);font-size:14px}
 body.nsfwmode .names span{border-color:#b3262e;background:rgba(30,4,8,.6)}
+/* DONADORES: galería de mecenas */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 18px;margin:16px 0 6px;padding:34px 18px 22px;border-radius:10px;border:1px solid #a58bd6;background:radial-gradient(ellipse at 50% 0,rgba(165,139,214,.22),transparent 65%),rgba(20,8,34,.55);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.fr{position:relative;display:flex;flex-direction:column;align-items:center;transform:rotate(var(--r,0deg));transform-origin:50% -26px}
+.fr .nail{position:absolute;top:-30px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d8cfe8;box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.fr::before,.fr::after{content:"";position:absolute;top:-26px;left:50%;width:1px;height:34px;background:rgba(240,232,255,.55);transform-origin:50% 0}
+.fr::before{transform:rotate(26deg)}.fr::after{transform:rotate(-26deg)}
+.fr-f{position:relative;width:100%;aspect-ratio:4/5;padding:9px;border-radius:3px;background:var(--fc,#c9a24d);box-shadow:inset 0 0 0 2px rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.28),inset 0 0 0 7px rgba(0,0,0,.18),0 12px 20px rgba(0,0,0,.5)}
+.fr-m{height:100%;padding:8px;background:#f3ead8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset 2px 3px 7px rgba(0,0,0,.35)}
+.fr-a{height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#634694;color:#fff;font-family:'Fredoka','Nunito',sans-serif;font-size:56px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.fr.link{cursor:pointer;transition:transform .25s ease}
+.fr.link:hover,.fr.link:focus-visible{transform:rotate(0deg) translateY(-4px) scale(1.03);outline:none}
+.fr.link:hover .fr-p b,.fr.link:focus-visible .fr-p b{text-decoration:underline}
+.fr.link:focus-visible .fr-f{box-shadow:0 0 0 3px #fff,0 12px 20px rgba(0,0,0,.5)}
+.fr-a img{width:100%;height:100%;object-fit:cover;display:block}
+.fr-n{position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:16px;color:#2a1448;background:var(--fc,#c9a24d);border:2px solid #fff6;box-shadow:0 3px 6px rgba(0,0,0,.45);transform:rotate(8deg)}
+.fr-p{width:90%;margin-top:14px;padding:7px 8px 8px;text-align:center;background:#f3ead8;color:#2a1448;border:1px solid #b9a77f;border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.fr-p b{display:block;font-family:'Fredoka','Nunito',sans-serif;font-size:16px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.fr-p span{display:block;margin-top:3px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;font-weight:800;color:#6a4a9c}
+.fr.g1{--fc:#c9a24d;--r:-1.5deg}
+.fr.g1 .fr-f{box-shadow:inset 0 0 0 2px rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.3),inset 0 0 0 7px rgba(0,0,0,.18),0 0 0 3px #7a5a1e,0 0 22px rgba(255,212,94,.35),0 12px 20px rgba(0,0,0,.5)}
+.fr.g2{--fc:#aeb5c8;--r:1.2deg}
+.fr.g3{--r:-.8deg;--fc:transparent}
+.fr.g3 .fr-f{background:transparent;box-shadow:none;border:2px dashed #a58bd6}
+.fr.g3 .fr-m{background:rgba(243,234,216,.06);box-shadow:none}
+.fr.g3 .fr-a{background:transparent;color:#a58bd6;font-size:15px;font-weight:700;text-align:center;padding:8px;box-shadow:none;line-height:1.3}
+.fr.g3 .fr-n{background:#241038;color:#a58bd6;border:2px dashed #a58bd6;box-shadow:none}
+.fr.g3 .fr-p{background:transparent;color:inherit;border:1px dashed #a58bd6;box-shadow:none}
+.fr.g3 .fr-p span{color:#a58bd6}
+body.nsfwmode .gal{border-color:#b3262e;background:radial-gradient(ellipse at 50% 0,rgba(179,38,46,.25),transparent 65%),rgba(20,4,8,.6)}
+body.nsfwmode .fr.g3 .fr-f,body.nsfwmode .fr.g3 .fr-p,body.nsfwmode .fr.g3 .fr-n{border-color:#b3262e}
+@media (max-width:600px){.gal{grid-template-columns:1fr;gap:34px;padding:34px 40px 22px}.fr{max-width:230px;width:100%;margin:0 auto}}
 .panel.rules{max-width:760px}.panel.rules h3{margin:20px 0 6px}.panel.rules p{line-height:1.6}
 .panel.rules details{border:1px solid #a58bd6;border-radius:8px;padding:8px 14px;margin:8px 0;background:rgba(36,16,56,.5)}
 .panel.rules summary{cursor:pointer;font-weight:bold;padding:4px 0}
@@ -390,6 +421,26 @@ body{overflow-x:hidden}
     <p><b>Dirección del proyecto:</b> OnlyNyko<br><b>Programación y diseño:</b> OnlyNyko</p>
     <p><b>Feedback y testing:</b></p>
     <div class="names"><span>Mapl3</span><span>ModS</span><span>TM_PRZR</span><span>Julycajas20</span><span>Ovejaconlag</span></div>
+
+    <h3>Donadores</h3>
+    <p>La galería de mecenas: personas que apoyan este proyecto y ayudan a mantener el sitio vivo.</p>
+    <div class="gal">
+      <div class="fr g1 link" data-donor="applchu" role="link" tabindex="0" title="Ver perfil de applchu">
+        <i class="nail"></i>
+        <div class="fr-f"><span class="fr-n">1</span><div class="fr-m"><div class="fr-a">A</div></div></div>
+        <div class="fr-p"><b>applchu</b><span>donó $50</span></div>
+      </div>
+      <div class="fr g2 link" data-donor="Julycajas20" role="link" tabindex="0" title="Ver perfil de Julycajas20">
+        <i class="nail"></i>
+        <div class="fr-f"><span class="fr-n">2</span><div class="fr-m"><div class="fr-a">J</div></div></div>
+        <div class="fr-p"><b>Julycajas20</b><span>donó $5</span></div>
+      </div>
+      <div class="fr g3">
+        <i class="nail"></i>
+        <div class="fr-f"><span class="fr-n">3</span><div class="fr-m"><div class="fr-a">Marco libre</div></div></div>
+        <div class="fr-p"><b>Nadie de momento</b><span>¿serás tú?</span></div>
+      </div>
+    </div>
 
     <h3>Artist Corner, el proyecto original</h3>
     <p>También agradecemos a todas las personas que participaron en el proyecto original, el <b>Artist Corner</b>, por haber formado parte de la comunidad y por todo lo que aportaron para que esto fuera posible.</p>
@@ -722,8 +773,32 @@ let allProfiles = [];
 async function loadProfiles() {
   const { data } = await sb.from('profiles').select('user_id,name,avatar_v');
   allProfiles = data || [];
+  paintDonors();
   if (query) renderFeed();
 }
+/* Donadores: enlaza cada marco con su perfil (por nombre) y muestra su foto real */
+function donorProfile(name) {
+  const n = (name || '').trim().toLowerCase();
+  const p = allProfiles.find(x => (x.name || '').trim().toLowerCase() === n);
+  if (p) return p;
+  const w = works.find(x => x.user_id && (x.author || '').trim().toLowerCase() === n);
+  return w ? { user_id: w.user_id } : null;
+}
+function paintDonors() {
+  document.querySelectorAll('.fr[data-donor]').forEach(el => {
+    const p = donorProfile(el.dataset.donor);
+    if (!p || !p.avatar_v) return;
+    const box = el.querySelector('.fr-a'), letter = box.textContent;
+    const src = sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
+    box.replaceChildren(h('img', { src, alt: '', decoding: 'async', onerror: ev => { ev.target.replaceWith(document.createTextNode(letter)); } }));
+  });
+}
+function openDonor(el) {
+  const p = donorProfile(el.dataset.donor);
+  if (p) openProfile(p.user_id); else toast('Este donador aún no tiene perfil.');
+}
+document.addEventListener('click', e => { const el = e.target.closest('.fr[data-donor]'); if (el) openDonor(el); });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const el = e.target.closest && e.target.closest('.fr[data-donor]'); if (el) { e.preventDefault(); openDonor(el); } });
 /* perfiles cuyo nombre (o el autor de alguna obra) coincide con la búsqueda */
 function matchProfiles(q) {
   if (!q) return [];
