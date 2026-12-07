@@ -571,6 +571,46 @@ body{overflow-x:hidden}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* ====== IDIOMA / LANGUAGE ====== */
+const EN = {"Inicio": "Home", "Reglas": "Rules", "Subir Arte": "Upload art", "Agradecimientos": "Credits", "Mi perfil": "My profile", "Moderación": "Moderation", "Buscar por título, autor o tag...": "Search by title, author or tag...", "Buscar": "Search", "☕ Donaciones": "☕ Donate", "Entrar": "Log in", "Salir": "Log out", "Cerrar": "Close", "Cancelar": "Cancel", "Guardar": "Save", "Quitar": "Remove", "Share My Art! — un espacio para que los artistas compartan su trabajo": "Share My Art! — a space for artists to share their work", "🔞 Modo NSFW +18 — solo contenido para adultos": "🔞 NSFW +18 mode — adult content only", "Imagen": "Image", "JPG, PNG, WebP o GIF. Máx. 15 MB. Mínimo 500 px de lado largo.": "JPG, PNG, WebP or GIF. Max. 15 MB. At least 500 px on the long side.", "Vista previa": "Preview", "Título": "Title", "Autor (tu nombre de artista)": "Author (your artist name)", "Tags (separados por coma)": "Tags (comma-separated)", "De 1 a 8 tags. Cada uno de 2 a 20 caracteres: letras, números, - o _.": "1 to 8 tags. Each 2 to 20 characters: letters, numbers, - or _.", "Red social (opcional)": "Social link (optional)", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok. Se mostrará con tu obra.": "Only X (Twitter), Instagram or TikTok links are accepted. It will be shown with your artwork.", "Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.": "I confirm the artwork is by the stated artist and does not contain minors or anything that appears to be a minor.", "Enviar a revisión": "Submit for review", "Subiendo...": "Uploading...", "Por ahora no hay cuentas públicas, para poder ser un": "There are no public accounts for now. To become a", "ARTISTA VERIFICADO": "VERIFIED ARTIST", "por favor escríbeme por cualquiera de estos medios:": "please message me through any of these:", "Discord: onlynyko (copiar)": "Discord: onlynyko (copy)", "Incluye en tu mensaje:": "Include in your message:", "¿Porqué quieres ser Artista Verificado?.": "Why you want to be a Verified Artist.", "Tu": "Your", "nombre de artista.": "artist name.", "Lee las": "Read the", "reglas": "rules", "antes de escribir. Seras contactado a la brevedad para saber si fuiste seleccionado.": "before writing. You will be contacted shortly to let you know if you were selected.", "Contenido para adultos": "Adult content", "Esta opción muestra solo las obras NSFW +18 y oculta las demás. Confirma que tienes 18 años o más y que en tu país es legal ver este contenido.": "This option shows only NSFW +18 works and hides the rest. Confirm that you are 18 or older and that viewing this content is legal in your country.", "Tengo 18 o más": "I am 18 or older", "Editar perfil": "Edit profile", "Cambiar banner": "Change banner", "Ajustar banner": "Adjust banner", "Quitar banner": "Remove banner", "Cambiar foto": "Change photo", "Quitar foto": "Remove photo", "Banner 3:1 (se guarda a 1500×500, máx. 350 KB) · Foto 256×256 (máx. 90 KB). Siempre aptos para todo público.": "Banner 3:1 (saved at 1500×500, max. 350 KB) · Photo 256×256 (max. 90 KB). Always safe for all audiences.", "Nombre de artista": "Artist name", "Descripción": "Description", "Cuéntanos sobre ti…": "Tell us about yourself…", "Color del banner (si no tienes imagen)": "Banner color (if you have no image)", "Colores de tu perfil (solo se ven al entrar a tu perfil)": "Profile colors (only visible on your profile)", "Fondo": "Background", "Bordes": "Borders", "Botones": "Buttons", "Si eliges un fondo muy claro, se oscurece solo para que el texto se lea.": "If you pick a very light background, it darkens automatically so the text stays readable.", "Acceso solo para administración y artistas. Las cuentas las crea un administrador.": "Access for admins and artists only. Accounts are created by an administrator.", "Correo": "Email", "Contraseña": "Password", "¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.": "Forgot your password? Ask an administrator to change it.", "¿Quieres publicar tu arte? Contáctame por": "Want to post your art? Contact me on", "o por Discord:": "or on Discord:", "Anterior": "Previous", "Siguiente": "Next", "Elegir insignia": "Choose badge", "Sin título": "Untitled", "sin título": "untitled", "por ": "by ", "Por: ": "By: ", "Reportar": "Report", "⚑ Reportar": "⚑ Report", "✕ quitar filtro": "✕ clear filter", "¿Reportar esta obra a moderación?": "Report this artwork to the moderators?", "Gracias, la obra fue reportada.": "Thanks, the artwork was reported.", "Para reportar la obra «": "To report the artwork «", "», escríbeme por X o Discord indicando el motivo.": "», message me on X or Discord with the reason.", "No hay resultados para esa búsqueda.": "No results for that search.", "Aún no hay obras NSFW publicadas.": "No NSFW artworks published yet.", "Aún no hay obras publicadas.": "No artworks published yet.", "No se pudo cargar el feed: ": "Could not load the feed: ", "No se pudo reportar: ": "Could not report: ", "No se pudo subir: ": "Could not upload: ", "Máximo 8 tags.": "Maximum 8 tags.", "Agrega al menos 1 tag.": "Add at least 1 tag.", "El enlace de red social no es válido.": "The social link is not valid.", "El enlace de red social es demasiado largo (máx. 200 caracteres).": "The social link is too long (max. 200 characters).", "El enlace de red social debe empezar con https://": "The social link must start with https://", "El enlace de red social contiene caracteres no permitidos.": "The social link contains invalid characters.", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.": "Only X (Twitter), Instagram or TikTok links are accepted.", "Pon el enlace a tu perfil o publicación, no solo al sitio principal.": "Use a link to your profile or post, not just the main site.", "Formato no permitido. Usa JPG, PNG, WebP o GIF.": "Format not allowed. Use JPG, PNG, WebP or GIF.", "La imagen es demasiado grande (máximo 12000 px).": "The image is too large (max. 12000 px).", "La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.": "The image is still over 2 MB. Try a smaller one.", "¡Obra publicada!": "Artwork published!", "¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.": "Done! Your artwork is under review and will appear once approved.", "Correo o contraseña incorrectos.": "Incorrect email or password.", "Sesión cerrada.": "Logged out.", "Usuario de Discord copiado: onlynyko": "Discord username copied: onlynyko", "Mi usuario de Discord es: onlynyko": "My Discord username is: onlynyko", "No se pudo leer la imagen.": "Could not read the image.", "Arrastra para mover la imagen. ": "Drag to move the image. ", "Este artista aún no tiene obras publicadas.": "This artist has no published artworks yet.", "anónimo": "anonymous", "Quitar tag": "Remove tag", "+ añadir": "+ add", "Cargando...": "Loading..."};
+function detectLang() {
+  try { const saved = localStorage.getItem('lang'); if (saved === 'es' || saved === 'en') return saved; } catch (e) {}
+  for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'])) {
+    const c = String(l).toLowerCase().slice(0, 2);
+    if (c === 'es' || c === 'en') return c;
+  }
+  return 'es'; // idioma por defecto
+}
+const LANG = detectLang();
+const T = s => (LANG === 'en' && EN[s]) || s;
+document.documentElement.lang = LANG;
+function setLang(l) { try { localStorage.setItem('lang', l); } catch (e) {} location.reload(); }
+document.addEventListener('DOMContentLoaded', () => {
+  const sw = document.createElement('button');
+  sw.className = 'btn'; sw.type = 'button'; sw.id = 'langBtn';
+  sw.textContent = LANG === 'en' ? '🌐 ES' : '🌐 EN';
+  sw.title = LANG === 'en' ? 'Cambiar a español' : 'Switch to English';
+  sw.onclick = () => setLang(LANG === 'en' ? 'es' : 'en');
+  document.getElementById('authBtn').before(sw);
+  if (LANG !== 'en') return;
+  const skip = new Set(['SCRIPT', 'STYLE']), mod = document.getElementById('v-mod');
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    if (skip.has(n.parentNode.nodeName) || (mod && mod.contains(n))) return;
+    const m = n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (m[2] && EN[m[2]]) n.nodeValue = m[1] + EN[m[2]] + m[3];
+  });
+  document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(el => {
+    if (mod && mod.contains(el)) return;
+    ['placeholder', 'title', 'aria-label', 'alt'].forEach(a => {
+      const v = el.getAttribute(a); if (v && EN[v]) el.setAttribute(a, EN[v]);
+    });
+  });
+  document.title = 'Share My Art!';
+});
+</script>
+<script>
 /* ====== CONFIGURACIÓN ====== */
 const SUPABASE_URL = 'https://rlukylftywvungehsskj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_b9V8bbWS2rnOTlq21lqy5Q_8Tq0LdxE'; // clave pública, es seguro tenerla aquí
@@ -613,11 +653,11 @@ async function setBanner(on) {
   if (src) {
     const img = document.createElement('img');
     img.src = src; img.decoding = 'async';
-    img.alt = on ? 'Share My Art! — Modo NSFW +18' : 'Share My Art!';
+    img.alt = on ? 'Share My Art! — NSFW +18' : 'Share My Art!';
     el.replaceChildren(img); el.classList.add('has-img');
   } else {
     el.classList.remove('has-img');
-    el.textContent = on ? '🔞 Modo NSFW +18 — solo contenido para adultos' : BANNER_TXT;
+    el.textContent = on ? T('🔞 Modo NSFW +18 — solo contenido para adultos') : T(BANNER_TXT);
   }
 }
 setBanner(false);
@@ -660,7 +700,7 @@ document.addEventListener('click', e => {
 async function loadWorks() {
   const { data, error } = await sb.from('works').select('*').eq('status', ST.APPROVED)
     .order('created_at', { ascending: false }).limit(300);
-  if (error) { works = []; showEmpty('No se pudo cargar el feed: ' + error.message); return; }
+  if (error) { works = []; showEmpty(T('No se pudo cargar el feed: ') + error.message); return; }
   works = data || [];
   renderTags(); renderFeed();
 }
@@ -670,8 +710,8 @@ function renderTags() {
   const count = {};
   visible().forEach(w => (w.tags || []).forEach(t => { t = t.trim().toLowerCase(); if (t) count[t] = (count[t] || 0) + 1; }));
   const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
-  const bar = $('#tagBar'); bar.replaceChildren('Tags: ');
-  if (tagFilter) bar.append(h('a', { onclick: () => { tagFilter = ''; renderTags(); renderFeed(); } }, '✕ quitar filtro'), ' ');
+  const bar = $('#tagBar'); bar.replaceChildren(T('Tags: '));
+  if (tagFilter) bar.append(h('a', { onclick: () => { tagFilter = ''; renderTags(); renderFeed(); } }, T('✕ quitar filtro')), ' ');
   top.forEach(t => bar.append(h('a', { class: t === tagFilter ? 'on' : '', onclick: () => { tagFilter = t; renderTags(); renderFeed(); } }, t)));
 }
 function renderFeed() {
@@ -683,7 +723,7 @@ function renderFeed() {
       (w.tags || []).some(t => t.toLowerCase().includes(q));
   });
   const feed = $('#feed'); feed.replaceChildren();
-  showEmpty(list.length ? '' : (visible().length ? 'No hay resultados para esa búsqueda.' : (nsfwOn ? 'Aún no hay obras NSFW publicadas.' : 'Aún no hay obras publicadas.')));
+  showEmpty(list.length ? '' : (visible().length ? T('No hay resultados para esa búsqueda.') : (nsfwOn ? T('Aún no hay obras NSFW publicadas.') : T('Aún no hay obras publicadas.'))));
   shown = list;
   feed._cards = list.map((w, i) => card(w, i, list));
   layoutFeed(feed);
@@ -714,22 +754,22 @@ function relayoutSoon() { clearTimeout(layoutT); layoutT = setTimeout(() => {
 window.addEventListener('resize', () => { if (feedCols() !== lastCols) { layoutFeed($('#feed')); layoutFeed($('#pfFeed')); } });
 function card(w, i, list) {
   const wrap = h('div', { class: 'wrap', onclick: () => { lbList = list; openLb(i); } }, h('img', { class: 'art', src: imgUrl(w.image_path), alt: w.title || '', onload: relayoutSoon }));
-  const rep = h('button', { class: 'ic', title: 'Reportar', onclick: () => report(w.id) }, '⚑');
+  const rep = h('button', { class: 'ic', title: T('Reportar'), onclick: () => report(w.id) }, '⚑');
   return h('div', { class: 'card' }, wrap,
-    h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || 'Sin título'), h('span', {}, 'por ', authorEl(w)),
+    h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || T('Sin título')), h('span', {}, T('por '), authorEl(w)),
       h('div', { class: 'acts' }, rep)));
 }
 async function report(id) {
-  if (user && !confirm('¿Reportar esta obra a moderación?')) return;
+  if (user && !confirm(T('¿Reportar esta obra a moderación?'))) return;
   if (!user) {
     const w = works.find(x => x.id === id);
     closeLb();
-    const n = $('#contactNote'); n.textContent = 'Para reportar la obra «' + ((w && w.title) || 'sin título') + '», escríbeme por X o Discord indicando el motivo.'; n.style.display = 'block';
+    const n = $('#contactNote'); n.textContent = T('Para reportar la obra «') + ((w && w.title) || T('sin título')) + T('», escríbeme por X o Discord indicando el motivo.'); n.style.display = 'block';
     return go('contact');
   }
   const { error } = await sb.rpc('report_work', { p_id: id });
-  if (error) toast('No se pudo reportar: ' + error.message);
-  else toast('Gracias, la obra fue reportada.');
+  if (error) toast(T('No se pudo reportar: ') + error.message);
+  else toast(T(T('Gracias, la obra fue reportada.')));
 }
 
 /* ----- validación y tags ----- */
@@ -742,26 +782,26 @@ function parseTags(str) {
     if (!TAG_RE.test(t)) throw new Error('Tag no válido: "' + raw.trim() + '". Usa 2 a 20 caracteres: letras, números, - o _.');
     if (!out.includes(t)) out.push(t);
   }
-  if (out.length > MAX_TAGS) throw new Error('Máximo ' + MAX_TAGS + ' tags.');
+  if (out.length > MAX_TAGS) throw new Error(T('Máximo 8 tags.'));
   return out;
 }
 /* red social: solo X, Instagram o TikTok, siempre por https */
 function parseSocial(str) {
   str = clean(str || '');
   if (!str) return null;
-  if (str.length > 200) throw new Error('El enlace de red social es demasiado largo (máx. 200 caracteres).');
+  if (str.length > 200) throw new Error(T('El enlace de red social es demasiado largo (máx. 200 caracteres).'));
   let u;
   try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(str) ? str : 'https://' + str); }
-  catch (e) { throw new Error('El enlace de red social no es válido.'); }
-  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error('El enlace de red social debe empezar con https://');
-  if (u.username || u.password || u.port) throw new Error('El enlace de red social no es válido.');
+  catch (e) { throw new Error(T('El enlace de red social no es válido.')); }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error(T('El enlace de red social debe empezar con https://'));
+  if (u.username || u.password || u.port) throw new Error(T('El enlace de red social no es válido.'));
   const host = u.hostname.toLowerCase();
   const net = SOCIALS.find(([d]) => host === d || host.endsWith('.' + d));
-  if (!net) throw new Error('Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.');
-  if (u.pathname.length < 2) throw new Error('Pon el enlace a tu perfil o publicación, no solo al sitio principal.');
+  if (!net) throw new Error(T('Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.'));
+  if (u.pathname.length < 2) throw new Error(T('Pon el enlace a tu perfil o publicación, no solo al sitio principal.'));
   const url = 'https://' + host + u.pathname + u.search;
   if (url.length > 200 || !/^https:\/\/([a-z0-9-]+\.)*(x\.com|twitter\.com|instagram\.com|tiktok\.com)(\/[^\s<>"']*)?$/i.test(url))
-    throw new Error('El enlace de red social contiene caracteres no permitidos.');
+    throw new Error(T('El enlace de red social contiene caracteres no permitidos.'));
   return { url, name: net[1] };
 }
 function socialOf(u) { try { return parseSocial(u); } catch (e) { return null; } }
@@ -778,17 +818,17 @@ updCounters();
 function tagEditor(w, onDone) {
   const box = h('div', { class: 'tagedit' });
   async function save(tags) {
-    if (tags.length > MAX_TAGS) return toast('Máximo ' + MAX_TAGS + ' tags.');
+    if (tags.length > MAX_TAGS) return toast(T('Máximo 8 tags.'));
     const { data, error } = await sb.from('works').update({ tags }).eq('id', w.id).select('id');
     if (error) return toast('Error: ' + error.message);
-    if (!data || !data.length) return toast('No tienes permiso para editar tags.');
+    if (!data || !data.length) return toast(T('No tienes permiso para editar tags.'));
     w.tags = tags; draw(); if (onDone) onDone();
   }
   function draw() {
     box.replaceChildren();
     (w.tags || []).forEach(t => box.append(h('span', { class: 'chip' }, '#' + t,
-      h('button', { type: 'button', title: 'Quitar tag', onclick: () => save((w.tags || []).filter(x => x !== t)) }, '×'))));
-    const inp = h('input', { type: 'text', placeholder: '+ añadir', maxlength: '20' });
+      h('button', { type: 'button', title: T('Quitar tag'), onclick: () => save((w.tags || []).filter(x => x !== t)) }, '×'))));
+    const inp = h('input', { type: 'text', placeholder: T('+ añadir'), maxlength: '20' });
     inp.addEventListener('keydown', ev => {
       if (ev.key !== 'Enter') return;
       ev.preventDefault();
@@ -811,11 +851,11 @@ function openLb(i) {
   $('#lbPrev').style.display = multi ? '' : 'none'; $('#lbNext').style.display = multi ? '' : 'none';
   const needLogin = fn => async () => { if (!user) closeLb(); await fn(); if ($('#lb').classList.contains('on')) { const k = lbList.findIndex(x => x.id === lbId); if (k >= 0) openLb(k); else closeLb(); } };
   $('#lbInfo').replaceChildren(
-    h('div', { class: 'lbt' }, w.title || 'Sin título'),
-    h('div', { class: 'lba' }, 'Por: ', authorEl(w)),
+    h('div', { class: 'lbt' }, w.title || T('Sin título')),
+    h('div', { class: 'lba' }, T('Por: '), authorEl(w)),
     h('div', {}, (w.tags || []).map(t => h('a', { class: 'chip', onclick: () => { closeLb(); go('feed'); tagFilter = t; renderTags(); renderFeed(); window.scrollTo(0, 0); } }, '#' + t))),
     h('div', { class: 'lbacts' },
-      h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, '⚑ Reportar'),
+      h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, T('⚑ Reportar')),
       socialOf(w.social_url) ? socialLink(socialOf(w.social_url)) : null),
     isAdmin ? h('div', {}, h('div', { class: 'lbh' }, 'Admin: edita los tags'), tagEditor(w, () => { renderTags(); })) : null);
   $('#lb').classList.add('on'); document.body.style.overflow = 'hidden';
@@ -837,8 +877,8 @@ document.addEventListener('keydown', e => {
 
 /* ----- contacto ----- */
 $('#copyDiscord').onclick = async () => {
-  try { await navigator.clipboard.writeText('onlynyko'); toast('Usuario de Discord copiado: onlynyko'); }
-  catch (e) { toast('Mi usuario de Discord es: onlynyko'); }
+  try { await navigator.clipboard.writeText('onlynyko'); toast(T('Usuario de Discord copiado: onlynyko')); }
+  catch (e) { toast(T('Mi usuario de Discord es: onlynyko')); }
 };
 
 /* ----- búsqueda y NSFW ----- */
@@ -869,12 +909,12 @@ $('#authForm').addEventListener('submit', async e => {
   const email = $('#aEmail').value.trim(), password = $('#aPass').value;
   $('#aSubmit').disabled = true;
   const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) toast(error.message === 'Invalid login credentials' ? 'Correo o contraseña incorrectos.' : error.message);
+  if (error) toast(error.message === 'Invalid login credentials' ? T('Correo o contraseña incorrectos.') : error.message);
   else { $('#authModal').classList.remove('on'); $('#aPass').value = ''; }
   $('#aSubmit').disabled = false;
 });
 $('#authBtn').onclick = async () => {
-  if (user) { await sb.auth.signOut(); toast('Sesión cerrada.'); } else openAuth();
+  if (user) { await sb.auth.signOut(); toast(T('Sesión cerrada.')); } else openAuth();
 };
 async function onSession(session) {
   user = session ? session.user : null;
@@ -883,7 +923,7 @@ async function onSession(session) {
     const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
     isAdmin = !!data;
   }
-  $('#authBtn').textContent = user ? 'Salir' : 'Entrar';
+  $('#authBtn').textContent = user ? T('Salir') : T('Entrar');
   $('#navMod').style.display = isAdmin ? '' : 'none';
   if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
   renderFeed();
@@ -902,7 +942,7 @@ async function toWebp(file) {
   const bmp = await createImageBitmap(file);
   const side = Math.max(bmp.width, bmp.height);
   if (side < MIN_SIDE) throw new Error('La imagen es muy pequeña (mínimo ' + MIN_SIDE + ' px de lado largo).');
-  if (side > 12000) throw new Error('La imagen es demasiado grande (máximo 12000 px).');
+  if (side > 12000) throw new Error(T('La imagen es demasiado grande (máximo 12000 px).'));
   const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
@@ -920,19 +960,19 @@ $('#upForm').addEventListener('submit', async e => {
   const file = $('#upFile').files[0]; if (!file) return;
   let title, author, tags, social;
   try {
-    if (!ALLOWED_TYPES.includes(file.type)) throw new Error('Formato no permitido. Usa JPG, PNG, WebP o GIF.');
+    if (!ALLOWED_TYPES.includes(file.type)) throw new Error(T('Formato no permitido. Usa JPG, PNG, WebP o GIF.'));
     if (file.size > MAX_FILE_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_FILE_MB + ' MB.');
     title = clean($('#upTitle').value); author = clean($('#upAuthor').value);
     if (title.length < 3 || title.length > MAX_TITLE) throw new Error('El título debe tener de 3 a ' + MAX_TITLE + ' caracteres.');
     if (author.length < 2 || author.length > MAX_AUTHOR) throw new Error('El autor debe tener de 2 a ' + MAX_AUTHOR + ' caracteres.');
     tags = parseTags($('#upTags').value);
-    if (!tags.length) throw new Error('Agrega al menos 1 tag.');
+    if (!tags.length) throw new Error(T('Agrega al menos 1 tag.'));
     social = parseSocial($('#upSocial').value);
   } catch (err) { return toast(err.message); }
-  const btn = $('#upBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
+  const btn = $('#upBtn'); btn.disabled = true; btn.textContent = T('Subiendo...');
   try {
     const blob = await toWebp(file);
-    if (!blob || blob.size > 2 * 1024 * 1024) throw new Error('La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.');
+    if (!blob || blob.size > 2 * 1024 * 1024) throw new Error(T('La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.'));
     const ext = blob.type === 'image/webp' ? 'webp' : 'png';
     const path = user.id + '/' + crypto.randomUUID() + '.' + ext;
     const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false });
@@ -946,8 +986,8 @@ $('#upForm').addEventListener('submit', async e => {
     $('#upForm').reset(); $('#upPrev').style.display = 'none'; updCounters();
     toast(isAdmin ? '¡Obra publicada!' : '¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.');
     go('feed'); loadWorks();
-  } catch (err) { toast('No se pudo subir: ' + (err.message || err)); }
-  btn.disabled = false; btn.textContent = 'Enviar a revisión';
+  } catch (err) { toast(T('No se pudo subir: ') + (err.message || err)); }
+  btn.disabled = false; btn.textContent = T('Enviar a revisión');
 });
 
 /* ----- añadir usuario (solo admins; la verificación real la hace la Edge Function) ----- */
@@ -966,7 +1006,7 @@ $('#pwForm').addEventListener('submit', async e => {
   $('#pwSubmit').disabled = false;
   if (error) { out.textContent = 'Error: ' + error.message; return; }
   out.textContent = 'Contraseña cambiada. Correo: ' + email + ' · Nueva contraseña: ' + password;
-  $('#pwForm').reset(); toast('Contraseña cambiada.');
+  $('#pwForm').reset(); toast(T('Contraseña cambiada.'));
 });
 $('#newUserForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -978,7 +1018,7 @@ $('#newUserForm').addEventListener('submit', async e => {
   if (error) { out.textContent = 'Error: ' + error.message; return; }
   out.textContent = 'Usuario creado. Correo: ' + email + ' · Contraseña: ' + password;
   $('#newUserForm').reset();
-  toast('Usuario creado.');
+  toast(T('Usuario creado.'));
 });
 
 /* ----- moderación ----- */
@@ -993,7 +1033,7 @@ async function loadMod() {
     const act = (label, cls, fn) => h('button', { class: 'btn ' + cls, onclick: async ev => { ev.target.disabled = true; await fn(); loadMod(); loadWorks(); } }, label);
     list.append(h('div', { class: 'mod-item' },
       h('img', { src: imgUrl(w.image_path), alt: '' }),
-      h('div', { class: 'info' }, badges, h('div', {}, h('b', {}, w.title || 'Sin título')), h('div', {}, 'por ' + (w.author || '')),
+      h('div', { class: 'info' }, badges, h('div', {}, h('b', {}, w.title || T('Sin título'))), h('div', {}, 'por ' + (w.author || '')),
         socialOf(w.social_url) ? h('div', {}, socialLink(socialOf(w.social_url))) : null,
         tagEditor(w),
         h('div', { class: 'btns' },
@@ -1020,7 +1060,7 @@ const AV_MAX_KB = 90;
 let curUid = null;
 const profCache = {};
 function authorEl(w) {
-  const name = w.author || 'anónimo';
+  const name = w.author || T('anónimo');
   return w.user_id ? h('a', { onclick: () => openProfile(w.user_id) }, name) : name;
 }
 function avEl(p, name) {
@@ -1054,14 +1094,14 @@ async function showProfile(uid) {
   $('#pf').replaceChildren(
     h('div', { class: 'pf-top', style: 'background-color:' + PCOL[(p && p.color) || 0] + (p && p.banner_v ? ";background-image:url('" + bnUrl(p) + "')" : '') }),
     h('div', { class: 'pf-main' }, avEl(p, name),
-      user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, 'Editar perfil') : null),
+      user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, T('Editar perfil')) : null),
     h('div', { class: 'pf-info' }, h('h2', {}, name), p && p.bio ? h('p', { class: 'bio' }, p.bio) : null,
       h('span', { class: 'hint' }, all.length + ' obra(s) publicada(s)'), so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null),
     ...[badgeRow(p, uid)].filter(Boolean));
   const list = all.filter(w => !!w.nsfw === nsfwOn), feed = $('#pfFeed');
   shown = list; feed._cards = list.map((w, i) => card(w, i, list)); layoutFeed(feed);
   const e = $('#pfEmpty');
-  e.textContent = list.length ? '' : (all.length ? 'No hay obras ' + (nsfwOn ? 'NSFW' : 'SFW') + ' de este artista.' : 'Este artista aún no tiene obras publicadas.');
+  e.textContent = list.length ? '' : (all.length ? 'No hay obras ' + (nsfwOn ? 'NSFW' : 'SFW') + ' de este artista.' : T('Este artista aún no tiene obras publicadas.'));
   e.style.display = list.length ? 'none' : 'block';
   if (first) window.scrollTo(0, 0);
 }
@@ -1079,13 +1119,13 @@ async function encodeWebp(canvas, maxKB) {
   return null;
 }
 function checkImgFile(f) {
-  if (!ALLOWED_TYPES.includes(f.type)) throw new Error('Formato no permitido. Usa JPG, PNG, WebP o GIF.');
+  if (!ALLOWED_TYPES.includes(f.type)) throw new Error(T('Formato no permitido. Usa JPG, PNG, WebP o GIF.'));
   if (f.size > MAX_FILE_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_FILE_MB + ' MB.');
 }
 /* Recortador: arrastra para mover, rueda o barra para acercar. Devuelve un Blob WebP o null si se cancela. */
 async function cropImage(src, o) {
   let bmp;
-  try { bmp = await createImageBitmap(src); } catch (e) { toast('No se pudo leer la imagen.'); return null; }
+  try { bmp = await createImageBitmap(src); } catch (e) { toast(T('No se pudo leer la imagen.')); return null; }
   return new Promise(resolve => {
     const vw = Math.max(200, Math.min(o.aspect > 1 ? 520 : 340, window.innerWidth - 70)), vh = Math.round(vw / o.aspect);
     const minS = Math.max(vw / bmp.width, vh / bmp.height);
@@ -1126,8 +1166,8 @@ async function cropImage(src, o) {
     const m = h('div', { class: 'modal on' }, h('div', { class: 'panel', style: 'max-width:' + (vw + 60) + 'px' },
       h('h2', {}, o.title), wrap,
       h('div', { class: 'cr-z' }, h('span', {}, '🔍−'), zoom, h('span', {}, '🔍+')),
-      h('small', { class: 'hint' }, 'Arrastra para mover la imagen. ' + (o.hint || '')),
-      h('div', { class: 'btns' }, h('button', { type: 'button', class: 'btn', onclick: () => close(null) }, 'Cancelar'), ok)));
+      h('small', { class: 'hint' }, T('Arrastra para mover la imagen. ') + (o.hint || '')),
+      h('div', { class: 'btns' }, h('button', { type: 'button', class: 'btn', onclick: () => close(null) }, T('Cancelar')), ok)));
     document.body.append(m); redraw();
   });
 }
@@ -1195,7 +1235,7 @@ $('#edBnAdj').onclick = async () => {
     if (!src) {
       const old = profCache[user.id] || {};
       const r = await fetch(bnUrl({ user_id: user.id, banner_v: old.banner_v }));
-      if (!r.ok) throw new Error('No se pudo cargar el banner actual.');
+      if (!r.ok) throw new Error(T('No se pudo cargar el banner actual.'));
       src = await r.blob();
     }
     pickImage('bn', src, true);
@@ -1228,7 +1268,7 @@ $('#pfForm').addEventListener('submit', async e => {
     }
     const { error } = await sb.from('profiles').upsert(row);
     if (error) throw error;
-    profCache[user.id] = { ...old, ...row }; closeEdit(); toast('Perfil guardado.');
+    profCache[user.id] = { ...old, ...row }; closeEdit(); toast(T('Perfil guardado.'));
     showProfile(user.id);
   } catch (err) { toast('No se pudo guardar: ' + (err.message || err)); }
   btn.disabled = false;
@@ -1330,12 +1370,12 @@ $('#bdaUser').addEventListener('change', bdaRefresh);
 $('#bdaUid').addEventListener('change', bdaRefresh);
 $('#bdaGive').onclick = async ev => {
   const uid = bdaUid(), badge = $('#bdaBadge').value;
-  if (!uid || !badge) { toast('Elige un usuario y una insignia.'); return; }
+  if (!uid || !badge) { toast(T('Elige un usuario y una insignia.')); return; }
   ev.target.disabled = true;
   const { error } = await sb.from('user_badges').insert({ user_id: uid, badge_id: badge });
   ev.target.disabled = false;
   if (error) { toast(error.code === '23505' ? 'Ya tiene esa insignia.' : 'No se pudo dar la insignia: ' + error.message); return; }
-  toast('Insignia otorgada.'); delete profCache[uid]; bdaRefresh();
+  toast(T('Insignia otorgada.')); delete profCache[uid]; bdaRefresh();
 };
 let bdaIconFor = null;
 function bdaRenderCat() {
@@ -1354,14 +1394,14 @@ function bdaRenderCat() {
 $('#bdaFile').addEventListener('change', async ev => {
   const f = ev.target.files[0], b = bdaIconFor; ev.target.value = '';
   if (!f || !b) return;
-  if (f.type !== 'image/png') { toast('El icono debe ser PNG.'); return; }
+  if (f.type !== 'image/png') { toast(T('El icono debe ser PNG.')); return; }
   if (f.size > 30 * 1024) { toast('El icono pesa ' + Math.round(f.size / 1024) + ' KB; el máximo es 30 KB.'); return; }
   const up = await sb.storage.from('badges').upload(b.id + '.png', f, { contentType: 'image/png', upsert: true, cacheControl: '31536000' });
-  if (up.error) { toast('No se pudo subir: ' + up.error.message); return; }
+  if (up.error) { toast(T('No se pudo subir: ') + up.error.message); return; }
   const v = Date.now();
   const { error } = await sb.from('badges').update({ icon_v: v }).eq('id', b.id);
   if (error) { toast('Subido, pero no se pudo actualizar: ' + error.message); return; }
-  b.icon_v = v; toast('Icono actualizado.'); bdaRenderCat();
+  b.icon_v = v; toast(T('Icono actualizado.')); bdaRenderCat();
 });
 
 
