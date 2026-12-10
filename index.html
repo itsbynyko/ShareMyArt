@@ -750,7 +750,9 @@ const thumbPath = path => path.replace(/\.\w+$/, '_t.webp');
 const noThumb = new Set();
 function thumbImg(path, attrs) {
   const im = h('img', Object.assign({ src: imgUrl(noThumb.has(path) ? path : thumbPath(path)), loading: 'lazy', decoding: 'async',
-    onerror: ev => { const im = ev.target; if (!im.dataset.full && !noThumb.has(path)) { noThumb.add(path); im.dataset.full = 1; im.src = imgUrl(path); } } }, attrs));
+    onerror: ev => { const im = ev.target;
+      if (!im.dataset.full) { noThumb.add(path); im.dataset.full = 1; im.src = imgUrl(path); }
+      else if (!im.dataset.retry) { im.dataset.retry = 1; setTimeout(() => { im.src = imgUrl(path) + '?r=' + Date.now(); }, 1500); } } }, attrs));
   /* mientras no carga, ocupa espacio (3:4) para que lazy no descargue todo de golpe */
   im.addEventListener('load', () => im.classList.add('ok'));
   return im;
