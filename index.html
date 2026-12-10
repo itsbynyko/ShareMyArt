@@ -67,6 +67,7 @@ body.nsfwmode .profres .lbl{color:#ffcccc}
 .card{break-inside:avoid;margin-bottom:10px;background:#8a6dc2;border:1px solid #a58bd6;border-radius:4px;padding:4px}
 .wrap{position:relative;overflow:hidden;border-radius:2px;background:#634694}
 .art{display:block;width:100%;height:auto;border-radius:2px}
+.art:not(.ok){aspect-ratio:3/4}
 .nsfw{filter:blur(18px);transform:scale(1.1)}
 .tag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:12px;text-shadow:0 0 4px #000}
 .cap{display:flex;flex-direction:column;padding:5px 2px 2px;gap:2px}
@@ -743,6 +744,15 @@ function toast(msg) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 4500);
 }
 function imgUrl(path) { return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl; }
+/* miniatura ligera para el feed; si no existe (obras viejas) cae a la imagen completa */
+const thumbPath = path => path.replace(/\.\w+$/, '_t.webp');
+function thumbImg(path, attrs) {
+  const im = h('img', Object.assign({ src: imgUrl(thumbPath(path)), loading: 'lazy', decoding: 'async',
+    onerror: ev => { const im = ev.target; if (!im.dataset.full) { im.dataset.full = 1; im.src = imgUrl(path); } } }, attrs));
+  /* mientras no carga, ocupa espacio (3:4) para que lazy no descargue todo de golpe */
+  im.addEventListener('load', () => im.classList.add('ok'));
+  return im;
+}
 function store(k, v) { try { v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
@@ -874,7 +884,7 @@ function relayoutSoon() { clearTimeout(layoutT); layoutT = setTimeout(() => {
     if (pressing) return relayoutSoon(); layoutFeed($('#feed')); layoutFeed($('#pfFeed')); }, 120); }
 window.addEventListener('resize', () => { if (feedCols() !== lastCols) { layoutFeed($('#feed')); layoutFeed($('#pfFeed')); } });
 function card(w, i, list) {
-  const wrap = h('div', { class: 'wrap', onclick: () => { lbList = list; openLb(i); } }, h('img', { class: 'art', src: imgUrl(w.image_path), alt: w.title || '', onload: relayoutSoon }));
+  const wrap = h('div', { class: 'wrap', onclick: () => { lbList = list; openLb(i); } }, thumbImg(w.image_path, { class: 'art', alt: w.title || '', onload: relayoutSoon }));
   const rep = h('button', { class: 'ic', title: T('Reportar'), onclick: () => report(w.id) }, '⚑');
   return h('div', { class: 'card' }, wrap,
     h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || T('Sin título')), h('span', {}, T('por '), authorEl(w)),
@@ -1064,14 +1074,17 @@ async function toWebp(file) {
   const side = Math.max(bmp.width, bmp.height);
   if (side < MIN_SIDE) throw new Error('La imagen es muy pequeña (mínimo ' + MIN_SIDE + ' px de lado largo).');
   if (side > 12000) throw new Error(T('La imagen es demasiado grande (máximo 12000 px).'));
-  const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  return encodeWebp(bmp, 1600, 0.85, 1.9 * 1024 * 1024);
+}
+async function encodeWebp(bmp, maxSide, q0, maxBytes) {
+  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   let blob;
-  for (let q = 0.85; q >= 0.45; q -= 0.1) {
+  for (let q = q0; q >= 0.45; q -= 0.1) {
     blob = await new Promise(r => c.toBlob(r, 'image/webp', q));
-    if (blob && blob.size <= 1.9 * 1024 * 1024) break;
+    if (blob && blob.size <= maxBytes) break;
   }
   return blob;
 }
@@ -1096,14 +1109,18 @@ $('#upForm').addEventListener('submit', async e => {
     if (!blob || blob.size > 2 * 1024 * 1024) throw new Error(T('La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.'));
     const ext = blob.type === 'image/webp' ? 'webp' : 'png';
     const path = user.id + '/' + crypto.randomUUID() + '.' + ext;
-    const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false });
+    const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false, cacheControl: '31536000' });
     if (up.error) throw up.error;
+    try {
+      const tb = await encodeWebp(await createImageBitmap(file), 600, 0.75, 150 * 1024);
+      if (tb) await sb.storage.from(BUCKET).upload(thumbPath(path), tb, { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
+    } catch (e) { console.warn('miniatura', e); }
     const ins = await sb.from('works').insert({
       user_id: user.id, title, author,
       tags, nsfw: document.querySelector('input[name=upNsfw]:checked').value === '1',
       image_path: path, social_url: social ? social.url : null, status: isAdmin ? ST.APPROVED : ST.PENDING
     });
-    if (ins.error) { await sb.storage.from(BUCKET).remove([path]); throw ins.error; }
+    if (ins.error) { await sb.storage.from(BUCKET).remove([path, thumbPath(path)]); throw ins.error; }
     $('#upForm').reset(); $('#upPrev').style.display = 'none'; updCounters();
     toast(isAdmin ? '¡Obra publicada!' : '¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.');
     go('feed'); loadWorks();
@@ -1153,7 +1170,7 @@ async function loadMod() {
     const badges = h('div', {}, h('span', { class: 'badge' }, w.status), w.nsfw ? h('span', { class: 'badge' }, 'NSFW') : null, w.reported ? h('span', { class: 'badge' }, '⚑ reportada') : null);
     const act = (label, cls, fn) => h('button', { class: 'btn ' + cls, onclick: async ev => { ev.target.disabled = true; await fn(); loadMod(); loadWorks(); } }, label);
     list.append(h('div', { class: 'mod-item' },
-      h('img', { src: imgUrl(w.image_path), alt: '' }),
+      thumbImg(w.image_path, { alt: '' }),
       h('div', { class: 'info' }, badges, h('div', {}, h('b', {}, w.title || T('Sin título'))), h('div', {}, 'por ' + (w.author || '')),
         socialOf(w.social_url) ? h('div', {}, socialLink(socialOf(w.social_url))) : null,
         tagEditor(w),
@@ -1171,7 +1188,7 @@ async function del(w) {
   if (!confirm('¿Eliminar esta obra para siempre?')) return;
   const { error } = await sb.from('works').delete().eq('id', w.id);
   if (error) return toast('Error: ' + error.message);
-  await sb.storage.from(BUCKET).remove([w.image_path]);
+  await sb.storage.from(BUCKET).remove([w.image_path, thumbPath(w.image_path)]);
 }
 
 /* ----- perfiles ----- */
