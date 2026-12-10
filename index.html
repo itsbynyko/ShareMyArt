@@ -1086,9 +1086,9 @@ async function toWebp(file) {
   const side = Math.max(bmp.width, bmp.height);
   if (side < MIN_SIDE) throw new Error('La imagen es muy pequeña (mínimo ' + MIN_SIDE + ' px de lado largo).');
   if (side > 12000) throw new Error(T('La imagen es demasiado grande (máximo 12000 px).'));
-  return encodeWebp(bmp, 1600, 0.85, 1.9 * 1024 * 1024);
+  return encodeArtWebp(bmp, 1600, 0.85, 1.9 * 1024 * 1024);
 }
-async function encodeWebp(bmp, maxSide, q0, maxBytes) {
+async function encodeArtWebp(bmp, maxSide, q0, maxBytes) {
   const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
@@ -1124,7 +1124,7 @@ $('#upForm').addEventListener('submit', async e => {
     const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false, cacheControl: '31536000' });
     if (up.error) throw up.error;
     try {
-      const tb = await encodeWebp(await createImageBitmap(file), 600, 0.75, 150 * 1024);
+      const tb = await encodeArtWebp(await createImageBitmap(file), 600, 0.75, 150 * 1024);
       if (tb) await sb.storage.from(BUCKET).upload(thumbPath(path), tb, { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
     } catch (e) { console.warn('miniatura', e); }
     const ins = await sb.from('works').insert({
@@ -1194,7 +1194,7 @@ async function genThumbs() {
       try {
         const r = await fetch(imgUrl(w.image_path));
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        const tb = await encodeWebp(await createImageBitmap(await r.blob()), 600, 0.75, 150 * 1024);
+        const tb = await encodeArtWebp(await createImageBitmap(await r.blob()), 600, 0.75, 150 * 1024);
         if (!tb) throw new Error('no se pudo convertir');
         const up = await sb.storage.from(BUCKET).upload(thumbPath(w.image_path), tb, { contentType: 'image/webp', upsert: false, cacheControl: '31536000' });
         if (up.error && !/exist|duplicate/i.test(up.error.message)) throw up.error;
