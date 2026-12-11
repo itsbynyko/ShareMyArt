@@ -29,7 +29,7 @@ body.nsfwmode .panel,body.nsfwmode .mod-item{background:rgba(48,8,14,.85)}
 body.nsfwmode .panel.rules details{background:rgba(30,4,8,.6)}
 body.nsfwmode .chip{background:#6b1019}
 body.nsfwmode .lb{background:rgba(25,3,6,.93)}
-body.nsfwmode .lbinfo{background:rgba(40,6,10,.96);border-left-color:#e03a46}
+body.nsfwmode .lbside{background:rgba(40,6,10,.97);border-color:#e03a46}body.nsfwmode .cm-form{background:#2a0609}
 body.nsfwmode .foot,body.nsfwmode .hint{color:#ffcccc}
 
 body{margin:0;background:#7a5cb0;font-family:"Nunito",Verdana,Tahoma,sans-serif;font-size:15px;color:#fbf7ff}
@@ -143,15 +143,33 @@ body.nsfwmode .fr.g3 .fr-f,body.nsfwmode .fr.g3 .fr-p,body.nsfwmode .fr.g3 .fr-n
 .chip button{background:none;border:0;color:#f3eaff;padding:0;font-size:15px;line-height:1}
 .tagedit{display:flex;flex-wrap:wrap;align-items:center}
 .tagedit input{margin-top:6px;width:110px;border:0;border-radius:999px;padding:5px 12px;background:#f6efff;color:#241038;font:inherit;font-size:13px}
-.lb{position:fixed;inset:0;z-index:40;background:rgba(20,8,40,.9);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(20,8,40,.92);backdrop-filter:blur(6px);display:none;flex-direction:row-reverse}
 .lb.on{display:flex}
-.lb img{max-width:min(92vw,900px);max-height:88vh;border-radius:6px;object-fit:contain;background:#2b1850}
+.lbstage{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:20px 84px}
+.lbstage img{max-width:100%;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);border-radius:6px;object-fit:contain;background:#2b1850}
+.lbside{width:min(440px,38vw);min-width:320px;flex:none;display:flex;flex-direction:column;background:rgba(30,12,52,.97);border-right:1px solid #4a3470}
+.lbscroll{flex:1;overflow-y:auto;padding:20px}
+.cm-h{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d9c8f5;margin:18px 0 8px;padding-top:16px;border-top:1px solid #4a3470}
+.cm{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #3a2760}
+.cm .av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;background:#5a3d9a;font-weight:800}
+.cm-b{min-width:0;flex:1}.cm-n{font-weight:800;font-size:14px;display:flex;align-items:baseline;gap:6px}.cm-n a{cursor:pointer}
+.cm-t{color:#bba8e0;font-size:12px;font-weight:400}.cm-x{margin-left:auto;background:none;border:0;color:#bba8e0;cursor:pointer;font-size:14px;padding:0 4px}.cm-x:hover{color:#ff7b8f}
+.cm-txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.4;margin-top:2px}
+.cm-empty{border:1px dashed #5a4288;border-radius:12px;padding:18px;text-align:center;color:#bba8e0;font-size:14px}
+.cm-form{display:flex;gap:8px;align-items:flex-end;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #4a3470;background:#1e0c34}
+.cm-form textarea{flex:1;resize:none;max-height:120px;border-radius:18px;padding:10px 14px;border:1px solid #5a4288;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:15px;line-height:1.3}
+.cm-form textarea:disabled{opacity:.6}
+.cm-kids{margin-left:22px;border-left:2px solid #4a3470;padding-left:10px}
+.cm-reply .av{width:30px;height:30px;font-size:13px}.cm-reply{padding:8px 0}
+.cm-act{background:none;border:0;color:#bba8e0;font-size:12px;font-weight:700;cursor:pointer;padding:4px 0;margin-top:2px}.cm-act:hover{color:#fff}
+.cm-rep{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#2a1450;border-top:1px solid #4a3470;font-size:13px;color:#d9c8f5}
+.cm-rep[hidden]{display:none}.cm-rep button{margin-left:auto;background:none;border:0;color:#d9c8f5;cursor:pointer;font-size:15px}
 .lb img.blur{filter:blur(30px)}
 .lbn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px}
 .lbn:hover{background:rgba(255,255,255,.28)}
-.lbn.prev{left:20px}.lbn.next{right:20px}
-.lbx{position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px}
-.lbinfo{position:absolute;left:20px;bottom:20px;max-width:min(480px,calc(100vw - 40px));background:rgba(36,16,56,.95);border-left:4px solid #a58bd6;border-radius:10px;padding:16px 22px}
+.lbn.prev{left:16px}.lbn.next{right:16px}
+.lbx{position:absolute;z-index:3;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px}
+.lbinfo{padding:0}
 .lbt{font-family:"Fredoka","Nunito",sans-serif;font-size:22px;font-weight:600}
 .lba{color:#d9c8f5;margin:2px 0 4px}
 .lbh{font-size:12px;color:#d9c8f5;margin-top:8px}
@@ -272,15 +290,37 @@ body{overflow-x:hidden}
   .mod-item{flex-direction:column;margin:0 8px 10px}
   .mod-item img{width:100%;height:auto;max-height:280px}
   /* visor: imagen arriba, datos debajo (no se tapan entre sí) */
-  .lb.on{flex-direction:column;justify-content:center;gap:10px;padding:56px 0 10px}
-  .lb img{max-width:100vw;max-height:56vh;max-height:56dvh;border-radius:0}
+  .lb.on{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .lbstage{display:block;padding:0;background:#14082a}
+  .lbstage img{display:block;margin:0 auto;max-width:100vw;max-height:68vh;max-height:68dvh;border-radius:0}
   .lbn{width:42px;height:42px;top:34%;font-size:20px}.lbn.prev{left:6px}.lbn.next{right:6px}
-  .lbx{top:8px;right:10px}
-  .lbinfo{position:static;width:calc(100% - 20px);max-width:none;max-height:32vh;max-height:32dvh;overflow-y:auto;padding:12px 16px;margin-bottom:env(safe-area-inset-bottom)}
+  .lbx{position:fixed;top:8px;right:10px}
+  .lbside{display:block;width:100%;min-width:0;border:0;background:transparent}
+  .lbscroll{overflow:visible;padding:14px 16px 20px}
+  .cm-dock{position:sticky;bottom:0}.cm-form textarea{font-size:16px}
   .lbt{font-size:19px}
   .lbacts .btn{flex:1 1 auto;text-align:center}
 }
 @media (max-width:360px){.logo{font-size:19px}.sw{font-size:13px;padding:7px 10px}}
+
+.ic-img{width:18px;height:18px;object-fit:contain;vertical-align:middle;display:inline-block}.ni .ic-img{width:22px;height:22px}
+.cap .acts{justify-content:flex-end;gap:6px;margin-top:4px}
+.cap .acts .ic{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:4px 8px;border-radius:12px;font-size:22px;font-weight:700;color:#fff;background:none;border:0;box-shadow:none;transition:transform .12s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cap .acts .ic:hover{transform:scale(1.15);background:none}
+.cap .acts .ic:active{transform:scale(.95)}
+.cap .acts .ic.lk.on{background:none;color:#ffd3e0}
+.cap .acts .ic-img{width:38px;height:38px}
+.pf-stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 2px}.pf-stats div{font-size:12px;color:#d9c8f5}.pf-stats b{display:block;font-size:20px;color:#fff}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stc{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:12px}.stc b{display:block;font-size:22px}
+.wk{display:grid;grid-template-columns:54px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.wk i{display:block;height:12px;border-radius:6px;background:#a58bd6;min-width:2px}
+.lk{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.lk.on{color:#ff5c8a}
+#bell{position:relative;padding:9px 13px}
+#bellDot{display:none;position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff3b3b;border:2px solid #301a56}
+.np{display:none;position:fixed;top:84px;right:16px;z-index:45;width:min(380px,92vw);max-height:70vh;overflow:auto;background:#241038;border:1px solid #a58bd6;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.np.on{display:block}.np h3{margin:0;padding:12px 16px;font-size:15px;border-bottom:1px solid #4a3470}
+.ni{display:flex;gap:10px;padding:11px 16px;border-bottom:1px solid #3a2760;font-size:13px;line-height:1.35}.ni.go{cursor:pointer}.ni.go:hover{background:#2f1a4d}
+.ni.new{background:#35205a}.ni .ico{font-size:18px}.ni small{display:block;color:#bba8e0;margin-top:2px}.np .none{padding:18px 16px;color:#bba8e0;font-size:13px}
 </style>
 </head>
 <body>
@@ -298,8 +338,10 @@ body{overflow-x:hidden}
   <input class="search" id="search" type="search" placeholder="Buscar por título, autor o tag..." aria-label="Buscar">
   <label class="sw"><input type="checkbox" id="nsfwSw"> NSFW</label>
   <a href="https://ko-fi.com/onlynyko" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#ff5e5b,#ff8a65);color:#fff;font-size:13px;font-weight:bold;white-space:nowrap;border:1px solid #ffb3a7;box-shadow:0 2px 10px rgba(255,94,91,.35);text-decoration:none">☕ Donaciones</a>
+  <button class="btn" id="bell" type="button" style="display:none" aria-label="Notificaciones"><span id="bellIc">🔔</span><span id="bellDot"></span></button>
   <button class="btn" id="authBtn">Entrar</button>
 </header>
+<div class="np" id="notifPanel"><h3>Notificaciones</h3><div id="notifList"></div></div>
 
 <!-- FEED -->
 <section class="view on" id="v-feed">
@@ -526,7 +568,12 @@ body{overflow-x:hidden}
       <div id="pwResult" class="hint" style="margin-top:10px"></div>
     </form>
   </div>
-  <div style="margin:16px"><h2>Moderación</h2><div id="modMsg"></div><div style="margin-top:10px"><button class="btn" id="thumbBtn" type="button">Generar miniaturas faltantes</button> <small id="thumbMsg"></small></div></div>
+  <div style="margin:16px"><h2>Moderación</h2><div id="modMsg"></div><div style="margin-top:10px"><button class="btn" id="thumbBtn" type="button">Generar miniaturas faltantes</button> <small id="thumbMsg"></small></div>
+    <div style="margin-top:14px;max-width:620px"><h3 style="margin:0 0 6px">Estadísticas <button class="btn" id="statsBtn" type="button" style="padding:4px 12px;font-size:12px">Actualizar</button></h3><div id="admStats"></div></div>
+    <div style="margin-top:14px;max-width:520px"><h3 style="margin:0 0 6px">Enviar mensaje a un usuario</h3>
+      <select id="admTo" style="width:100%;padding:8px;border-radius:8px"></select>
+      <textarea id="admMsg" maxlength="300" rows="3" placeholder="Mensaje (máx. 300 caracteres)" style="width:100%;margin-top:6px;padding:8px;border-radius:8px"></textarea>
+      <button class="btn" id="admSend" type="button" style="margin-top:6px">Enviar mensaje</button> <small id="admMsgNote"></small></div></div>
   <div id="modList"></div>
 </section>
 
@@ -612,10 +659,22 @@ body{overflow-x:hidden}
 <!-- Visor de imágenes -->
 <div class="lb" id="lb">
   <button class="lbx" id="lbClose" aria-label="Cerrar">✕</button>
-  <button class="lbn prev" id="lbPrev" aria-label="Anterior">❮</button>
-  <img id="lbImg" alt="">
-  <button class="lbn next" id="lbNext" aria-label="Siguiente">❯</button>
-  <div class="lbinfo" id="lbInfo"></div>
+  <div class="lbstage" id="lbStage">
+    <button class="lbn prev" id="lbPrev" aria-label="Anterior">❮</button>
+    <img id="lbImg" alt="">
+    <button class="lbn next" id="lbNext" aria-label="Siguiente">❯</button>
+  </div>
+  <aside class="lbside">
+    <div class="lbscroll" id="lbScroll">
+      <div class="lbinfo" id="lbInfo"></div>
+      <div class="cm-h" id="cmH"></div>
+      <div id="cmList"></div>
+    </div>
+    <div class="cm-dock">
+      <div class="cm-rep" id="cmRep" hidden><span id="cmRepTxt"></span><button type="button" id="cmRepX" aria-label="Cancelar">✕</button></div>
+      <div class="cm-form"><textarea id="cmInput" rows="1" maxlength="500"></textarea><button class="btn" id="cmSend" type="button"></button></div>
+    </div>
+  </aside>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -637,7 +696,7 @@ body{overflow-x:hidden}
 <script>
 /* ====== IDIOMA / LANGUAGE ====== */
 const EN = {"Inicio": "Home", "Reglas": "Rules", "Subir Arte": "Upload art", "Agradecimientos": "Credits", "Mi perfil": "My profile", "Moderación": "Moderation", "Buscar por título, autor o tag...": "Search by title, author or tag...", "Buscar": "Search", "☕ Donaciones": "☕ Donate", "Entrar": "Log in", "Salir": "Log out", "Cerrar": "Close", "Cancelar": "Cancel", "Guardar": "Save", "Quitar": "Remove", "Share My Art! — un espacio para que los artistas compartan su trabajo": "Share My Art! — a space for artists to share their work", "🔞 Modo NSFW +18 — solo contenido para adultos": "🔞 NSFW +18 mode — adult content only", "Imagen": "Image", "JPG, PNG, WebP o GIF. Máx. 15 MB. Mínimo 500 px de lado largo.": "JPG, PNG, WebP or GIF. Max. 15 MB. At least 500 px on the long side.", "Vista previa": "Preview", "Título": "Title", "Autor (tu nombre de artista)": "Author (your artist name)", "Tags (separados por coma)": "Tags (comma-separated)", "De 1 a 8 tags. Cada uno de 2 a 20 caracteres: letras, números, - o _.": "1 to 8 tags. Each 2 to 20 characters: letters, numbers, - or _.", "Red social (opcional)": "Social link (optional)", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok. Se mostrará con tu obra.": "Only X (Twitter), Instagram or TikTok links are accepted. It will be shown with your artwork.", "Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.": "I confirm the artwork is by the stated artist and does not contain minors or anything that appears to be a minor.", "Enviar a revisión": "Submit for review", "Subiendo...": "Uploading...", "Por ahora no hay cuentas públicas, para poder ser un": "There are no public accounts for now. To become a", "ARTISTA VERIFICADO": "VERIFIED ARTIST", "por favor escríbeme por cualquiera de estos medios:": "please message me through any of these:", "Discord: onlynyko (copiar)": "Discord: onlynyko (copy)", "Incluye en tu mensaje:": "Include in your message:", "¿Porqué quieres ser Artista Verificado?.": "Why you want to be a Verified Artist.", "Tu": "Your", "nombre de artista.": "artist name.", "Lee las": "Read the", "reglas": "rules", "antes de escribir. Seras contactado a la brevedad para saber si fuiste seleccionado.": "before writing. You will be contacted shortly to let you know if you were selected.", "Contenido para adultos": "Adult content", "Esta opción muestra solo las obras NSFW +18 y oculta las demás. Confirma que tienes 18 años o más y que en tu país es legal ver este contenido.": "This option shows only NSFW +18 works and hides the rest. Confirm that you are 18 or older and that viewing this content is legal in your country.", "Tengo 18 o más": "I am 18 or older", "Editar perfil": "Edit profile", "Cambiar banner": "Change banner", "Ajustar banner": "Adjust banner", "Quitar banner": "Remove banner", "Cambiar foto": "Change photo", "Quitar foto": "Remove photo", "Banner 3:1 (se guarda a 1500×500, máx. 350 KB) · Foto 256×256 (máx. 90 KB). Siempre aptos para todo público.": "Banner 3:1 (saved at 1500×500, max. 350 KB) · Photo 256×256 (max. 90 KB). Always safe for all audiences.", "Nombre de artista": "Artist name", "Descripción": "Description", "Cuéntanos sobre ti…": "Tell us about yourself…", "Color del banner (si no tienes imagen)": "Banner color (if you have no image)", "Colores de tu perfil (solo se ven al entrar a tu perfil)": "Profile colors (only visible on your profile)", "Fondo": "Background", "Bordes": "Borders", "Botones": "Buttons", "Si eliges un fondo muy claro, se oscurece solo para que el texto se lea.": "If you pick a very light background, it darkens automatically so the text stays readable.", "Acceso solo para administración y artistas. Las cuentas las crea un administrador.": "Access for admins and artists only. Accounts are created by an administrator.", "Correo": "Email", "Contraseña": "Password", "¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.": "Forgot your password? Ask an administrator to change it.", "¿Quieres publicar tu arte? Contáctame por": "Want to post your art? Contact me on", "o por Discord:": "or on Discord:", "Anterior": "Previous", "Siguiente": "Next", "Elegir insignia": "Choose badge", "Sin título": "Untitled", "sin título": "untitled", "por ": "by ", "Por: ": "By: ", "Reportar": "Report", "⚑ Reportar": "⚑ Report", "✕ quitar filtro": "✕ clear filter", "¿Reportar esta obra a moderación?": "Report this artwork to the moderators?", "Gracias, la obra fue reportada.": "Thanks, the artwork was reported.", "Para reportar la obra «": "To report the artwork «", "», escríbeme por X o Discord indicando el motivo.": "», message me on X or Discord with the reason.", "No hay resultados para esa búsqueda.": "No results for that search.", "Aún no hay obras NSFW publicadas.": "No NSFW artworks published yet.", "Aún no hay obras publicadas.": "No artworks published yet.", "No se pudo cargar el feed: ": "Could not load the feed: ", "No se pudo reportar: ": "Could not report: ", "No se pudo subir: ": "Could not upload: ", "Máximo 8 tags.": "Maximum 8 tags.", "Agrega al menos 1 tag.": "Add at least 1 tag.", "El enlace de red social no es válido.": "The social link is not valid.", "El enlace de red social es demasiado largo (máx. 200 caracteres).": "The social link is too long (max. 200 characters).", "El enlace de red social debe empezar con https://": "The social link must start with https://", "El enlace de red social contiene caracteres no permitidos.": "The social link contains invalid characters.", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.": "Only X (Twitter), Instagram or TikTok links are accepted.", "Pon el enlace a tu perfil o publicación, no solo al sitio principal.": "Use a link to your profile or post, not just the main site.", "Formato no permitido. Usa JPG, PNG, WebP o GIF.": "Format not allowed. Use JPG, PNG, WebP or GIF.", "La imagen es demasiado grande (máximo 12000 px).": "The image is too large (max. 12000 px).", "La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.": "The image is still over 2 MB. Try a smaller one.", "¡Obra publicada!": "Artwork published!", "¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.": "Done! Your artwork is under review and will appear once approved.", "Correo o contraseña incorrectos.": "Incorrect email or password.", "Sesión cerrada.": "Logged out.", "Usuario de Discord copiado: onlynyko": "Discord username copied: onlynyko", "Mi usuario de Discord es: onlynyko": "My Discord username is: onlynyko", "No se pudo leer la imagen.": "Could not read the image.", "Arrastra para mover la imagen. ": "Drag to move the image. ", "Este artista aún no tiene obras publicadas.": "This artist has no published artworks yet.", "anónimo": "anonymous", "Quitar tag": "Remove tag", "+ añadir": "+ add", "Cargando...": "Loading..."};
-Object.assign(EN, {"Artistas": "Artists", " obra(s)": " work(s)"});
+Object.assign(EN, {"Obras": "Artworks", "Likes recibidos": "Likes received", "Seguidores": "Followers", "Seguir": "Follow", "Siguiendo": "Following", " comentó tu obra «": " commented on your artwork «", " empezó a seguirte.": " started following you.", "Responder": "Reply", "Respondiendo a ": "Replying to ", " respondió a tu comentario en «": " replied to your comment on «", "¿Borrar este comentario y sus respuestas?": "Delete this comment and its replies?", "Compartir": "Share", "Enlace copiado.": "Link copied.", "Copia este enlace:": "Copy this link:", "Obra no encontrada.": "Artwork not found.", "Esta obra es NSFW. Activa el modo NSFW para verla.": "This artwork is NSFW. Turn on NSFW mode to view it.", "Comentarios": "Comments", "Aún no hay comentarios.": "No comments yet.", "Entra a tu cuenta para comentar.": "Log in to comment.", "Escribe un comentario…": "Write a comment…", "Enviar": "Send", "Usuario": "User", "¿Borrar este comentario?": "Delete this comment?", "Cargando…": "Loading…", "No se pudieron cargar los comentarios.": "Could not load comments.", "Borrar": "Delete", "Entra a tu cuenta para dar like.": "Log in to like.", "No tienes notificaciones.": "No notifications.", " le dio like a «": " liked «", "» fue publicada.": "» was published.", "» fue rechazada.": "» was rejected.", "Tu obra «": "Your artwork «", "Razón: ": "Reason: ", "Administración: ": "Admin: ", "Alguien": "Someone", "ahora": "now", "Artistas": "Artists", " obra(s)": " work(s)"});
 Object.assign(EN, {"Reglas de envío y convivencia": "Submission and community rules", "Bienvenido a Share My Art! Para que esto siga siendo un espacio seguro y con buena calidad, cada obra pasa por": "Welcome to Share My Art! To keep this a safe, good-quality space, every artwork goes through", "revisión manual": "manual review", "antes de aparecer. Al enviarme tu arte aceptas estas normas. Intentar saltarse los filtros con tags falsos o descripciones engañosas puede causar que no se vuelva a publicar tu arte.": "before it appears. By sending me your art you accept these rules. Trying to get around the filters with fake tags or misleading descriptions may result in your art not being published again.", "Cómo subir tu arte": "How to upload your art", "Por ahora no hay cuentas públicas: yo apruebo las obras. Si quieres subir arte escríbeme por": "For now there are no public accounts: I approve the artworks myself. If you want to upload art, message me on", "o por Discord (": "or on Discord (", "Pregunta por: \"¿Como puedo ser artista verificado? y con gusto te atendere\".": "Ask: \"How can I become a verified artist?\" and I will gladly help you.", "Seras informado si fuiste aceptado y podras comenzar a subir arte.": "You will be told if you were accepted, and then you can start uploading art.", "1. Conducta y formato": "1. Conduct and format", "Solo arte tuyo.": "Your own art only.", "No subas obras de Pixiv, Twitter, DeviantArt u otros artistas para republicarlas.": "Do not upload works from Pixiv, Twitter, DeviantArt or other artists to repost them.", "Deberas usar tu nombre artístico real": "You must use your real artist name", ": es el que aparecerá como Autor. Suplantar a otros artistas lleva a la lista negra.": ": it is the one that will appear as Author. Impersonating other artists leads to the blacklist.", "Sin contenido de IA.": "No AI content.", "Quedan prohibidas las imágenes generadas con Midjourney, Stable Diffusion, NovelAI o similares.": "Images generated with Midjourney, Stable Diffusion, NovelAI or similar are prohibited.", "Calidad mínima.": "Minimum quality.", "Nada de capturas de pantalla, memes, edits de fotos reales ni fotos oscuras de bocetos. Sube arte digital, o tradicional bien digitalizado.": "No screenshots, memes, edits of real photos or dark photos of sketches. Upload digital art, or traditional art that is well digitized.", "2. Clasificación y tags": "2. Classification and tags", "NSFW obligatorio.": "NSFW is mandatory.", "Si hay desnudez explícita, lencería muy sugerente o situaciones eróticas, avísame al enviarla para marcarla como": "If there is explicit nudity, very suggestive lingerie or erotic situations, tell me when you send it so I can mark it as", ". Si no lo avisas y lo es, se rechaza.": ". If you don't say so and it is, it will be rejected.", "Red social opcional.": "Social link is optional.", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok, y deben ser tuyos. Los enlaces de otros sitios se rechazan.": "Only X (Twitter), Instagram or TikTok links are accepted, and they must be yours. Links to other sites are rejected.", "Tags reales.": "Real tags.", "Usa solo palabras que describan tu dibujo (oc, fantasy, digital). Llenar de tags sin relación para ganar visibilidad causa el rechazo.": "Use only words that describe your drawing (oc, fantasy, digital). Stuffing in unrelated tags to gain visibility causes rejection.", "3. Contenido prohibido": "3. Prohibited content", "🚨 Categoría A: expulsión inmediata": "🚨 Category A: immediate ban", "Menores o aspecto infantil": "Minors or childlike appearance", "(lolicon, shotacon, cub). Cero tolerancia a contenido erótico o sugerente con menores o con rasgos infantiles, aunque se alegue que son \"ficticios\" o \"milenarios\".": "(lolicon, shotacon, cub). Zero tolerance for erotic or suggestive content involving minors or childlike features, even if they are claimed to be \"fictional\" or \"thousands of years old\".", "Zoofilia y feral sexual.": "Zoophilia and sexual feral content.", "El arte anthro/furry (personajes antropomórficos) se permite; el contenido sexual explícito con animales reales, cuadrúpedos o feral, no.": "Anthro/furry art (anthropomorphic characters) is allowed; explicit sexual content with real animals, quadrupeds or feral is not.", "🩸 Categoría B: violencia grotesca": "🩸 Category B: grotesque violence", "Gore extremo, mutilación y tortura.": "Extreme gore, mutilation and torture.", "Nada de desmembramientos, vísceras expuestas, decapitación o desollamiento detallados. El arte oscuro o de terror se permite si no cae en el morbo anatómico.": "No detailed dismemberment, exposed viscera, decapitation or flaying. Dark or horror art is allowed as long as it doesn't fall into anatomical morbidity.", "Necrofilia.": "Necrophilia.", "Prohibida cualquier interacción erótica o romántica con cadáveres o cuerpos en descomposición.": "Any erotic or romantic interaction with corpses or decomposing bodies is prohibited.", "🤢 Categoría C: escatología y fetiches médicos": "🤢 Category C: scatology and medical fetishes", "Escatología": "Scatology", "(scat, vómito). Prohibido todo contenido centrado en heces o vómito.": "(scat, vomit). All content centered on feces or vomit is prohibited.", "Urofilia": "Urophilia", "(watersports). Prohibido el contenido explícito centrado en orina.": "(watersports). Explicit content centered on urine is prohibited.", "Fetiches médicos extremos.": "Extreme medical fetishes.", "Nada de sondas, agujas o procedimientos invasivos con tintes eróticos.": "No catheters, needles or invasive procedures with erotic overtones.", "🌀 Categoría D: deformación y degradación": "🌀 Category D: deformation and degradation", "Hard vore y canibalismo.": "Hard vore and cannibalism.", "El soft vore caricaturesco se evalúa caso por caso; masticación, desgarro, digestión realista o canibalismo explícito no se aceptan.": "Cartoonish soft vore is evaluated case by case; chewing, tearing, realistic digestion or explicit cannibalism are not accepted.", "Deformación corporal extrema.": "Extreme body deformation.", "Proporciones grotescas e imposibles, inflación hasta romperse o distorsiones masivas del cuerpo.": "Grotesque, impossible proportions, inflation to the point of bursting, or massive body distortions.", "Embarazo extremo.": "Extreme pregnancy.", "Contenido erótico con vientres monstruosos o caricaturas lascivas de la gestación.": "Erotic content with monstrous bellies or lewd caricatures of pregnancy.", "Crueldad psicológica extrema.": "Extreme psychological cruelty.", "Nada que glorifique abusos psicológicos realistas o trauma severo no simulado.": "Nothing that glorifies realistic psychological abuse or severe, non-simulated trauma.", "¿Qué pasa si rechazan mi obra?": "What happens if my artwork is rejected?", "Si rompe las normas de las categorías": "If it breaks the rules of categories", "B, C o D": "B, C or D", ", la obra se rechaza y se elimina.": ", the artwork is rejected and deleted.", "Si es de la": "If it belongs to", "categoría A": "category A", ", se veta al artista de forma permanente y sin previo aviso.": ", the artist is permanently banned without prior notice.", "Cada obra se revisa antes de aparecer, así que puede tardar un poco.": "Each artwork is reviewed before it appears, so it may take a while.", "Si ves algo que rompe las reglas, usa el botón ⚑ para reportarlo.": "If you see something that breaks the rules, use the ⚑ button to report it."});
 function detectLang() {
   try { const saved = localStorage.getItem('lang'); if (saved === 'es' || saved === 'en') return saved; } catch (e) {}
@@ -889,10 +948,10 @@ function relayoutSoon() { clearTimeout(layoutT); layoutT = setTimeout(() => {
 window.addEventListener('resize', () => { if (feedCols() !== lastCols) { layoutFeed($('#feed')); layoutFeed($('#pfFeed')); } });
 function card(w, i, list) {
   const wrap = h('div', { class: 'wrap', onclick: () => { lbList = list; openLb(i); } }, thumbImg(w.image_path, { class: 'art', alt: w.title || '', onload: relayoutSoon }));
-  const rep = h('button', { class: 'ic', title: T('Reportar'), onclick: () => report(w.id) }, '⚑');
+  const rep = h('button', { class: 'ic', title: T('Reportar'), onclick: () => report(w.id) }, icon('report', '⚑'));
   return h('div', { class: 'card' }, wrap,
     h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || T('Sin título')), h('span', {}, T('por '), authorEl(w)),
-      h('div', { class: 'acts' }, rep)));
+      h('div', { class: 'acts' }, likeBtn(w), shareBtn(w), rep)));
 }
 async function report(id) {
   if (user && !confirm(T('¿Reportar esta obra a moderación?'))) return;
@@ -990,12 +1049,92 @@ function openLb(i) {
     h('div', { class: 'lba' }, T('Por: '), authorEl(w)),
     h('div', {}, (w.tags || []).map(t => h('a', { class: 'chip', onclick: () => { closeLb(); go('feed'); tagFilter = t; renderTags(); renderFeed(); window.scrollTo(0, 0); } }, '#' + t))),
     h('div', { class: 'lbacts' },
-      h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, T('⚑ Reportar')),
+      likeBtn(w, 'btn'),
+      shareBtn(w, 'btn'),
+      h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, icon('report', '⚑'), ' ' + T('Reportar')),
       socialOf(w.social_url) ? socialLink(socialOf(w.social_url)) : null),
     isAdmin ? h('div', {}, h('div', { class: 'lbh' }, 'Admin: edita los tags'), tagEditor(w, () => { renderTags(); })) : null);
   $('#lb').classList.add('on'); document.body.style.overflow = 'hidden';
+  if (cmWorkId !== w.id) { cmWorkId = w.id; clearReply(); $('#cmInput').value = ''; $('#cmInput').style.height = ''; $('#lbScroll').scrollTop = 0; $('#lb').scrollTop = 0; loadComments(w.id); }
+  cmChrome();
 }
-function closeLb() { $('#lb').classList.remove('on'); document.body.style.overflow = ''; lbI = -1; lbId = null; }
+/* ----- comentarios ----- */
+let cmWorkId = null, cmData = [], cmReply = null;
+const cmCache = new Map(); // work_id -> { t, data }
+function cmChrome() {
+  const ta = $('#cmInput'); ta.disabled = !user;
+  ta.placeholder = user ? T('Escribe un comentario…') : T('Entra a tu cuenta para comentar.');
+  $('#cmSend').textContent = T('Enviar'); $('#cmSend').disabled = !user;
+}
+async function loadComments(id) {
+  $('#cmH').textContent = T('Comentarios');
+  const hit = cmCache.get(id);
+  if (hit && Date.now() - hit.t < 60000) { cmData = hit.data.slice(); renderComments(); return; }
+  cmData = [];
+  $('#cmList').replaceChildren(h('div', { class: 'cm-empty' }, T('Cargando…')));
+  const { data, error } = await sb.from('comments').select('id,user_id,body,created_at,parent_id').eq('work_id', id).order('created_at', { ascending: true }).limit(200);
+  if (id !== cmWorkId) return;
+  if (error) { $('#cmList').replaceChildren(h('div', { class: 'cm-empty' }, T('No se pudieron cargar los comentarios.'))); return; }
+  cmData = data || []; cmCache.set(id, { t: Date.now(), data: cmData.slice() }); renderComments();
+}
+function clearReply() { cmReply = null; $('#cmRep').hidden = true; }
+function startReply(c, name) {
+  cmReply = { id: c.id, name };
+  $('#cmRepTxt').textContent = T('Respondiendo a ') + name; $('#cmRep').hidden = false;
+  const ta = $('#cmInput');
+  if (!ta.value.trim()) ta.value = c.parent_id ? '@' + name + ' ' : '';
+  ta.focus(); ta.dispatchEvent(new Event('input'));
+}
+function cmItem(c, isReply, byId) {
+  const p = allProfiles.find(x => x.user_id === c.user_id), name = (p && p.name) || T('Usuario');
+  const del = user && (c.user_id === user.id || isAdmin) ? h('button', { class: 'cm-x', title: T('Borrar'), onclick: () => delComment(c) }, '✕') : null;
+  const rbtn = user ? h('button', { class: 'cm-act', type: 'button', onclick: () => startReply(c, name) }, T('Responder')) : null;
+  return h('div', { class: 'cm' + (isReply ? ' cm-reply' : '') }, avEl(p, name),
+    h('div', { class: 'cm-b' },
+      h('div', { class: 'cm-n' }, h('a', { onclick: () => openProfile(c.user_id) }, name), h('span', { class: 'cm-t' }, ago(c.created_at)), del),
+      h('div', { class: 'cm-txt' }, c.body), rbtn));
+}
+function renderComments() {
+  $('#cmH').textContent = T('Comentarios') + (cmData.length ? ' (' + cmData.length + ')' : '');
+  const box = $('#cmList');
+  if (!cmData.length) { box.replaceChildren(h('div', { class: 'cm-empty' }, T('Aún no hay comentarios.'))); return; }
+  const byId = new Map(cmData.map(c => [c.id, c])), kids = new Map(), roots = [];
+  const rootOf = c => { let p = c, n = 0; while (p.parent_id && byId.has(p.parent_id) && n++ < 50) p = byId.get(p.parent_id); return p; };
+  cmData.forEach(c => { const r = rootOf(c); if (r === c) roots.push(c); else { if (!kids.has(r.id)) kids.set(r.id, []); kids.get(r.id).push(c); } });
+  box.replaceChildren(...roots.map(r => h('div', { class: 'cm-thread' }, cmItem(r, false, byId),
+    kids.has(r.id) ? h('div', { class: 'cm-kids' }, ...kids.get(r.id).map(k => cmItem(k, true, byId))) : null)));
+}
+async function sendComment() {
+  const ta = $('#cmInput'), body = ta.value.trim(), id = cmWorkId, rp = cmReply;
+  if (!user) return toast(T('Entra a tu cuenta para comentar.'));
+  if (!body || !id) return;
+  $('#cmSend').disabled = true;
+  const row = { work_id: id, body }; if (rp) row.parent_id = rp.id;
+  const { data, error } = await sb.from('comments').insert(row).select('id,user_id,body,created_at,parent_id').single();
+  $('#cmSend').disabled = !user;
+  if (error) return toast(error.message);
+  ta.value = ''; ta.style.height = ''; clearReply();
+  if (id !== cmWorkId) return;
+  cmData.push(data); cmCache.set(id, { t: Date.now(), data: cmData.slice() }); renderComments();
+  const mine = [...$('#cmList').querySelectorAll('.cm')].pop(); if (mine) mine.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+async function delComment(c) {
+  const hasKids = cmData.some(x => x.parent_id === c.id);
+  if (!confirm(T(hasKids ? '¿Borrar este comentario y sus respuestas?' : '¿Borrar este comentario?'))) return;
+  const { error } = await sb.from('comments').delete().eq('id', c.id);
+  if (error) return toast(error.message);
+  const gone = new Set([c.id]); let grew = true;
+  while (grew) { grew = false; cmData.forEach(x => { if (x.parent_id && gone.has(x.parent_id) && !gone.has(x.id)) { gone.add(x.id); grew = true; } }); }
+  cmData = cmData.filter(x => !gone.has(x.id));
+  if (cmReply && gone.has(cmReply.id)) clearReply();
+  cmCache.set(cmWorkId, { t: Date.now(), data: cmData.slice() }); renderComments();
+}
+$('#cmRepX').onclick = clearReply;
+$('#cmSend').onclick = sendComment;
+$('#cmInput').addEventListener('input', e => { const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; });
+$('#cmInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); sendComment(); } });
+
+function closeLb() { if (/^#w\//.test(location.hash)) history.replaceState(null, '', location.href.split('#')[0]); cmWorkId = null; clearReply(); $('#lb').classList.remove('on'); document.body.style.overflow = ''; lbI = -1; lbId = null; }
 function navLb(d) {
   if (lbList.length < 2) return;
   let k = lbList.findIndex(x => x.id === lbId); if (k < 0) k = lbI;
@@ -1004,7 +1143,7 @@ function navLb(d) {
 $('#lbClose').onclick = closeLb;
 $('#lbPrev').onclick = () => navLb(-1);
 $('#lbNext').onclick = () => navLb(1);
-$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLb(); });
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb' || e.target.id === 'lbStage') closeLb(); });
 document.addEventListener('keydown', e => {
   if (!$('#lb').classList.contains('on') || ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') navLb(-1); else if (e.key === 'ArrowRight') navLb(1);
@@ -1051,6 +1190,119 @@ $('#authForm').addEventListener('submit', async e => {
 $('#authBtn').onclick = async () => {
   if (user) { await sb.auth.signOut(); toast(T('Sesión cerrada.')); } else openAuth();
 };
+/* ----- iconos PNG (carpeta img/ junto a index.html). Si falta alguno se muestra el emoji ----- */
+const ICON = { like: 'img/heart.png', likeOn: 'img/heart-on.png', bell: 'img/bell.png',
+  share: 'img/share.png', report: 'img/report.png', nComment: 'img/n-comment.png', nFollow: 'img/n-follow.png', nReply: 'img/n-reply.png', nLike: 'img/n-like.png', nOk: 'img/n-ok.png', nNo: 'img/n-no.png', nAdmin: 'img/n-admin.png' };
+function icon(key, fallback) {
+  return h('img', { class: 'ic-img', src: ICON[key], alt: '', draggable: 'false', onerror: ev => ev.target.replaceWith(document.createTextNode(fallback)) });
+}
+/* ----- compartir ----- */
+async function shareWork(w) {
+  const url = location.href.split('#')[0] + '#w/' + w.id;
+  const data = { title: w.title || 'Share My Art!', text: (w.title || '') + (w.author ? ' — ' + w.author : ''), url };
+  if (matchMedia('(pointer:coarse)').matches && navigator.share) {
+    try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast(T('Enlace copiado.')); }
+  catch (e) { prompt(T('Copia este enlace:'), url); }
+}
+function shareBtn(w, cls) {
+  const b = h('button', { class: (cls || 'ic') + ' sh', title: T('Compartir'), onclick: ev => { ev.stopPropagation(); shareWork(w); } }, icon('share', '🔗'));
+  if (cls) b.append(' ' + T('Compartir'));
+  return b;
+}
+/* ----- likes ----- */
+const myLikes = new Set();
+async function loadMyLikes() {
+  myLikes.clear();
+  if (user) { const uid = user.id; try { const { data } = await sb.from('likes').select('work_id').eq('user_id', uid); if (user && user.id === uid) (data || []).forEach(r => myLikes.add(r.work_id)); } catch (e) {} }
+  document.querySelectorAll('[data-like]').forEach(paintLike);
+}
+function paintLike(el) {
+  const w = works.find(x => x.id === el.dataset.like), on = myLikes.has(el.dataset.like), n = (w && w.like_count) || 0;
+  el.classList.toggle('on', on); el.replaceChildren(icon(on ? 'likeOn' : 'like', on ? '♥' : '♡'), n ? ' ' + n : '');
+}
+function likeBtn(w, cls) {
+  const b = h('button', { class: (cls || 'ic') + ' lk', 'data-like': w.id, title: 'Like', onclick: ev => { ev.stopPropagation(); toggleLike(w); } });
+  paintLike(b); return b;
+}
+async function toggleLike(w) {
+  if (!user) return toast(T('Entra a tu cuenta para dar like.'));
+  const had = myLikes.has(w.id);
+  const apply = d => { d ? myLikes.delete(w.id) : myLikes.add(w.id); w.like_count = Math.max(0, (w.like_count || 0) + (d ? -1 : 1)); document.querySelectorAll('[data-like="' + w.id + '"]').forEach(paintLike); };
+  apply(had);
+  const r = had ? await sb.from('likes').delete().eq('user_id', user.id).eq('work_id', w.id) : await sb.from('likes').insert({ user_id: user.id, work_id: w.id });
+  if (r.error && !/duplicate/i.test(r.error.message)) { apply(!had); toast('Error: ' + r.error.message); }
+}
+
+/* ----- notificaciones ----- */
+let notifs = [], notifCh = null, actx = null;
+const AC = window.AudioContext || window.webkitAudioContext;
+document.addEventListener('pointerdown', () => { try { actx = actx || new AC(); actx.resume(); } catch (e) {} }, { once: true });
+function beep() {
+  try {
+    actx = actx || new AC(); const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(1320, t + .12);
+    g.gain.setValueAtTime(.15, t); g.gain.exponentialRampToValueAtTime(.001, t + .4);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .42);
+  } catch (e) {}
+}
+function ago(d) {
+  const m = Math.floor((Date.now() - new Date(d)) / 60000);
+  if (m < 1) return T('ahora'); if (m < 60) return m + ' min'; if (m < 1440) return Math.floor(m / 60) + ' h'; return Math.floor(m / 1440) + ' d';
+}
+$('#bellIc').replaceChildren(icon('bell', '🔔'));
+function paintBell() { $('#bellDot').style.display = notifs.some(n => !n.read) ? 'block' : 'none'; }
+async function startNotifs() {
+  if (notifCh) { sb.removeChannel(notifCh); notifCh = null; }
+  $('#bell').style.display = user ? '' : 'none';
+  $('#notifPanel').classList.remove('on'); notifs = []; paintBell();
+  if (!user) return;
+  const { data } = await sb.from('notifications').select('*').order('created_at', { ascending: false }).limit(50);
+  notifs = data || []; paintBell(); renderNotifs();
+  notifCh = sb.channel('notif-' + user.id).on('postgres_changes',
+    { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + user.id },
+    p => { notifs.unshift(p.new); notifs = notifs.slice(0, 50); paintBell(); renderNotifs(); beep(); }).subscribe();
+}
+function renderNotifs() {
+  const box = $('#notifList');
+  if (!notifs.length) { box.replaceChildren(h('div', { class: 'none' }, T('No tienes notificaciones.'))); return; }
+  box.replaceChildren(...notifs.map(n => {
+    const t = n.work_title || T('sin título'); let ico = ['nAdmin', '📢'], body;
+    if (n.type === 'like') { ico = ['nLike', '❤']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' le dio like a «') + t + '»']; }
+    else if (n.type === 'approved') { ico = ['nOk', '✅']; body = [T('Tu obra «') + t + T('» fue publicada.')]; }
+    else if (n.type === 'rejected') { ico = ['nNo', '❌']; body = [T('Tu obra «') + t + T('» fue rechazada.'), n.message ? h('small', {}, T('Razón: ') + n.message) : null]; }
+    else if (n.type === 'comment') { ico = ['nComment', '🗨️']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' comentó tu obra «') + t + '»', n.message ? h('small', {}, n.message) : null]; }
+    else if (n.type === 'follow') { ico = ['nFollow', '👤']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' empezó a seguirte.')]; }
+    else if (n.type === 'reply') { ico = ['nReply', '💬']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' respondió a tu comentario en «') + t + '»', n.message ? h('small', {}, n.message) : null]; }
+    else body = [h('b', {}, T('Administración: ')), n.message || ''];
+    const k = n.work_id ? works.findIndex(x => x.id === n.work_id) : -1;
+    const toProf = n.type === 'follow' && n.actor_id;
+    return h('div', { class: 'ni' + (n._new ? ' new' : '') + (k >= 0 || toProf ? ' go' : ''), onclick: toProf ? () => { $('#notifPanel').classList.remove('on'); openProfile(n.actor_id); } : k >= 0 ? () => { $('#notifPanel').classList.remove('on'); go('feed'); lbList = works; openLb(k); } : null },
+      h('div', { class: 'ico' }, icon(ico[0], ico[1])), h('div', {}, ...body, h('small', {}, ago(n.created_at))));
+  }));
+}
+$('#bell').addEventListener('click', async ev => {
+  ev.stopPropagation(); const p = $('#notifPanel'), open = !p.classList.contains('on');
+  p.classList.toggle('on', open); if (!open) return;
+  notifs.forEach(n => { n._new = !n.read; }); renderNotifs();
+  const ids = notifs.filter(n => !n.read).map(n => n.id);
+  if (ids.length) { notifs.forEach(n => { n.read = true; }); paintBell(); await sb.from('notifications').update({ read: true }).in('id', ids); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('#notifPanel')) $('#notifPanel').classList.remove('on'); });
+function fillAdmTo() {
+  const sel = $('#admTo'); if (sel.options.length > 1) return;
+  sel.replaceChildren(h('option', { value: '' }, 'Todos los usuarios'), ...allProfiles.filter(p => p.name).sort((a, b) => a.name.localeCompare(b.name)).map(p => h('option', { value: p.user_id }, p.name)));
+}
+$('#admSend').addEventListener('click', async () => {
+  const msg = $('#admMsg').value.trim(), to = $('#admTo').value, note = $('#admMsgNote');
+  if (!isAdmin || !msg) return;
+  const ids = to ? [to] : allProfiles.map(p => p.user_id);
+  const { error } = await sb.from('notifications').insert(ids.map(id => ({ user_id: id, type: 'admin', message: msg })));
+  note.textContent = error ? 'Error: ' + error.message : 'Enviado a ' + ids.length + ' usuario(s).';
+  if (!error) $('#admMsg').value = '';
+});
+
 async function onSession(session) {
   user = session ? session.user : null;
   isAdmin = false;
@@ -1063,6 +1315,7 @@ async function onSession(session) {
   if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
   renderFeed();
   $('#navMe').style.display = user ? '' : 'none';
+  startNotifs(); loadMyLikes();
   if ($('#v-profile').classList.contains('on')) showProfile(curUid);
 }
 /* Supabase vuelve a avisar "SIGNED_IN" cada vez que regresas a la pestaña;
@@ -1208,7 +1461,24 @@ async function genThumbs() {
   btn.disabled = false;
 }
 $('#thumbBtn').addEventListener('click', genThumbs);
+let statsOnce = false;
+async function loadStats() {
+  const box = $('#admStats'); box.textContent = 'Cargando…';
+  const { data, error } = await sb.rpc('admin_stats');
+  if (error) { box.textContent = 'Error: ' + error.message; return; }
+  const card = (n, l) => h('div', { class: 'stc' }, h('b', {}, String(n)), l);
+  const wk = data.weeks || [], max = Math.max(1, ...wk.map(x => x.works));
+  box.replaceChildren(
+    h('div', { class: 'stg' }, card(data.works_total, 'Obras publicadas'), card(data.works_pending, 'Obras pendientes'), card(data.users_total, 'Usuarios'),
+      card(data.active_7d, 'Activos 7 días'), card(data.active_30d, 'Activos 30 días'), card(data.likes_total, 'Likes'), card(data.comments_total, 'Comentarios')),
+    h('div', { class: 'hint' }, 'Por semana (últimas 8): obras publicadas · usuarios nuevos · comentarios'),
+    ...wk.map(x => h('div', { class: 'wk' }, h('span', {}, x.week), h('i', { style: 'width:' + Math.round(x.works / max * 100) + '%' }), h('span', {}, x.works + ' · ' + x.users + ' · ' + x.comments))),
+    h('div', { class: 'hint' }, '“Activos” cuenta usuarios con cuenta que iniciaron sesión en ese periodo; no incluye visitantes sin cuenta.'));
+}
+$('#statsBtn').onclick = loadStats;
 async function loadMod() {
+  if (!statsOnce && isAdmin) { statsOnce = true; loadStats(); }
+  fillAdmTo();
   const list = $('#modList'); list.replaceChildren(); $('#modMsg').textContent = 'Cargando...';
   const { data, error } = await sb.from('works').select('*')
     .or('status.eq.' + ST.PENDING + ',reported.eq.true').order('created_at', { ascending: true });
@@ -1224,12 +1494,14 @@ async function loadMod() {
         tagEditor(w),
         h('div', { class: 'btns' },
           act('Aprobar', 'primary', () => setStatus(w.id, ST.APPROVED, false)),
-          act('Rechazar', '', () => setStatus(w.id, ST.REJECTED, false)),
+          act('Rechazar', '', async () => { const r = prompt('Razón del rechazo (la verá el artista):'); if (r === null) return; await setStatus(w.id, ST.REJECTED, false, r.trim().slice(0, 300) || null); }),
           act('Eliminar', 'danger', () => del(w))))));
   });
 }
-async function setStatus(id, status, reported) {
-  const { error } = await sb.from('works').update({ status, reported }).eq('id', id);
+async function setStatus(id, status, reported, reason) {
+  const row = { status, reported };
+  if (status === ST.REJECTED) row.reject_reason = reason || null;
+  const { error } = await sb.from('works').update(row).eq('id', id);
   if (error) toast('Error: ' + error.message);
 }
 async function del(w) {
@@ -1259,10 +1531,39 @@ function openProfile(uid) {
   closeLb();
   if (location.hash === '#u/' + uid) showProfile(uid); else location.hash = 'u/' + uid;
 }
+function openWorkById(id) {
+  const w = works.find(x => x.id === id);
+  if (!w) return toast(T('Obra no encontrada.'));
+  if (!!w.nsfw !== nsfwOn) return toast(T('Esta obra es NSFW. Activa el modo NSFW para verla.'));
+  if (!$('#v-feed').classList.contains('on')) go('feed');
+  lbList = visible(); const k = lbList.findIndex(x => x.id === id); if (k >= 0) openLb(k);
+}
 function route() {
+  const wm = location.hash.match(/^#w\/(.+)$/);
+  if (wm && UUID_RE.test(wm[1])) { openWorkById(wm[1]); return; }
   const m = location.hash.match(/^#u\/(.+)$/);
   if (m && UUID_RE.test(m[1])) showProfile(m[1]);
   else if ($('#v-profile').classList.contains('on')) go('feed');
+}
+let folCount = 0, amFollowing = false;
+function paintFollow() {
+  const c = $('#pfFol'); if (c) c.textContent = String(folCount);
+  const b = $('#pfFollow'); if (b) { b.textContent = amFollowing ? T('Siguiendo') : T('Seguir'); b.classList.toggle('primary', !amFollowing); }
+}
+async function loadFollowInfo(uid) {
+  const cnt = sb.from('follows').select('*', { count: 'exact', head: true }).eq('followed_id', uid);
+  const mine = user && user.id !== uid ? sb.from('follows').select('followed_id').eq('follower_id', user.id).eq('followed_id', uid).maybeSingle() : Promise.resolve(null);
+  const [c, m] = await Promise.all([cnt, mine]);
+  if (curUid !== uid) return;
+  folCount = c.count || 0; amFollowing = !!(m && m.data); paintFollow();
+}
+async function toggleFollow() {
+  const uid = curUid; if (!user || !uid || user.id === uid) return;
+  const had = amFollowing, b = $('#pfFollow'); b.disabled = true;
+  amFollowing = !had; folCount = Math.max(0, folCount + (had ? -1 : 1)); paintFollow();
+  const r = had ? await sb.from('follows').delete().eq('follower_id', user.id).eq('followed_id', uid) : await sb.from('follows').insert({ followed_id: uid });
+  if (r.error && !/duplicate/i.test(r.error.message)) { amFollowing = had; folCount = Math.max(0, folCount + (had ? 1 : -1)); toast('Error: ' + r.error.message); }
+  b.disabled = false; paintFollow();
 }
 async function showProfile(uid) {
   const first = curUid !== uid; curUid = uid;
@@ -1280,10 +1581,16 @@ async function showProfile(uid) {
   $('#pf').replaceChildren(
     h('div', { class: 'pf-top', style: 'background-color:' + PCOL[(p && p.color) || 0] + (p && p.banner_v ? ";background-image:url('" + bnUrl(p) + "')" : '') }),
     h('div', { class: 'pf-main' }, avEl(p, name),
-      user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, T('Editar perfil')) : null),
+      user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, T('Editar perfil'))
+        : user ? h('button', { class: 'btn primary', id: 'pfFollow', onclick: toggleFollow }, '…') : null),
     h('div', { class: 'pf-info' }, h('h2', {}, name), p && p.bio ? h('p', { class: 'bio' }, p.bio) : null,
-      h('span', { class: 'hint' }, all.length + ' obra(s) publicada(s)'), so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null),
+      h('div', { class: 'pf-stats' },
+        h('div', {}, h('b', {}, String(all.length)), T('Obras')),
+        h('div', {}, h('b', {}, String(all.reduce((a, w) => a + (w.like_count || 0), 0))), T('Likes recibidos')),
+        h('div', {}, h('b', { id: 'pfFol' }, '–'), T('Seguidores'))),
+      so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null),
     ...[badgeRow(p, uid)].filter(Boolean));
+  loadFollowInfo(uid);
   const list = all.filter(w => !!w.nsfw === nsfwOn), feed = $('#pfFeed');
   shown = list; feed._cards = list.map((w, i) => card(w, i, list)); layoutFeed(feed);
   const e = $('#pfEmpty');
