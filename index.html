@@ -183,6 +183,7 @@
         <label><input type="radio" name="upNsfw" value="1"> NSFW +18</label>
       </div>
       <div class="chk"><input type="checkbox" id="upOk" required><label for="upOk">Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.</label></div>
+      <small class="hint">Cada obra que subas te da 10 Splat Points.</small>
       <button class="btn primary" id="upBtn" type="submit">Enviar a revisión</button>
     </form>
   </div>
@@ -269,6 +270,21 @@
       <div id="bdaCat"></div>
     </details>
     <input type="file" id="bdaFile" accept="image/png" hidden>
+  </div>
+  <div class="panel">
+    <h2>Splat Points</h2>
+    <small class="hint">Da o quita puntos manualmente. Los puntos por obras subidas se dan solos.</small>
+    <label for="spUser">Usuario</label>
+    <select id="spUser"></select>
+    <label for="spUid">…o pega su ID de usuario (opcional)</label>
+    <input type="text" id="spUid" autocomplete="off" placeholder="00000000-0000-0000-0000-000000000000">
+    <div class="hint" id="spCur"></div>
+    <label for="spAmt">Cantidad</label>
+    <input type="number" id="spAmt" min="1" max="100000" step="1" value="10" inputmode="numeric">
+    <div class="btns">
+      <button type="button" class="btn danger" id="spTake">Quitar puntos</button>
+      <button type="button" class="btn primary" id="spGive">Dar puntos</button>
+    </div>
   </div>
   <div class="panel">
     <h2>Añadir usuario</h2>
