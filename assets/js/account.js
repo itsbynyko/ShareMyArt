@@ -81,6 +81,13 @@ function renderNotifs() {
     else if (n.type === 'rejected') { ico = ['nNo', '❌']; body = [T('Tu obra «') + t + T('» fue rechazada.'), n.message ? h('small', {}, T('Razón: ') + n.message) : null]; }
     else if (n.type === 'comment') { ico = ['nComment', '🗨️']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' comentó tu obra «') + t + '»', n.message ? h('small', {}, n.message) : null]; }
     else if (n.type === 'follow') { ico = ['nFollow', '👤']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' empezó a seguirte.')]; }
+    else if (n.type === 'splat') {
+      const d = parseInt(n.message, 10) || 0, a = Math.abs(d);
+      ico = ['nSplat', '💧'];
+      body = n.work_id ? [T('Ganaste '), h('b', {}, '+' + a + ' Splat Points'), T(' por subir «') + t + '».']
+        : d > 0 ? [T('Un administrador te dio '), h('b', {}, '+' + a + ' Splat Points'), '.']
+        : [T('Un administrador te quitó '), h('b', {}, '−' + a + ' Splat Points'), '.'];
+    }
     else if (n.type === 'reply') { ico = ['nReply', '💬']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' respondió a tu comentario en «') + t + '»', n.message ? h('small', {}, n.message) : null]; }
     else body = [h('b', {}, T('Administración: ')), n.message || ''];
     const k = n.work_id ? works.findIndex(x => x.id === n.work_id) : -1;
