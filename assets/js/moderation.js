@@ -236,6 +236,7 @@ $('#statsBtn').onclick = loadStats;
 async function loadMod() {
   if (!statsOnce && isAdmin) { statsOnce = true; loadStats(); }
   fillAdmTo();
+  if (typeof loadComicMod === 'function') loadComicMod();
   const list = $('#modList'); list.replaceChildren(); $('#modMsg').textContent = 'Cargando...';
   const { data, error } = await sb.from('works').select('*')
     .or('status.eq.' + ST.PENDING + ',reported.eq.true').order('created_at', { ascending: true });
