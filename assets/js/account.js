@@ -130,6 +130,7 @@ async function onSession(session) {
   renderFeed();
   $('#navMe').style.display = user ? '' : 'none';
   startNotifs(); loadMyLikes();
+  if (typeof onComicsSession === 'function') onComicsSession();
   if ($('#v-profile').classList.contains('on')) showProfile(curUid);
 }
 /* Supabase notifies "SIGNED_IN" again every time you come back to the tab;
