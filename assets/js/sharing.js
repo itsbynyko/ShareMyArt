@@ -79,10 +79,14 @@ async function openWorkByRef(ref) {
 }
 const openWorkById = openWorkByRef;
 function route() {
+  const cm = location.hash.match(/^#c\/(.+)$/);
+  const cref = cm && parseComicRef(cm[1]);
+  if (cref) { openComicByRef(cref); return; }
   const wm = location.hash.match(/^#w\/(.+)$/);
   const wref = wm && parseWorkRef(wm[1]);
   if (wref) { openWorkByRef(wref); return; }
   const m = location.hash.match(/^#u\/(.+)$/);
   if (m && UUID_RE.test(m[1])) showProfile(m[1]);
+  else if ($('#v-comic').classList.contains('on')) go('comics');
   else if ($('#v-profile').classList.contains('on')) go('feed');
 }
