@@ -31,6 +31,7 @@
 <script defer src="assets/js/profiles.js"></script>
 <script defer src="assets/js/viewer.js"></script>
 <script defer src="assets/js/account.js"></script>
+<script defer src="assets/js/comics.js"></script>
 <script defer src="assets/js/main.js"></script>
 </head>
 <body>
@@ -58,9 +59,16 @@
 </header>
 <div class="np" id="notifPanel"><h3>Notificaciones</h3><div id="notifList"></div></div>
 
+<div id="homeHead">
+  <div class="banner" id="banner">Share My Art! — un espacio para que los artistas compartan su trabajo</div>
+  <nav class="sectabs" role="tablist" aria-label="Secciones">
+    <button type="button" role="tab" id="tabArt" data-go="feed" aria-selected="true">Feed de Arte</button>
+    <button type="button" role="tab" id="tabComics" data-go="comics" aria-selected="false">Web-Comics</button>
+  </nav>
+</div>
+
 <!-- FEED -->
 <section class="view on" id="v-feed">
-  <div class="banner" id="banner">Share My Art! — un espacio para que los artistas compartan su trabajo</div>
   <div class="tags" id="tagBar">
     <div class="tag-heading">
       <span id="tagTitle">Tags populares:</span>
@@ -84,6 +92,91 @@
   </main>
   <div class="empty" id="empty" style="display:none"></div>
   <div class="tag-exits" id="tagExits" aria-hidden="true" inert></div>
+</section>
+
+<!-- WEB-COMICS -->
+<section class="view" id="v-comics">
+  <div class="cbar">
+    <div class="csort" id="cSort" role="group" aria-label="Ordenar">
+      <button type="button" data-sort="new">Nuevos</button>
+      <button type="button" data-sort="updated">Actualizados</button>
+      <button type="button" data-sort="liked">Más likes</button>
+      <button type="button" data-sort="random">🎲 Aleatorio</button>
+    </div>
+    <button class="btn primary" id="cUp" type="button" data-go="comicup">+ Subir cómic</button>
+  </div>
+  <div id="cFeatWrap" style="display:none">
+    <h2 class="chead">⭐ Destacados de la semana</h2>
+    <div class="cgrid feat" id="cFeat"></div>
+  </div>
+  <h2 class="chead" id="cAllH">Todos los cómics</h2>
+  <div class="cgrid" id="cGrid"></div>
+  <div class="empty" id="cEmpty" style="display:none"></div>
+</section>
+
+<!-- ONE COMIC -->
+<section class="view" id="v-comic">
+  <div class="cdet">
+    <button type="button" class="btn" data-go="comics">← Web-Comics</button>
+    <div class="chd" id="cHead"></div>
+    <div class="creader" id="cReader"></div>
+    <section class="ccomments" aria-labelledby="ccH">
+      <h3 class="cm-h" id="ccH">Comentarios</h3>
+      <div class="cm-list" id="ccList"></div>
+      <div class="cm-rep" id="ccRep" hidden><span id="ccRepTxt"></span><button type="button" id="ccRepX" aria-label="Cancelar">✕</button></div>
+      <div class="cm-form"><textarea id="ccInput" rows="1" maxlength="500"></textarea><button class="btn" id="ccSend" type="button"></button></div>
+    </section>
+  </div>
+</section>
+
+<!-- UPLOAD COMIC -->
+<section class="view" id="v-comicup">
+  <div class="panel">
+    <h2>Subir Cómic</h2>
+    <form id="cuForm">
+      <div class="row">
+        <label><input type="radio" name="cuMode" value="new" checked> Nuevo cómic</label>
+        <label><input type="radio" name="cuMode" value="chapter"> Nuevo capítulo de uno de mis cómics</label>
+      </div>
+      <div id="cuNew">
+        <label for="cuTitle">Título del cómic</label>
+        <input type="text" id="cuTitle" minlength="3" maxlength="60">
+        <label for="cuAuthor">Autor (tu nombre de artista)</label>
+        <input type="text" id="cuAuthor" minlength="2" maxlength="30">
+        <label for="cuDesc">Descripción (opcional)</label>
+        <textarea id="cuDesc" maxlength="500" placeholder="¿De qué trata tu cómic?"></textarea>
+        <label for="cuTags">Tags (separados por coma)</label>
+        <input type="text" id="cuTags" placeholder="oc, aventura, comedia" maxlength="200">
+        <small class="hint">De 1 a 8 tags. Cada uno de 2 a 20 caracteres: letras, números, - o _.</small>
+        <div class="row">
+          <label><input type="radio" name="cuNsfw" value="0" checked> SFW</label>
+          <label><input type="radio" name="cuNsfw" value="1"> NSFW +18</label>
+        </div>
+        <label for="cuCover">Portada</label>
+        <input type="file" id="cuCover" accept="image/jpeg,image/png,image/webp,image/gif">
+        <img class="preview" id="cuCoverPrev" alt="Vista previa">
+        <label for="cuIntro">Imagen de introducción (opcional)</label>
+        <input type="file" id="cuIntro" accept="image/jpeg,image/png,image/webp,image/gif">
+      </div>
+      <div id="cuChap" hidden>
+        <label for="cuComic">Cómic</label>
+        <select id="cuComic"></select>
+      </div>
+      <h3 id="cuChapH">Capítulo 1</h3>
+      <label for="cuChTitle">Título del capítulo (opcional)</label>
+      <input type="text" id="cuChTitle" maxlength="60">
+      <label for="cuChHead">Imagen de título del capítulo (opcional)</label>
+      <input type="file" id="cuChHead" accept="image/jpeg,image/png,image/webp,image/gif">
+      <small class="hint">Si no la subes, se mostrará el texto «Capítulo N».</small>
+      <label for="cuPanels">Paneles <span class="ed-cnt" id="cuCount">0/60</span></label>
+      <input type="file" id="cuPanels" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+      <small class="hint">Puedes elegir varios a la vez y añadir más después. Se ordenan por nombre; reordénalos con ‹ ›. Se guardan a 900 px de ancho.</small>
+      <div class="pnl-list" id="cuList"></div>
+      <div class="chk"><input type="checkbox" id="cuOk" required><label for="cuOk">Confirmo que el cómic es del artista indicado y que no contiene menores ni nada que los aparente.</label></div>
+      <small class="hint">Los cómics y cada capítulo nuevo pasan por revisión antes de aparecer.</small>
+      <button class="btn primary" id="cuBtn" type="submit">Enviar a revisión</button>
+    </form>
+  </div>
 </section>
 
 <!-- RULES -->
@@ -339,6 +432,7 @@
     </div>
   </div>
   <div id="modList"></div>
+  <div id="comicModList"></div>
 </section>
 
 <!-- Modal 18+ -->
