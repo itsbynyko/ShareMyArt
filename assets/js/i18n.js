@@ -220,6 +220,14 @@ EN['Conexión no disponible.'] = 'Connection unavailable.';
 EN['Fuente'] = 'Source';
 EN['Me gusta'] = 'Like';
 EN['Recargar íconos'] = 'Reload icons';
+EN['Ganaste '] = 'You earned ';
+EN[' por subir «'] = ' for uploading «';
+EN['Un administrador te dio '] = 'An administrator gave you ';
+EN['Un administrador te quitó '] = 'An administrator removed ';
+EN['Elige un usuario.'] = 'Choose a user.';
+EN['Cada obra que subas te da 10 Splat Points.'] = 'Every artwork you upload gives you 10 Splat Points.';
+EN['¡Obra publicada! +10 Splat Points'] = 'Artwork published! +10 Splat Points';
+EN['¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada. +10 Splat Points'] = 'Done! Your artwork is under review and will appear once approved. +10 Splat Points';
 function detectLang() {
   try { const saved = localStorage.getItem('lang'); if (saved === 'es' || saved === 'en') return saved; } catch (e) {}
   for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'])) {
