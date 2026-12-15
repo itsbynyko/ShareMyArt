@@ -1,6 +1,6 @@
 /* Artwork controls and share links */
 const ICON_DIR = 'assets/images/icons/';
-const ICON = { like: ICON_DIR + 'heart.png', likeOn: ICON_DIR + 'heart-on.png', bell: ICON_DIR + 'bell.png',
+const ICON = { like: ICON_DIR + 'heart.png', likeOn: ICON_DIR + 'heart-on.png', bell: ICON_DIR + 'bell.png', splat: ICON_DIR + 'splat.png', nSplat: ICON_DIR + 'splat.png',
   share: ICON_DIR + 'share.png', report: ICON_DIR + 'report.png', nComment: ICON_DIR + 'n-comment.png', nFollow: ICON_DIR + 'n-follow.png', nReply: ICON_DIR + 'n-reply.png', nLike: ICON_DIR + 'n-like.png', nOk: ICON_DIR + 'n-ok.png', nNo: ICON_DIR + 'n-no.png', nAdmin: ICON_DIR + 'n-admin.png' };
 function icon(key, fallback) {
   return h('img', { class: 'ic-img', 'data-ic': key, src: ICON[key], alt: '', draggable: 'false', onerror: ev => ev.target.replaceWith(document.createTextNode(fallback)) });
