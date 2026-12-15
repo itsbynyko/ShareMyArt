@@ -125,7 +125,7 @@ $('#upForm').addEventListener('submit', async e => {
     });
     if (ins.error) { await sb.storage.from(BUCKET).remove([path, thumbPath(path)]); throw ins.error; }
     $('#upForm').reset(); $('#upPrev').style.display = 'none'; updCounters();
-    toast(isAdmin ? '¡Obra publicada!' : '¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.');
+    toast(T(isAdmin ? '¡Obra publicada! +10 Splat Points' : '¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada. +10 Splat Points'));
     go('feed'); loadWorks();
   } catch (err) { toast(T('No se pudo subir: ') + (err.message || err)); }
   btn.disabled = false; btn.textContent = T('Enviar a revisión');
