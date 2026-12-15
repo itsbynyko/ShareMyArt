@@ -37,6 +37,22 @@ async function toggleFollow() {
   if (r.error && !/duplicate/i.test(r.error.message)) { amFollowing = had; folCount = Math.max(0, folCount + (had ? 1 : -1)); toast('Error: ' + r.error.message); }
   b.disabled = false; paintFollow();
 }
+/* Splat Points: read-only counter; the database awards them (see sql/splat_points.sql) */
+async function loadSplat(uid) {
+  let n = 0, err = '';
+  try {
+    const { data, error } = await sb.from('splat_points').select('points').eq('user_id', uid).maybeSingle();
+    if (error) err = error.message; else n = (data && data.points) || 0;
+  } catch (e) { err = e.message || String(e); }
+  if (curUid !== uid) return;
+  const c = $('#pfSplatN'); if (!c) return;
+  c.textContent = err ? '!' : String(n);
+  if (err) { console.warn('Splat Points:', err); c.parentNode.title = 'Splat Points: ' + err; if (user && user.id === uid) toast('Splat Points: ' + err + sqlHint(err)); }
+}
+function splatBadge() {
+  return h('div', { class: 'splat', title: 'Splat Points', 'aria-label': 'Splat Points' },
+    icon('splat', '💧'), h('b', { id: 'pfSplatN' }, '–'), h('span', {}, 'Splat Points'));
+}
 async function showProfile(uid) {
   const first = curUid !== uid; curUid = uid;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-profile'));
@@ -51,7 +67,7 @@ async function showProfile(uid) {
   const name = (p && p.name) || (all[0] && all[0].author) || 'Artista';
   const so = p && socialOf(p.social_url);
   $('#pf').replaceChildren(
-    h('div', { class: 'pf-top', style: 'background-color:' + PCOL[(p && p.color) || 0] + (p && p.banner_v ? ";background-image:url('" + bnUrl(p) + "')" : '') }),
+    h('div', { class: 'pf-top', style: 'background-color:' + PCOL[(p && p.color) || 0] + (p && p.banner_v ? ";background-image:url('" + bnUrl(p) + "')" : '') }, splatBadge()),
     h('div', { class: 'pf-main' }, avEl(p, name),
       user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, T('Editar perfil'))
         : user ? h('button', { class: 'btn primary', id: 'pfFollow', onclick: toggleFollow }, '…') : null),
@@ -62,7 +78,7 @@ async function showProfile(uid) {
         h('div', {}, h('b', { id: 'pfFol' }, '–'), T('Seguidores'))),
       so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null),
     ...[badgeRow(p, uid)].filter(Boolean));
-  loadFollowInfo(uid);
+  loadFollowInfo(uid); loadSplat(uid);
   const list = all.filter(w => !!w.nsfw === nsfwOn), feed = $('#pfFeed');
   shown = list; feed._cards = list.map((w, i) => card(w, i, list)); layoutFeed(feed);
   const e = $('#pfEmpty');
@@ -311,6 +327,10 @@ async function loadBdAdmin() {
   const sel = $('#bdaUser'), keep = sel.value;
   sel.replaceChildren(...[...map].sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => h('option', { value: id }, (n || 'Sin nombre') + ' · ' + id.slice(0, 8))));
   if (keep && map.has(keep)) sel.value = keep;
+  const spSel = $('#spUser'), spKeep = spSel.value;
+  spSel.replaceChildren(...[...sel.options].map(o => h('option', { value: o.value }, o.textContent)));
+  if (spKeep && map.has(spKeep)) spSel.value = spKeep;
+  spRefresh();
   const all = Object.values(BADGES), by = k => all.filter(b => b.kind === k).sort((a, b) => a.name.localeCompare(b.name));
   $('#bdaBadge').replaceChildren(
     h('optgroup', { label: 'Comunidad' }, by('community').map(b => h('option', { value: b.id }, b.name))),
@@ -342,6 +362,29 @@ $('#bdaGive').onclick = async ev => {
   if (error) { toast(error.code === '23505' ? 'Ya tiene esa insignia.' : 'No se pudo dar la insignia: ' + error.message); return; }
   toast(T('Insignia otorgada.')); delete profCache[uid]; bdaRefresh();
 };
+/* ----- Splat Points admin (the real check is done by the admin_adjust_splat function) ----- */
+const spUid = () => { const t = $('#spUid').value.trim(); return UUID_RE.test(t) ? t : $('#spUser').value; };
+async function spRefresh() {
+  const uid = spUid(), el = $('#spCur');
+  if (!uid) { el.textContent = ''; return; }
+  const { data, error } = await sb.from('splat_points').select('points').eq('user_id', uid).maybeSingle();
+  el.textContent = error ? 'Error: ' + error.message + sqlHint(error.message) : 'Puntos actuales: ' + ((data && data.points) || 0);
+}
+async function spAdjust(sign) {
+  const uid = spUid(), amt = parseInt($('#spAmt').value, 10);
+  if (!uid) return toast(T('Elige un usuario.'));
+  if (!Number.isInteger(amt) || amt < 1 || amt > 100000) return toast('Pon una cantidad entre 1 y 100000.');
+  const btns = [$('#spGive'), $('#spTake')]; btns.forEach(b => b.disabled = true);
+  const { data, error } = await sb.rpc('admin_adjust_splat', { p_user_id: uid, p_delta: sign * amt });
+  btns.forEach(b => b.disabled = false);
+  if (error) return toast('No se pudo cambiar: ' + error.message + sqlHint(error.message));
+  toast((sign > 0 ? 'Se dieron ' : 'Se quitaron ') + amt + ' Splat Points. Total: ' + data);
+  spRefresh(); if (curUid === uid) loadSplat(uid);
+}
+$('#spUser').addEventListener('change', spRefresh);
+$('#spUid').addEventListener('change', spRefresh);
+$('#spGive').onclick = () => spAdjust(1);
+$('#spTake').onclick = () => spAdjust(-1);
 let bdaIconFor = null;
 function bdaRenderCat() {
   const list = Object.values(BADGES || {}).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
