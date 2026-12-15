@@ -54,10 +54,15 @@ setBanner(false);
 /* ----- views ----- */
 function go(view) {
   if (view === 'upload' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
+  if (view === 'comicup' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
   if (view === 'mod' && !isAdmin) return;
   if (view !== 'profile') applyProfileTheme(null);
   if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
+  if (view !== 'comic' && location.hash.startsWith('#c/')) history.replaceState(null, '', location.pathname + location.search);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  if (view === 'comics') loadComics();
+  if (view === 'comicup') prepComicUpload();
+  if (typeof syncTabs === 'function') syncTabs();
   if (view === 'mod') { loadMod(); loadBdAdmin(); }
   if (view === 'contact' && !$('#contactNote').textContent) $('#contactNote').style.display = 'none';
   window.scrollTo(0, 0);
@@ -345,7 +350,9 @@ $('#copyDiscord').onclick = async () => {
 $('#search').addEventListener('input', e => {
   query = e.target.value.trim();
   if ($('#v-profile').classList.contains('on')) go('feed');
+  if ($('#v-comic').classList.contains('on')) go('comics');
   renderFeed();
+  if (typeof renderComics === 'function') renderComics();
 });
 $('#nsfwSw').addEventListener('change', e => {
   if (e.target.checked) { e.target.checked = false; if (load('age18') === '1') setNsfw(true); else $('#ageModal').classList.add('on'); }
@@ -356,6 +363,7 @@ function setNsfw(on) {
   document.body.classList.toggle('nsfwmode', on);
   setBanner(on);
   renderTags(); renderFeed();
+  if (typeof onComicNsfw === 'function') onComicNsfw();
   if ($('#v-profile').classList.contains('on')) showProfile(curUid);
 }
 $('#ageYes').onclick = () => { store('age18', '1'); $('#ageModal').classList.remove('on'); setNsfw(true); };
