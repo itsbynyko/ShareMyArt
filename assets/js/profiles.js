@@ -248,7 +248,7 @@ $('#pfForm').addEventListener('submit', async e => {
       }
     }
     const { error } = await sb.from('profiles').upsert(row);
-    if (error) throw error;
+    if (error) throw (error.code === '23505' ? new Error(T('Ese nombre ya está en uso. Elige otro.')) : error);
     profCache[user.id] = { ...old, ...row }; closeEdit(); toast(T('Perfil guardado.'));
     showProfile(user.id);
   } catch (err) { toast('No se pudo guardar: ' + (err.message || err)); }
