@@ -176,8 +176,9 @@ async function onSession(session) {
   if (user) {
     const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
     isAdmin = !!data;
-    const va = await sb.from('verified_artists').select('user_id').eq('user_id', user.id).maybeSingle();
-    isArtist = isAdmin || !!va.data;     // solo los artistas verificados pueden subir
+    // Mismo chequeo que aplica la base de datos (is_verified_artist), para que web y RLS nunca se contradigan
+    const va = await sb.rpc('is_verified_artist');
+    isArtist = isAdmin || va.data === true;     // solo los artistas verificados pueden subir
   }
   $('#authBtn').textContent = user ? T('Salir') : T('Entrar');
   $('#navMod').style.display = isAdmin ? '' : 'none';
