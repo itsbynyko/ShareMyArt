@@ -498,3 +498,16 @@ body.nsfwmode .ccard{background:#3a0b11;border-color:#b3262e}
   .chd .cv{width:100%;max-width:260px;margin:0 auto}
   .cacts .btn{flex:1 1 auto}
 }
+
+/* ----- Destacados del feed (semana / mes) ----- */
+.featwrap{margin:0 16px 18px}
+.feathead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.feathead .chead{margin:6px 0 10px}
+.featrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start}
+.featrow .wrap{position:relative}
+.featrow .art{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.feat-n{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(36,16,56,.85);color:#fff;font-size:12px;font-weight:700;pointer-events:none}
+body.nsfwmode .feat-n{background:rgba(74,13,20,.9)}
+@media (max-width:1100px){.featrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.featwrap{margin:0 8px 14px}.featrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.feedh{margin:22px 0 4px}
