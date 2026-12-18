@@ -14,7 +14,7 @@ const SOCIALS = [['x.com', 'X'], ['twitter.com', 'X'], ['instagram.com', 'Instag
 
 const sb = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
-let user = null, isAdmin = false, works = [];
+let user = null, isAdmin = false, isArtist = false, works = [];
 let nsfwOn = false, query = '', tagFilter = '', signUp = false, shown = [], lbList = [];
 
 function h(tag, props = {}, ...kids) {
