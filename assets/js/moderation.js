@@ -149,6 +149,20 @@ $('#pwForm').addEventListener('submit', async e => {
   out.textContent = 'Contraseña cambiada. Correo: ' + email + ' · Nueva contraseña: ' + password;
   $('#pwForm').reset(); toast(T('Contraseña cambiada.'));
 });
+/* Verificar / quitar verificación a un artista por su correo */
+async function setVerified(on) {
+  const email = $('#vfEmail').value.trim(), out = $('#vfResult');
+  if (!isAdmin || !email) return;
+  out.textContent = ''; $('#vfOn').disabled = $('#vfOff').disabled = true;
+  const { error } = await sb.rpc('admin_set_verified', { p_email: email, p_on: on });
+  $('#vfOn').disabled = $('#vfOff').disabled = false;
+  if (error) { out.textContent = 'Error: ' + error.message; return; }
+  out.textContent = (on ? 'Verificado: ' : 'Verificación quitada: ') + email;
+  $('#vfEmail').value = '';
+  toast(T(on ? 'Artista verificado.' : 'Verificación quitada.'));
+}
+$('#vfOn').onclick = () => setVerified(true);
+$('#vfOff').onclick = () => setVerified(false);
 $('#newUserForm').addEventListener('submit', async e => {
   e.preventDefault();
   const email = $('#nuEmail').value.trim(), password = $('#nuPass').value, name = $('#nuName').value.trim();
