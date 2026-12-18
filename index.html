@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://rlukylftywvungehsskj.supabase.co; connect-src 'self' https://rlukylftywvungehsskj.supabase.co wss://rlukylftywvungehsskj.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#7a5cb0">
 <title>Share My Art!</title>
 <meta name="description" content="Sitio gratuito para artistas: sube tu arte, compártelo y descubre a otros artistas. / Free site for artists to share their art.">
@@ -20,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="assets/js/vendor/supabase-2.120.1.js"></script>
 <script defer src="assets/js/i18n.js"></script>
 <script defer src="assets/js/core.js"></script>
 <script defer src="templates/artwork.js"></script>
@@ -199,7 +200,7 @@
 
     <h3>Cómo subir tu arte</h3>
     <ul>
-      <li>Por ahora no hay cuentas públicas: yo apruebo las obras. Si quieres subir arte escríbeme por <a href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X (@Onlynyko)</a> o por Discord (<b>onlynyko</b>).</li>
+      <li>Cualquiera puede crear una cuenta para dar likes y comentar, pero solo los <b>Artistas Verificados</b> pueden subir arte, y yo apruebo cada obra. Si quieres ser artista verificado escríbeme por <a href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X (@Onlynyko)</a> o por Discord (<b>onlynyko</b>).</li>
       <li>Pregunta por: "¿Como puedo ser artista verificado? y con gusto te atendere".</li>
       <li>Seras informado si fuiste aceptado y podras comenzar a subir arte.</li>
     </ul>
@@ -342,7 +343,7 @@
   <div class="panel">
     <h2>Subir Arte</h2>
     <div class="note" id="contactNote" style="display:none"></div>
-    <p>Por ahora no hay cuentas públicas, para poder ser un <b>ARTISTA VERIFICADO</b> por favor escríbeme por cualquiera de estos medios:</p>
+    <p>Cualquiera puede crear una cuenta para dar likes y comentar, pero solo los <b>ARTISTAS VERIFICADOS</b> pueden subir arte. Para serlo, escríbeme por cualquiera de estos medios:</p>
     <div class="contactbtns">
       <a class="btn primary" href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X: @Onlynyko ↗</a>
       <button class="btn" id="copyDiscord" type="button">Discord: onlynyko (copiar)</button>
@@ -350,7 +351,7 @@
     <p>Incluye en tu mensaje:</p>
     <ul>
       <li>¿Porqué quieres ser Artista Verificado?.</li>
-      <li>Tu <b>nombre de artista.</li>
+      <li>Tu <b>nombre de artista</b> y el <b>correo</b> con el que te registraste.</li>
     </ul>
     <small class="hint">Lee las <a data-go="rules">reglas</a> antes de escribir. Seras contactado a la brevedad para saber si fuiste seleccionado.</small>
   </div>
@@ -407,6 +408,17 @@
       </div>
       <div id="nuResult" class="hint"></div>
     </form>
+  </div>
+  <div class="panel">
+    <h2>Artistas verificados</h2>
+    <small class="hint">Solo ellos pueden subir arte y cómics. Escribe el correo con el que se registró el artista.</small>
+    <label for="vfEmail">Correo del artista</label>
+    <input type="email" id="vfEmail" autocomplete="off">
+    <div class="btns">
+      <button type="button" class="btn" id="vfOff">Quitar verificación</button>
+      <button type="button" class="btn primary" id="vfOn">Verificar artista</button>
+    </div>
+    <div id="vfResult" class="hint"></div>
   </div>
   <div class="panel">
     <h2>Cambiar contraseña de un usuario</h2>
@@ -504,21 +516,32 @@
   </div>
 </div>
 
-<!-- Login modal -->
+<!-- Login / registro modal -->
 <div class="modal" id="authModal">
   <div class="panel">
     <h2 id="authTitle">Entrar</h2>
-    <small class="hint">Acceso solo para administración y artistas. Las cuentas las crea un administrador.</small>
+    <small class="hint" id="authHint"></small>
     <form id="authForm">
-      <label for="aEmail">Correo</label>
-      <input type="email" id="aEmail" required autocomplete="email">
-      <label for="aPass">Contraseña</label>
-      <input type="password" id="aPass" required minlength="6" autocomplete="current-password">
+      <div id="aEmailRow">
+        <label for="aEmail">Correo</label>
+        <input type="email" id="aEmail" required autocomplete="email">
+      </div>
+      <div id="aPassRow">
+        <label for="aPass">Contraseña</label>
+        <input type="password" id="aPass" required minlength="6" autocomplete="current-password">
+      </div>
+      <div id="aPass2Row" style="display:none">
+        <label for="aPass2">Repite la contraseña</label>
+        <input type="password" id="aPass2" minlength="6" autocomplete="new-password">
+      </div>
       <div class="btns">
         <button type="button" class="btn" id="aCancel">Cerrar</button>
         <button type="submit" class="btn primary" id="aSubmit">Entrar</button>
       </div>
-      <small class="hint">¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.</small>
+      <div class="authlinks">
+        <button type="button" class="linkbtn" id="aToUp">¿No tienes cuenta? Crear cuenta</button>
+        <button type="button" class="linkbtn" id="aToReset">¿Olvidaste tu contraseña?</button>
+      </div>
     </form>
   </div>
 </div>
