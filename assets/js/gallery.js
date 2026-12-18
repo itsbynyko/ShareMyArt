@@ -118,7 +118,11 @@ async function loadProfiles() {
   if (query) renderFeed();
 }
 /* Donors: links each frame to their profile (by name) and shows their real photo */
-function donorProfile(name) {
+function donorProfile(name, id) {
+  if (id) {                                   // por ID de usuario (nunca cambia)
+    const byId = allProfiles.find(x => String(x.user_id) === String(id));
+    if (byId) return byId;
+  }
   const n = (name || '').trim().toLowerCase();
   const p = allProfiles.find(x => (x.name || '').trim().toLowerCase() === n);
   if (p) return p;
@@ -127,7 +131,7 @@ function donorProfile(name) {
 }
 function paintDonors() {
   document.querySelectorAll('.fr[data-donor]').forEach(el => {
-    const p = donorProfile(el.dataset.donor);
+    const p = donorProfile(el.dataset.donor, el.dataset.donorId);
     if (!p || !p.avatar_v) return;
     const box = el.querySelector('.fr-a'), letter = box.textContent;
     const src = sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
@@ -135,7 +139,7 @@ function paintDonors() {
   });
 }
 function openDonor(el) {
-  const p = donorProfile(el.dataset.donor);
+  const p = donorProfile(el.dataset.donor, el.dataset.donorId);
   if (p) openProfile(p.user_id); else toast('Este donador aún no tiene perfil.');
 }
 document.addEventListener('click', e => { const el = e.target.closest('.fr[data-donor]'); if (el) openDonor(el); });
