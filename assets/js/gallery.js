@@ -53,8 +53,12 @@ async function setBanner(on) {
 setBanner(false);
 /* ----- views ----- */
 function go(view) {
-  if (view === 'upload' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
-  if (view === 'comicup' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
+  if ((view === 'upload' || view === 'comicup') && !(user && isArtist)) {   // solo Artistas Verificados
+    view = 'contact';
+    const n = $('#contactNote');
+    if (user) { n.textContent = T('Tu cuenta aún no es de Artista Verificado, por eso no puedes subir arte todavía.'); n.style.display = ''; }
+    else n.style.display = 'none';
+  }
   if (view === 'mod' && !isAdmin) return;
   if (view !== 'profile') applyProfileTheme(null);
   if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
