@@ -1,18 +1,71 @@
-/* ----- auth ----- */
-function openAuth() { $('#authModal').classList.add('on'); }
-$('#aCancel').onclick = () => $('#authModal').classList.remove('on');
+/* ----- auth: entrar / crear cuenta / recuperar contraseña ----- */
+/* Supabase manda solos los correos de verificación y de recuperación (ver README de registro). */
+let authMode = 'in';   // 'in' | 'up' | 'reset' | 'recover'
+const AUTH_HINT = {
+  in: '', up: 'Con tu cuenta podrás dar likes y comentar. Para subir arte debes ser Artista Verificado. Te enviaremos un correo para verificar tu cuenta; revisa también el spam.',
+  reset: 'Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.',
+  recover: 'Escribe tu contraseña nueva.'
+};
+function setAuthMode(m) {
+  authMode = m;
+  const up = m === 'up', reset = m === 'reset', rec = m === 'recover';
+  $('#authTitle').textContent = T(up ? 'Crear cuenta' : reset ? 'Recuperar contraseña' : rec ? 'Contraseña nueva' : 'Entrar');
+  $('#aSubmit').textContent = T(up ? 'Crear cuenta' : reset ? 'Enviar enlace' : rec ? 'Guardar contraseña' : 'Entrar');
+  $('#authHint').textContent = T(AUTH_HINT[m] || '');
+  $('#authHint').style.display = AUTH_HINT[m] ? '' : 'none';
+  $('#aEmailRow').style.display = rec ? 'none' : '';
+  $('#aPassRow').style.display = reset ? 'none' : '';
+  $('#aPass2Row').style.display = (up || rec) ? '' : 'none';
+  $('#aEmail').required = !rec; $('#aPass').required = !reset; $('#aPass2').required = up || rec;
+  $('#aPass').autocomplete = (up || rec) ? 'new-password' : 'current-password';
+  $('#aToUp').textContent = T(up || reset ? '¿Ya tienes cuenta? Entrar' : '¿No tienes cuenta? Crear cuenta');
+  $('#aToUp').style.display = rec ? 'none' : '';
+  $('#aToReset').style.display = (m === 'in') ? '' : 'none';
+  $('#aPass').value = ''; $('#aPass2').value = '';
+}
+function openAuth(mode) { setAuthMode(mode || 'in'); $('#authModal').classList.add('on'); }
+function closeAuth() { $('#authModal').classList.remove('on'); setAuthMode('in'); }
+$('#aCancel').onclick = closeAuth;
+$('#aToUp').onclick = () => setAuthMode(authMode === 'in' ? 'up' : 'in');
+$('#aToReset').onclick = () => setAuthMode('reset');
+const SITE_URL = location.origin + '/';
 $('#authForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const email = $('#aEmail').value.trim(), password = $('#aPass').value;
-  $('#aSubmit').disabled = true;
-  const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) toast(error.message === 'Invalid login credentials' ? T('Correo o contraseña incorrectos.') : error.message);
-  else { $('#authModal').classList.remove('on'); $('#aPass').value = ''; }
-  $('#aSubmit').disabled = false;
+  const email = $('#aEmail').value.trim(), password = $('#aPass').value, btn = $('#aSubmit');
+  if ((authMode === 'up' || authMode === 'recover') && password !== $('#aPass2').value) return toast(T('Las contraseñas no coinciden.'));
+  btn.disabled = true;
+  try {
+    if (authMode === 'in') {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (!error) closeAuth();
+      else if (error.message === 'Invalid login credentials') toast(T('Correo o contraseña incorrectos.'));
+      else if (/not confirmed/i.test(error.message)) toast(T('Primero verifica tu correo: abre el enlace que te enviamos.'));
+      else toast(error.message);
+    } else if (authMode === 'up') {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: SITE_URL } });
+      if (error) toast(/rate limit/i.test(error.message) ? T('Demasiados intentos. Espera un rato e inténtalo de nuevo.') : error.message);
+      else if (data.user && data.user.identities && !data.user.identities.length) toast(T('Ese correo ya tiene una cuenta. Entra o recupera tu contraseña.'));
+      else if (data.session) closeAuth();                       // confirmación de correo desactivada en Supabase
+      else { closeAuth(); toast(T('¡Listo! Te enviamos un correo: abre el enlace para activar tu cuenta.')); }
+    } else if (authMode === 'reset') {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
+      if (error && /rate limit/i.test(error.message)) toast(T('Demasiados intentos. Espera un rato e inténtalo de nuevo.'));
+      else { closeAuth(); toast(T('Si ese correo tiene cuenta, te enviamos un enlace para cambiar la contraseña.')); }
+    } else if (authMode === 'recover') {
+      const { error } = await sb.auth.updateUser({ password });
+      if (error) toast(error.message); else { closeAuth(); toast(T('Contraseña actualizada.')); }
+    }
+  } finally { btn.disabled = false; }
 });
 $('#authBtn').onclick = async () => {
   if (user) { await sb.auth.signOut(); toast(T('Sesión cerrada.')); } else openAuth();
 };
+/* Al volver del enlace del correo: avisa si funcionó o si el enlace ya caducó */
+(() => {
+  const hs = location.hash;
+  if (/type=signup/.test(hs) || /type=email_change/.test(hs)) setTimeout(() => toast(T('¡Correo verificado! Tu cuenta ya está activa.')), 800);
+  else if (/error_code=otp_expired/.test(hs)) setTimeout(() => { history.replaceState(null, '', location.pathname); toast(T('El enlace caducó. Pide uno nuevo.')); }, 800);
+})();
 /* ----- likes ----- */
 const myLikes = new Set();
 async function loadMyLikes() {
@@ -119,14 +172,16 @@ $('#admSend').addEventListener('click', async () => {
 
 async function onSession(session) {
   user = session ? session.user : null;
-  isAdmin = false;
+  isAdmin = false; isArtist = false;
   if (user) {
     const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
     isAdmin = !!data;
+    const va = await sb.from('verified_artists').select('user_id').eq('user_id', user.id).maybeSingle();
+    isArtist = isAdmin || !!va.data;     // solo los artistas verificados pueden subir
   }
   $('#authBtn').textContent = user ? T('Salir') : T('Entrar');
   $('#navMod').style.display = isAdmin ? '' : 'none';
-  if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
+  if ((!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) || (user && !isArtist && ($('#v-upload').classList.contains('on') || $('#v-comicup').classList.contains('on')))) go('feed');
   renderFeed();
   $('#navMe').style.display = user ? '' : 'none';
   startNotifs(); loadMyLikes();
@@ -137,6 +192,7 @@ async function onSession(session) {
    we only redraw if the user really changed (logging in/out) */
 let lastUid;
 sb?.auth.onAuthStateChange((_ev, session) => {
+  if (_ev === 'PASSWORD_RECOVERY') setTimeout(() => openAuth('recover'), 0);   // llegó desde el enlace de "olvidé mi contraseña"
   const uid = session ? session.user.id : null;
   if (uid === lastUid) return;
   lastUid = uid;
