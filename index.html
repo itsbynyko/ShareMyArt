@@ -32,6 +32,7 @@
 <script defer src="assets/js/viewer.js"></script>
 <script defer src="assets/js/account.js"></script>
 <script defer src="assets/js/comics.js"></script>
+<script defer src="assets/js/featured.js"></script>
 <script defer src="assets/js/main.js"></script>
 </head>
 <body>
@@ -80,6 +81,17 @@
     </div>
   </div>
   <div class="profres" id="profRes" style="display:none"></div>
+  <section class="featwrap" id="featWrap" style="display:none">
+    <div class="feathead">
+      <h2 class="chead" id="featH">⭐ Destacados de la semana</h2>
+      <div class="csort" id="featSort" role="group" aria-label="Periodo">
+        <button type="button" data-fp="week" aria-pressed="true">Semana</button>
+        <button type="button" data-fp="month" aria-pressed="false">Mes</button>
+      </div>
+    </div>
+    <div class="featrow" id="featRow"></div>
+    <h2 class="chead feedh">Feed de Arte</h2>
+  </section>
   <main class="feed" id="feed" aria-busy="true">
     <div class="feed-skeleton" aria-hidden="true">
       <div><div class="skeleton-tile"></div><div class="skeleton-tile"></div></div>
