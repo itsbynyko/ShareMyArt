@@ -291,6 +291,7 @@ function renderFeed(images) {
   const profs = matchProfiles(q); renderProfRes(profs);
   showEmpty(list.length || profs.length ? '' : (visible().length ? T('No hay resultados para esa búsqueda.') : (nsfwOn ? T('Aún no hay obras NSFW publicadas.') : T('Aún no hay obras publicadas.'))));
   shown = list;
+  if (typeof renderFeatured === 'function') renderFeatured();
   feed._cards = list.map((w, i) => card(w, i, list, images?.get(w.id)));
   layoutFeed(feed);
   if (startHeight) {
