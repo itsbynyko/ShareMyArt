@@ -19,7 +19,8 @@ async function fetchFeatured(period) {
     const r = await sb.from('works').select('*').in('id', missing).eq('status', ST.APPROVED);
     extra = r.data || [];
   }
-  const items = rows.map(r => ({ w: find(r.id) || extra.find(x => String(x.id) === String(r.id)), n: r.n })).filter(x => x.w);
+  const items = rows.map(r => ({ w: find(r.id) || extra.find(x => String(x.id) === String(r.id)), n: r.n })).filter(x => x.w)
+    .sort((a, b) => (b.w.like_count || 0) - (a.w.like_count || 0));   // orden por los likes que se ven en la tarjeta
   featCache[key] = { t: Date.now(), items };
   return items;
 }
@@ -36,7 +37,7 @@ async function renderFeatured() {
   const list = items.map(x => x.w);
   $('#featRow').replaceChildren(...items.map((x, i) => {
     const c = card(x.w, i, list, thumbImg(x.w.image_path, {}));
-    c.querySelector('.wrap').append(h('span', { class: 'feat-n', title: T('Likes en este periodo') }, '+' + x.n));
+    c.querySelector('.wrap').append(h('span', { class: 'feat-n', title: T('Me gusta') }, '♥ ' + (x.w.like_count || 0)));
     return c;
   }));
 }
