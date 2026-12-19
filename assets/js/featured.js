@@ -36,7 +36,7 @@ async function renderFeatured() {
   const list = items.map(x => x.w);
   $('#featRow').replaceChildren(...items.map((x, i) => {
     const c = card(x.w, i, list, thumbImg(x.w.image_path, {}));
-    c.querySelector('.wrap').append(h('span', { class: 'feat-n', title: T('Likes en este periodo') }, '♥ ' + x.n));
+    c.querySelector('.wrap').append(h('span', { class: 'feat-n', title: T('Likes en este periodo') }, '+' + x.n));
     return c;
   }));
 }
