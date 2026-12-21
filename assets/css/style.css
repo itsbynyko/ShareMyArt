@@ -557,7 +557,7 @@ body:has(#v-colab.on) #homeHead{display:none}
 .hg.turning .hg-bob,.hg.still .hg-bob{animation-play-state:paused}
 @keyframes hgBob{0%,100%{transform:translateY(0) rotate(-1.8deg)}50%{transform:translateY(-4px) rotate(1.8deg)}}
 @media (max-width:600px){
-  #v-colab{--hg-h:190px}
+  #v-colab{--hg-h:140px}
   .sectabs .evtab{padding:4px 4px;gap:4px}.sectabs .evtab img{height:30px}.evtag{font-size:10px;padding:1px 5px}
   .colab-card h2{font-size:22px}
 }
