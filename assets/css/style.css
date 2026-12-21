@@ -521,3 +521,43 @@ body.nsfwmode .feat-n{background:rgba(74,13,20,.9)}
 .linkbtn{background:none;border:0;padding:0;color:inherit;opacity:.85;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .linkbtn:hover{opacity:1}
 #authHint{display:block;margin:6px 0 4px}
+
+/* ---------- Colab: Stuff it! ---------- */
+.sectabs:has(.evtab){grid-template-columns:1fr 1fr 1fr}
+.sectabs .evtab{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;min-height:56px}
+.sectabs .evtab img{display:block;height:40px;width:auto;max-width:100%;object-fit:contain}
+.evtag{font-size:12px;letter-spacing:.08em;background:#ffd84d;color:#3a2760;border-radius:999px;padding:2px 8px;font-weight:800;opacity:1}
+body:has(#v-colab.on) #homeHead{display:none}
+#v-colab{--hg-h:130px}
+.colab-page{position:relative;min-height:calc(100vh - 84px);display:flex;flex-direction:column;background:#cfe3f4 url('../../colab/page_background.png') repeat;background-size:360px auto;padding:12px 0 0;overflow:hidden}
+.colab-top{padding:0 16px 10px}
+.colab-hero{position:relative;width:calc(100% - 32px);max-width:900px;margin:0 auto 14px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.colab-banner{display:block;width:100%;height:auto}
+.colab-card{width:calc(100% - 32px);max-width:900px;margin:0 auto 18px;background:rgba(255,255,255,.88);color:#2b1a47;border:3px solid #fff;border-radius:18px;padding:18px 20px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.colab-card h2{margin:0 0 6px;font-family:'Fredoka','Nunito',sans-serif;font-size:28px}
+.colab-card p{margin:0 0 12px}
+.colab-collab{display:block;max-width:100%;max-height:260px;margin:0 auto 14px;border-radius:12px}
+.colab-info{text-align:left;max-width:680px;margin:0 auto;line-height:1.5}
+.colab-info h3{margin:6px 0 12px;font-family:'Fredoka','Nunito',sans-serif;font-size:21px;text-align:center;color:#5b2d9c}
+.colab-info h4{margin:20px 0 8px;font-family:'Fredoka','Nunito',sans-serif;font-size:18px;color:#3a2760;border-bottom:3px dotted #c9b6ee;padding-bottom:4px}
+.colab-info p{margin:0 0 10px}
+.colab-info ul{margin:0 0 12px;padding-left:22px}
+.colab-info li{margin:4px 0}
+.colab-info a{color:#5b2d9c;text-decoration:underline;text-underline-offset:2px}
+.colab-info a:hover{color:#ff6b6b}
+.colab-info .imp{background:#fff3c4;border:2px solid #ffd84d;border-radius:12px;padding:10px 12px;font-weight:700}
+.colab-stage{position:sticky;bottom:0;z-index:2;margin-top:auto;height:calc(var(--hg-h) + 64px);pointer-events:none;user-select:none}
+.colab-lane{position:absolute;left:0;right:0;bottom:44px;height:var(--hg-h)}
+.colab-ground{position:absolute;left:0;right:0;bottom:0;height:56px;background:#f7c6d9 url('../../colab/background.png') repeat-x left top;background-size:auto 100%;border-top:4px solid #fff}
+.hg{position:absolute;left:0;bottom:0;height:var(--hg-h);will-change:transform}
+.hg-flip,.hg-bob{height:100%}
+.hg-flip{transform-origin:50% 100%}
+.hg img{display:block;height:100%;width:auto;image-rendering:pixelated;-webkit-user-drag:none}
+.hg-bob{transform-origin:50% 100%;animation:hgBob .9s ease-in-out infinite}
+.hg.turning .hg-bob,.hg.still .hg-bob{animation-play-state:paused}
+@keyframes hgBob{0%,100%{transform:translateY(0) rotate(-1.8deg)}50%{transform:translateY(-4px) rotate(1.8deg)}}
+@media (max-width:600px){
+  #v-colab{--hg-h:88px}
+  .sectabs .evtab{padding:4px 4px;gap:4px}.sectabs .evtab img{height:30px}.evtag{font-size:10px;padding:1px 5px}
+  .colab-card h2{font-size:22px}
+}
