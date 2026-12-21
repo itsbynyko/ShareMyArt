@@ -79,6 +79,7 @@ async function openWorkByRef(ref) {
 }
 const openWorkById = openWorkByRef;
 function route() {
+  if (location.hash === '#colab') { if (!$('#v-colab').classList.contains('on')) go('colab'); return; }
   const cm = location.hash.match(/^#c\/(.+)$/);
   const cref = cm && parseComicRef(cm[1]);
   if (cref) { openComicByRef(cref); return; }
@@ -87,6 +88,7 @@ function route() {
   if (wref) { openWorkByRef(wref); return; }
   const m = location.hash.match(/^#u\/(.+)$/);
   if (m && UUID_RE.test(m[1])) showProfile(m[1]);
+  else if ($('#v-colab').classList.contains('on')) go('feed');
   else if ($('#v-comic').classList.contains('on')) go('comics');
   else if ($('#v-profile').classList.contains('on')) go('feed');
 }
