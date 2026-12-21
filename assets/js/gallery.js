@@ -63,7 +63,9 @@ function go(view) {
   if (view !== 'profile') applyProfileTheme(null);
   if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
   if (view !== 'comic' && location.hash.startsWith('#c/')) history.replaceState(null, '', location.pathname + location.search);
+  if (view !== 'colab' && location.hash === '#colab') history.replaceState(null, '', location.pathname + location.search);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  if (view === 'colab') { if (location.hash !== '#colab') history.replaceState(null, '', '#colab'); startColab(); } else if (typeof stopColab === 'function') stopColab();
   if (view === 'comics') loadComics();
   if (view === 'comicup') prepComicUpload();
   if (typeof syncTabs === 'function') syncTabs();
