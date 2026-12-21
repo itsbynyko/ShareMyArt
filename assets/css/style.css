@@ -528,7 +528,7 @@ body.nsfwmode .feat-n{background:rgba(74,13,20,.9)}
 .sectabs .evtab img{display:block;height:40px;width:auto;max-width:100%;object-fit:contain}
 .evtag{font-size:12px;letter-spacing:.08em;background:#ffd84d;color:#3a2760;border-radius:999px;padding:2px 8px;font-weight:800;opacity:1}
 body:has(#v-colab.on) #homeHead{display:none}
-#v-colab{--hg-h:130px}
+#v-colab{--hg-h:210px}
 .colab-page{position:relative;min-height:calc(100vh - 84px);display:flex;flex-direction:column;background:#cfe3f4 url('../../colab/page_background.png') repeat;background-size:360px auto;padding:12px 0 0;overflow:hidden}
 .colab-top{padding:0 16px 10px}
 .colab-hero{position:relative;width:calc(100% - 32px);max-width:900px;margin:0 auto 14px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -557,7 +557,7 @@ body:has(#v-colab.on) #homeHead{display:none}
 .hg.turning .hg-bob,.hg.still .hg-bob{animation-play-state:paused}
 @keyframes hgBob{0%,100%{transform:translateY(0) rotate(-1.8deg)}50%{transform:translateY(-4px) rotate(1.8deg)}}
 @media (max-width:600px){
-  #v-colab{--hg-h:88px}
+  #v-colab{--hg-h:140px}
   .sectabs .evtab{padding:4px 4px;gap:4px}.sectabs .evtab img{height:30px}.evtag{font-size:10px;padding:1px 5px}
   .colab-card h2{font-size:22px}
 }
