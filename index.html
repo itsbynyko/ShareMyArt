@@ -34,6 +34,7 @@
 <script defer src="assets/js/account.js"></script>
 <script defer src="assets/js/comics.js"></script>
 <script defer src="assets/js/featured.js"></script>
+<script defer src="assets/js/colab.js"></script>
 <script defer src="assets/js/main.js"></script>
 </head>
 <body>
@@ -66,6 +67,9 @@
   <nav class="sectabs" role="tablist" aria-label="Secciones">
     <button type="button" role="tab" id="tabArt" data-go="feed" aria-selected="true">Feed de Arte</button>
     <button type="button" role="tab" id="tabComics" data-go="comics" aria-selected="false">Web-Comics</button>
+    <button type="button" role="tab" id="tabColab" class="evtab" data-go="colab" aria-selected="false" aria-label="Evento: Stuff it!">
+      <span class="evtag">Evento</span><img src="colab/logo.png" alt="Stuff it!" onerror="this.replaceWith(document.createTextNode('Stuff it!'))">
+    </button>
   </nav>
 </div>
 
@@ -139,6 +143,27 @@
       <div class="cm-rep" id="ccRep" hidden><span id="ccRepTxt"></span><button type="button" id="ccRepX" aria-label="Cancelar">✕</button></div>
       <div class="cm-form"><textarea id="ccInput" rows="1" maxlength="500"></textarea><button class="btn" id="ccSend" type="button"></button></div>
     </section>
+  </div>
+</section>
+
+<!-- COLAB: Stuff it! -->
+<section class="view" id="v-colab">
+  <div class="colab-page">
+    <div class="colab-top">
+      <button type="button" class="btn" data-go="feed">← Inicio</button>
+    </div>
+    <div class="colab-hero">
+      <img class="colab-banner" src="colab/upperbanner.png" alt="Stuff it!" onerror="this.style.display='none'">
+    </div>
+    <div class="colab-card">
+      <h2>Share My Art! × Stuff it!</h2>
+      <img class="colab-collab" src="colab/Colab-Stuffitxsma.png" alt="Colaboración Share My Art! × Stuff it!" onerror="this.style.display='none'">
+      <div class="colab-info" id="colabInfo"></div>
+    </div>
+    <div class="colab-stage" id="colabStage" aria-hidden="true">
+      <div class="colab-lane"></div>
+      <div class="colab-ground"></div>
+    </div>
   </div>
 </section>
 
