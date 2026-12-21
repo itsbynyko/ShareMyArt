@@ -17,8 +17,10 @@ const chapterPaths = ch => [ch.header && ch.header.p, ...(ch.panels || []).map(x
 /* ----- tabs ----- */
 function syncTabs() {
   const comicSide = ['v-comics', 'v-comic', 'v-comicup'].some(id => $('#' + id).classList.contains('on'));
-  $('#tabArt').setAttribute('aria-selected', String(!comicSide));
+  const colabSide = $('#v-colab').classList.contains('on');
+  $('#tabArt').setAttribute('aria-selected', String(!comicSide && !colabSide));
   $('#tabComics').setAttribute('aria-selected', String(comicSide));
+  $('#tabColab').setAttribute('aria-selected', String(colabSide));
   if (comicTitled && !$('#v-comic').classList.contains('on')) { setPageTitle(null); comicTitled = false; }
 }
 
