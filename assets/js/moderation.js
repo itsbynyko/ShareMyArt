@@ -73,10 +73,13 @@ $('#upFile').addEventListener('change', e => {
   p.src = URL.createObjectURL(f); p.style.display = 'block';
 });
 async function toWebp(file) {
+  const gif = file.type === 'image/gif';   // los GIF se suben tal cual para no perder la animación
+  if (gif && file.size > MAX_GIF_MB * 1024 * 1024) throw new Error('El GIF pesa más de ' + MAX_GIF_MB + ' MB.');
   const bmp = await createImageBitmap(file);
   const side = Math.max(bmp.width, bmp.height);
   if (side < MIN_SIDE) throw new Error('La imagen es muy pequeña (mínimo ' + MIN_SIDE + ' px de lado largo).');
   if (side > 12000) throw new Error(T('La imagen es demasiado grande (máximo 12000 px).'));
+  if (gif) return file;
   return encodeArtWebp(bmp, 1600, 0.85, 1.9 * 1024 * 1024);
 }
 async function encodeArtWebp(bmp, maxSide, q0, maxBytes) {
@@ -109,8 +112,8 @@ $('#upForm').addEventListener('submit', async e => {
   const btn = $('#upBtn'); btn.disabled = true; btn.textContent = T('Subiendo...');
   try {
     const blob = await toWebp(file);
-    if (!blob || blob.size > 2 * 1024 * 1024) throw new Error(T('La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.'));
-    const ext = blob.type === 'image/webp' ? 'webp' : 'png';
+    if (!blob || (blob.type !== 'image/gif' && blob.size > 2 * 1024 * 1024)) throw new Error(T('La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.'));
+    const ext = blob.type === 'image/gif' ? 'gif' : blob.type === 'image/webp' ? 'webp' : 'png';
     const path = user.id + '/' + crypto.randomUUID() + '.' + ext;
     const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false, cacheControl: '31536000' });
     if (up.error) throw up.error;
