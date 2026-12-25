@@ -18,7 +18,7 @@ const EN = {
   "Share My Art! — un espacio para que los artistas compartan su trabajo": "Share My Art! — a space for artists to share their work",
   "🔞 Modo NSFW +18 — solo contenido para adultos": "🔞 NSFW +18 mode — adult content only",
   "Imagen": "Image",
-  "JPG, PNG, WebP o GIF. Máx. 15 MB. Mínimo 500 px de lado largo.": "JPG, PNG, WebP or GIF. Max. 15 MB. At least 500 px on the long side.",
+  "JPG, PNG, WebP o GIF. Máx. 25 MB (GIF: 10 MB). Mínimo 500 px de lado largo.": "JPG, PNG, WebP or GIF. Max. 25 MB (GIF: 10 MB). At least 500 px on the long side.",
   "Vista previa": "Preview",
   "Título": "Title",
   "Autor (tu nombre de artista)": "Author (your artist name)",
@@ -375,3 +375,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.title = 'Share My Art!';
 });
+
+EN["Los cómics no admiten GIF. Usa JPG, PNG o WebP."] = "Comics do not support GIF. Use JPG, PNG or WebP.";
