@@ -570,3 +570,4 @@ $('#cuForm').addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = T('Enviar a revisión');
 });
 cuApplyMode(); renderComics();
+ 
