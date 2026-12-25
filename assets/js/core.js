@@ -6,7 +6,7 @@ const BUCKET = 'art';
 // Values of the works.status column. If you used other ones in your SQL, change them here.
 const ST = { PENDING: 'pending', APPROVED: 'approved', REJECTED: 'rejected' };
 // Limits (must match the ones in the security SQL)
-const MAX_TITLE = 60, MAX_AUTHOR = 30, MAX_TAGS = 8, MAX_FILE_MB = 25, MAX_GIF_MB = 10, MIN_SIDE = 500;
+const MAX_TITLE = 60, MAX_AUTHOR = 30, MAX_TAGS = 8, MAX_FILE_MB = 25, MAX_GIF_MB = 20, MIN_SIDE = 500;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const TAG_RE = /^[a-z0-9áéíóúüñ_-]{2,20}$/;
 const SOCIALS = [['x.com', 'X'], ['twitter.com', 'X'], ['instagram.com', 'Instagram'], ['tiktok.com', 'TikTok']];
