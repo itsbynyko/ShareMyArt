@@ -561,3 +561,9 @@ body:has(#v-colab.on) #homeHead{display:none}
   .sectabs .evtab{padding:4px 4px;gap:4px}.sectabs .evtab img{height:30px}.evtag{font-size:10px;padding:1px 5px}
   .colab-card h2{font-size:22px}
 }
+
+/* concurso Stuff it! */
+.colab-contest{text-align:center}
+.colab-contest .feed{--cols:3;margin:14px 0 0;text-align:left}
+.colab-place{font-weight:800;text-align:center;padding:4px 0}
+@media (max-width:640px){.colab-contest .feed{--cols:2}}
