@@ -13,6 +13,58 @@ const HUGLETS = [
 ];
 
 
+/* ---------- Concurso ---------- */
+const EVENT = {
+  id: 'stuffit',   // mismo valor que en event-stuffit.sql
+  start: Date.parse('2027-01-01T00:00:00-06:00'),
+  end: Date.parse('2027-01-31T00:00:00-06:00')   // el 30 de enero cuenta completo (hora del centro de México)
+};
+const eventOpen = () => Date.now() >= EVENT.start && Date.now() < EVENT.end;
+
+/* trae las obras del evento y las junta con `works` para que los likes y el visor funcionen */
+async function addEventWorks() {
+  const { data, error } = await sb.from('works').select('*').eq('status', ST.APPROVED).eq('event', EVENT.id);
+  if (error) return console.warn('evento:', error.message);
+  const have = new Set(works.map(w => w.id));
+  works.push(...(data || []).filter(w => !have.has(w.id)));
+}
+
+function renderColab() {
+  const feed = document.getElementById('colabFeed'); if (!feed) return;
+  const en = typeof LANG !== 'undefined' && LANG === 'en';
+  const open = eventOpen(), over = Date.now() >= EVENT.end;
+  const list = works.filter(w => w.event === EVENT.id)
+    .sort((a, b) => over
+      ? (b.like_count || 0) - (a.like_count || 0) || a.created_at.localeCompare(b.created_at)
+      : b.created_at.localeCompare(a.created_at));
+  $('#colabGalH').textContent = over ? (en ? 'Final ranking' : 'Clasificación final') : (en ? 'Contest entries' : 'Obras concursantes');
+  $('#colabState').textContent = over
+    ? (en ? 'Voting is closed. Winners will be confirmed soon.' : 'La votación cerró. Pronto se confirmarán los ganadores.')
+    : !open ? (en ? 'The contest starts on January 1st.' : 'El concurso empieza el 1 de enero.')
+    : !nsfwOn ? (en ? 'Entries are adults-only (18+).' : 'Las obras son solo para mayores de 18.')
+    : list.length ? (en ? 'Vote with the heart. You need an account. Open until January 30th.' : 'Vota con el corazón. Necesitas una cuenta. Abierto hasta el 30 de enero.')
+    : (en ? 'No entries yet. Be the first!' : 'Aún no hay obras. ¡Sé la primera persona en participar!');
+  const join = $('#colabJoin'), age = $('#colabAge');
+  join.hidden = !open; join.textContent = en ? 'Upload my fanart' : 'Subir mi fanart';
+  age.hidden = nsfwOn; age.textContent = en ? 'Show entries (18+)' : 'Ver obras (+18)';
+  const show = nsfwOn ? list : [];
+  feed._cards = show.map((w, i) => {
+    const el = card(w, i, show);
+    if (over && i < 3) el.prepend(h('div', { class: 'colab-place' }, ['🥇 1', '🥈 2', '🥉 3'][i]));
+    return el;
+  });
+  layoutFeed(feed);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('#colabAge').addEventListener('click', () => $('#nsfwSw').click());
+  $('#colabJoin').addEventListener('click', () => {
+    if (!user) return openAuth();
+    go('upload');
+    if (isArtist) $('#upEvent').checked = true;
+  });
+});
+
 /* ---------- Texto del evento (ES / EN). Tipos: h = título, s = sección, p = párrafo, imp = aviso, ul = lista ---------- */
 const COLAB_TEXT = {
   es: [
@@ -28,7 +80,7 @@ const COLAB_TEXT = {
     ['ul', ['Crea un fanart NSFW de Stuff it!', 'Una vez terminado tu dibujo, súbelo a Share My Art. (Únicamente cuando el evento comience).', 'Tu obra estará disponible para que la comunidad pueda votar por ella públicamente en nuestro sitio web.', '¡Consigue votos de la comunidad y compite por los premios!']],
     ['imp', '¡Importante! No se aceptarán publicaciones anticipadas. Las obras solo podrán subirse una vez que comience el evento.'],
     ['s', '📅 FECHAS DE VOTACIÓN'],
-    ['ul', ['🗳️ Inicio: 1 de enero.', '⏳ Último día: 10 de enero.']],
+    ['ul', ['🗳️ Inicio: 1 de enero.', '⏳ Último día: 30 de enero.']],
     ['p', '¡Asegúrate de subir tu obra terminada para que toda la comunidad pueda verla y votar por ella!'],
     ['p', '¡Estamos ansiosos por ver su creatividad y sus diferentes interpretaciones del juego!'],
     ['p', 'Un enorme agradecimiento a {applchu} por hacer posible esta colaboración. 💙']
@@ -46,7 +98,7 @@ const COLAB_TEXT = {
     ['ul', ['Create some NSFW Stuff it! fanart.', 'Once your artwork is finished, upload it to Share My Art. (Only once the event officially begins).', 'Your submission will be available for the community to vote on publicly through our website.', 'Get votes from the community and compete for the prizes!']],
     ['imp', 'Important! Early submissions will not be accepted. Artwork can only be uploaded once the event officially begins.'],
     ['s', '📅 VOTING PERIOD'],
-    ['ul', ['🗳️ Starts: January 1st.', '⏳ Last day: January 10th.']],
+    ['ul', ['🗳️ Starts: January 1st.', '⏳ Last day: January 30th.']],
     ['p', 'Make sure to upload your finished artwork so the entire community can see it and vote for it!'],
     ['p', 'We can\'t wait to see your creativity and your different interpretations of the game!'],
     ['p', 'A huge thank you to {applchu} for making this collaboration possible. 💙']
