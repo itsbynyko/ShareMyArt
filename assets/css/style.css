@@ -567,5 +567,13 @@ body:has(#v-colab.on) #homeHead{display:none}
 .colab-contest .feed{--cols:3;margin:14px 0 0;text-align:left}
 .colab-place{font-weight:800;text-align:center;padding:4px 0}
 @media (max-width:640px){.colab-contest .feed{--cols:2}}
-#colabJoin{display:block;margin:0 auto 18px;font-size:18px;padding:12px 28px}
+#colabJoin{display:block;position:relative;overflow:hidden;margin:4px auto 26px;padding:16px 44px;font:700 23px 'Fredoka','Nunito',sans-serif;color:#3a1a5c;background:linear-gradient(#ffe45c,#ffa41f);border:4px solid #fff;border-radius:999px;box-shadow:0 7px 0 #b8560f,0 12px 24px rgba(184,86,15,.4);cursor:pointer;transition:transform .12s,box-shadow .12s;animation:joinPulse 1.8s ease-in-out infinite}
+#colabJoin::before{content:'🎨 '}
+#colabJoin::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:35%;background:rgba(255,255,255,.65);transform:skewX(-20deg);animation:joinShine 2.8s ease-in-out infinite}
+#colabJoin:hover{filter:brightness(1.07);animation:none;transform:translateY(-2px);box-shadow:0 9px 0 #b8560f,0 16px 28px rgba(184,86,15,.45)}
+#colabJoin:active{animation:none;transform:translateY(5px);box-shadow:0 2px 0 #b8560f}
+#colabJoin:focus-visible{outline:4px solid #5b2d9c;outline-offset:4px}
 #colabJoin[hidden]{display:none}
+@keyframes joinPulse{50%{transform:scale(1.06)}}
+@keyframes joinShine{0%,45%{left:-60%}85%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){#colabJoin,#colabJoin::after{animation:none}}
