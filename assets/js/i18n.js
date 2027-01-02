@@ -231,6 +231,8 @@ EN['¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada. +10 S
 EN["Feed de Arte"] = "Art Feed";
 EN["Web-Comics"] = "Web-Comics";
 EN["Evento"] = "Event";
+EN["Participa en el concurso Stuff it! (se publica como NSFW +18)"] = "Enter the Stuff it! contest (posted as NSFW 18+)";
+EN["El concurso no está abierto."] = "The contest is not open.";
 EN["← Inicio"] = "← Home";
 EN["Nuevos"] = "New";
 EN["Actualizados"] = "Updated";
