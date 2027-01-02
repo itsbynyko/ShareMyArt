@@ -60,12 +60,13 @@ function go(view) {
     else n.style.display = 'none';
   }
   if (view === 'mod' && !isAdmin) return;
+  if (view === 'upload') $('#upEventRow').hidden = !eventOpen();
   if (view !== 'profile') applyProfileTheme(null);
   if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
   if (view !== 'comic' && location.hash.startsWith('#c/')) history.replaceState(null, '', location.pathname + location.search);
   if (view !== 'colab' && location.hash === '#colab') history.replaceState(null, '', location.pathname + location.search);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
-  if (view === 'colab') { if (location.hash !== '#colab') history.replaceState(null, '', '#colab'); startColab(); } else if (typeof stopColab === 'function') stopColab();
+  if (view === 'colab') { if (location.hash !== '#colab') history.replaceState(null, '', '#colab'); startColab(); renderColab(); } else if (typeof stopColab === 'function') stopColab();
   if (view === 'comics') loadComics();
   if (view === 'comicup') prepComicUpload();
   if (typeof syncTabs === 'function') syncTabs();
@@ -100,6 +101,7 @@ async function loadWorks() {
       .order('created_at', { ascending: false }).limit(300);
     if (error) throw error;
     works = data || [];
+    await addEventWorks();
     $('#tagList').removeAttribute('aria-busy');
     renderTags();
     const images = feedLoading() && !location.hash ? await primeFeedImages() : null;
@@ -175,7 +177,7 @@ function renderProfRes(list) {
       h('div', { class: 'nm' }, h('b', {}, r.name), h('span', {}, n + T(' obra(s)')))));
   });
 }
-const visible = () => works.filter(w => !!w.nsfw === nsfwOn);
+const visible = () => works.filter(w => !w.event && !!w.nsfw === nsfwOn);   // las del evento van en su sección
 function showEmpty(msg) { const e = $('#empty'); e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none'; }
 function renderTags() {
   const list = $('#tagList');
@@ -287,6 +289,7 @@ function revealFeedCard(feed, card, startHeight) {
 }
 function renderFeed(images) {
   if (feedLoading()) return;
+  renderColab();
   tagExits.replaceChildren();
   const feed = $('#feed');
   const startHeight = images && !reduceMotion.matches && Element.prototype.animate
@@ -336,8 +339,8 @@ let pressing = false;
 ['pointerup', 'pointercancel', 'click'].forEach(ev => document.addEventListener(ev, () => { setTimeout(() => { pressing = false; }, 0); }, true));
 function relayoutSoon() { clearTimeout(layoutT); layoutT = setTimeout(() => {
     if (pressing || $('#feed .card-revealing:not(.card-waiting)')) return relayoutSoon();
-    layoutFeed($('#feed')); layoutFeed($('#pfFeed')); }, 120); }
-window.addEventListener('resize', () => { if (feedCols() !== lastCols) { layoutFeed($('#feed')); layoutFeed($('#pfFeed')); } });
+    layoutFeed($('#feed')); layoutFeed($('#pfFeed')); layoutFeed($('#colabFeed')); }, 120); }
+window.addEventListener('resize', () => { if (feedCols() !== lastCols) { layoutFeed($('#feed')); layoutFeed($('#pfFeed')); layoutFeed($('#colabFeed')); } });
 async function report(id) {
   if (user && !confirm(T('¿Reportar esta obra a moderación?'))) return;
   if (!user) {
