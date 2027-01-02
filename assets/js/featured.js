@@ -19,7 +19,7 @@ async function fetchFeatured(period) {
     const r = await sb.from('works').select('*').in('id', missing).eq('status', ST.APPROVED);
     extra = r.data || [];
   }
-  const items = rows.map(r => ({ w: find(r.id) || extra.find(x => String(x.id) === String(r.id)), n: r.n })).filter(x => x.w)
+  const items = rows.map(r => ({ w: find(r.id) || extra.find(x => String(x.id) === String(r.id)), n: r.n })).filter(x => x.w && !x.w.event)
     .sort((a, b) => (b.w.like_count || 0) - (a.w.like_count || 0));   // orden por los likes que se ven en la tarjeta
   featCache[key] = { t: Date.now(), items };
   return items;
