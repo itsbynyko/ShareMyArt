@@ -108,6 +108,7 @@ $('#upForm').addEventListener('submit', async e => {
     tags = parseTags($('#upTags').value);
     if (!tags.length) throw new Error(T('Agrega al menos 1 tag.'));
     social = parseSocial($('#upSocial').value);
+    if ($('#upEvent').checked && !eventOpen()) throw new Error(T('El concurso no está abierto.'));
   } catch (err) { return toast(err.message); }
   const btn = $('#upBtn'); btn.disabled = true; btn.textContent = T('Subiendo...');
   try {
@@ -123,7 +124,8 @@ $('#upForm').addEventListener('submit', async e => {
     } catch (e) { console.warn('miniatura', e); }
     const ins = await sb.from('works').insert({
       user_id: user.id, title, author,
-      tags, nsfw: document.querySelector('input[name=upNsfw]:checked').value === '1',
+      tags, nsfw: $('#upEvent').checked || document.querySelector('input[name=upNsfw]:checked').value === '1',
+      ...($('#upEvent').checked ? { event: EVENT.id } : {}),
       image_path: path, social_url: social ? social.url : null, status: isAdmin ? ST.APPROVED : ST.PENDING
     });
     if (ins.error) { await sb.storage.from(BUCKET).remove([path, thumbPath(path)]); throw ins.error; }
@@ -260,7 +262,7 @@ async function loadMod() {
   if (error) { $('#modMsg').textContent = 'Error: ' + error.message; return; }
   $('#modMsg').textContent = data.length ? data.length + ' pendiente(s) o reportada(s)' : 'Nada por revisar.';
   data.forEach(w => {
-    const badges = h('div', {}, h('span', { class: 'badge' }, w.status), w.nsfw ? h('span', { class: 'badge' }, 'NSFW') : null, w.reported ? h('span', { class: 'badge' }, '⚑ reportada') : null);
+    const badges = h('div', {}, h('span', { class: 'badge' }, w.status), w.nsfw ? h('span', { class: 'badge' }, 'NSFW') : null, w.event ? h('span', { class: 'badge' }, '🏆 Stuff it!') : null, w.reported ? h('span', { class: 'badge' }, '⚑ reportada') : null);
     const act = (label, cls, fn) => h('button', { class: 'btn ' + cls, onclick: async ev => { ev.target.disabled = true; await fn(); loadMod(); loadWorks(); } }, label);
     list.append(h('div', { class: 'mod-item' },
       thumbImg(w.image_path, { alt: '' }),
