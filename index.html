@@ -160,6 +160,13 @@
       <img class="colab-collab" src="colab/Colab-Stuffitxsma.png" alt="Colaboración Share My Art! × Stuff it!" onerror="this.style.display='none'">
       <div class="colab-info" id="colabInfo"></div>
     </div>
+    <div class="colab-card colab-contest">
+      <h2 id="colabGalH"></h2>
+      <p id="colabState"></p>
+      <button type="button" class="btn primary" id="colabJoin" hidden></button>
+      <button type="button" class="btn" id="colabAge" hidden></button>
+      <main class="feed" id="colabFeed"></main>
+    </div>
     <div class="colab-stage" id="colabStage" aria-hidden="true">
       <div class="colab-lane"></div>
       <div class="colab-ground"></div>
@@ -313,6 +320,7 @@
         <label><input type="radio" name="upNsfw" value="0" checked> SFW</label>
         <label><input type="radio" name="upNsfw" value="1"> NSFW +18</label>
       </div>
+      <div class="chk" id="upEventRow" hidden><input type="checkbox" id="upEvent"><label for="upEvent">Participa en el concurso Stuff it! (se publica como NSFW +18)</label></div>
       <div class="chk"><input type="checkbox" id="upOk" required><label for="upOk">Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.</label></div>
       <small class="hint">Cada obra que subas te da 10 Splat Points.</small>
       <button class="btn primary" id="upBtn" type="submit">Enviar a revisión</button>
